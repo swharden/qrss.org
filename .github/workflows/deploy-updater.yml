@@ -1,0 +1,40 @@
+name: Deploy QRSS Plus Updater Lambda
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/QrssPlusUpdater.Lambda/**"
+      - "src/QrssPlusUpdater/**"
+      - ".github/workflows/deploy-updater.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install AWS Lambda .NET tools
+        run: dotnet tool install --global Amazon.Lambda.Tools
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::664418954437:role/github-lambda-deploy-role
+          aws-region: us-east-2
+
+      - name: Deploy Lambda
+        working-directory: src/QrssPlusUpdater.Lambda
+        run: dotnet lambda deploy-function qrss-plus-updater --region us-east-2
