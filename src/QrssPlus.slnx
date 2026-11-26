@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="QrssPlusUpdater.Lambda/QrssPlusUpdater.Lambda.csproj" />
+  <Project Path="QrssPlusUpdater.Tests/QrssPlusUpdater.Tests.csproj" />
+  <Project Path="QrssPlusUpdater/QrssPlusUpdater.csproj" />
+</Solution>
