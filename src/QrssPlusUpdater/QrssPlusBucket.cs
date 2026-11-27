@@ -2,14 +2,12 @@ using Amazon.S3;
 using Amazon.S3.Model;
 using System.Collections.Concurrent;
 using System.Globalization;
-using System.Text.Json;
-using static QrssPlusUpdater.QrssPlusBucket;
 
 namespace QrssPlusUpdater;
 
 public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
 {
-    private const string BASE_URL = "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com";
+    public const string BASE_URL = "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com";
     private readonly S3BucketCredentials Credentials = credentials ?? S3BucketCredentials.Default;
 
     public async Task<UploadReport> UploadInParallel(List<Grab> grabs, CancellationToken ct = default)
@@ -161,67 +159,6 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         public required string Thumb { get; set; }
     }
 
-    public class RunIndex
-    {
-        public required DateTime Started { get; set; }
-        public required double DownloadTimeSec { get; set; }
-        public required double UploadTimeSec { get; set; }
-        public required double TotalTimeSec { get; set; }
-        public required string FolderName { get; set; }
-        public required string BaseUrl { get; set; }
-        public required string IndexJsonUrl { get; set; }
-        public required List<RunGrab> Grabs { get; set; }
-    }
-
-    public class MultiRunIndex
-    {
-        public required List<Grabber> Grabbers { get; set; }
-        public required Dictionary<string, List<string>> UniqueImageKeysById { get; set; }
-        public required string IndexJsonUrl { get; set; }
-    }
-
-    public async Task<RunIndex> AddRunIndex(GrabberCollection grabberCollection, GrabberCollection.DownloadReport dlReport, QrssPlusBucket.UploadReport ulReport, CancellationToken ct = default)
-    {
-        List<RunGrab> grabs = [];
-        foreach (Grabber grabber in grabberCollection.Grabbers)
-        {
-            RunGrab? grabUpload = ulReport.RunGrabsById.GetValueOrDefault(grabber.ID);
-            if (grabUpload is not null)
-                grabs.Add(grabUpload);
-        }
-
-        RunIndex runIndex = new()
-        {
-            Started = dlReport.Started,
-            DownloadTimeSec = dlReport.Elapsed.TotalSeconds,
-            UploadTimeSec = ulReport.Elapsed.TotalSeconds,
-            TotalTimeSec = dlReport.Elapsed.TotalSeconds + ulReport.Elapsed.TotalSeconds,
-            FolderName = ulReport.FolderName,
-            BaseUrl = BASE_URL,
-            IndexJsonUrl = $"{BASE_URL}/{ulReport.FolderName}/index.json",
-            Grabs = grabs,
-        };
-
-        string json = JsonSerializer.Serialize(runIndex);
-        string indexKey = $"grabs/{runIndex.FolderName}/index.json";
-        await UploadJson(json, indexKey, ct);
-
-        return runIndex;
-    }
-
-    private async Task UploadJson(string json, string key, CancellationToken ct)
-    {
-        using AmazonS3Client s3Client = Credentials.CreateClient();
-
-        await s3Client.PutObjectAsync(new PutObjectRequest
-        {
-            BucketName = Credentials.BucketName,
-            Key = key,
-            ContentBody = json,
-            ContentType = "application/json",
-        }, ct);
-    }
-
     public async Task<List<string>> DeleteOldFolders(double maxAgeHours = 2)
     {
         List<string> deletedFolderKeys = [];
@@ -266,76 +203,4 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         return deletedFolderKeys;
     }
 
-    public async Task<MultiRunIndex> GenerateMultiRunIndex(GrabberCollection grabberCollection, CancellationToken ct = default)
-    {
-        List<RunIndex> runs = [];
-        using AmazonS3Client s3Client = Credentials.CreateClient();
-        string? continuationToken = null;
-
-        do
-        {
-            ListObjectsV2Response response = await s3Client.ListObjectsV2Async(
-                new ListObjectsV2Request
-                {
-                    BucketName = Credentials.BucketName,
-                    Prefix = "grabs/",
-                    ContinuationToken = continuationToken,
-                });
-
-            foreach (S3Object s3Object in response.S3Objects ?? [])
-            {
-                if (!s3Object.Key.EndsWith("/index.json", StringComparison.Ordinal))
-                    continue;
-
-                using GetObjectResponse indexResponse = await s3Client.GetObjectAsync(
-                    Credentials.BucketName,
-                    s3Object.Key);
-
-                try
-                {
-                    RunIndex? run = await JsonSerializer.DeserializeAsync<RunIndex>(indexResponse.ResponseStream, cancellationToken: ct)
-                        ?? throw new NullReferenceException(s3Object.Key);
-                    runs.Add(run);
-                }
-                catch (JsonException)
-                {
-                    throw new InvalidDataException(s3Object.Key);
-                }
-            }
-
-            continuationToken = response.IsTruncated == true ? response.NextContinuationToken : null;
-        }
-        while (continuationToken is not null);
-
-        Dictionary<string, List<string>> uniqueImageKeysById = [];
-        foreach (Grabber grabber in grabberCollection.Grabbers)
-        {
-            List<RunGrab> grabs = runs
-                .SelectMany(x => x.Grabs)
-                .Where(x => x.GrabberId == grabber.ID)
-                .ToList();
-
-            List<string> distinctImageKeys = grabs
-                .Select(x => x.Image)
-                .OfType<RunGrabImage>()
-                .DistinctBy(x => x.Hash)
-                .Select(x => x.Full)
-                .Order()
-                .ToList();
-
-            uniqueImageKeysById[grabber.ID] = distinctImageKeys;
-        }
-
-        MultiRunIndex multiRunIndex = new()
-        {
-            Grabbers = grabberCollection.Grabbers,
-            IndexJsonUrl = $"{BASE_URL}/index.json",
-            UniqueImageKeysById = uniqueImageKeysById,
-        };
-
-        string json = JsonSerializer.Serialize(multiRunIndex);
-        await UploadJson(json, "index.json", ct);
-
-        return multiRunIndex;
-    }
 }
