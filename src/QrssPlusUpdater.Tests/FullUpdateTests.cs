@@ -22,8 +22,8 @@ internal class FullUpdateTests
         Console.WriteLine($"Deleted {deletedFolderKeys.Count} old folders");
 
         MultiRunIndexGenerator.MultiRunIndex multiRunIndex = await new MultiRunIndexGenerator().GenerateMultiRunIndex(grabberCollection);
-        Console.WriteLine($"Created multi-run index:");
-        Console.WriteLine($"  Active grabbers: {multiRunIndex.UniqueImageKeysById.Values.Where(x => x.Count > 1).Count()}");
-        Console.WriteLine($"  Inactive grabbers: {multiRunIndex.UniqueImageKeysById.Values.Where(x => x.Count <= 1).Count()}");
+        Console.WriteLine($"Created multi-run index for {multiRunIndex.TotalCount} grabbers");
+        Console.WriteLine($"  Active: {multiRunIndex.ActiveCount}");
+        Console.WriteLine($"  Inactive: {multiRunIndex.InactiveCount}");
     }
 }

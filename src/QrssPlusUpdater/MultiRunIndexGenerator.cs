@@ -10,8 +10,18 @@ public sealed class MultiRunIndexGenerator(S3BucketCredentials? credentials = nu
 
     public class MultiRunIndex
     {
-        public required List<Grabber> Grabbers { get; set; }
-        public required Dictionary<string, List<string>> UniqueImageKeysById { get; set; }
+        public DateTime Updated { get; set; } = DateTime.UtcNow;
+        public int ActiveCount => GrabbersById.Values.Where(x => x.Grabber.Enabled).Count(x => x.IsActive);
+        public int InactiveCount => GrabbersById.Values.Where(x => x.Grabber.Enabled).Count(x => !x.IsActive);
+        public int TotalCount => GrabbersById.Values.Count(x => x.Grabber.Enabled);
+        public required Dictionary<string, MultiRunIndexGrabber> GrabbersById { get; set; }
+    }
+
+    public class MultiRunIndexGrabber
+    {
+        public required Grabber Grabber { get; set; }
+        public bool IsActive => ActiveFolderNames.Count > 1;
+        public required List<string> ActiveFolderNames { get; set; }
     }
 
     public async Task<MultiRunIndex> GenerateMultiRunIndex(GrabberCollection grabberCollection, CancellationToken ct = default)
@@ -59,26 +69,34 @@ public sealed class MultiRunIndexGenerator(S3BucketCredentials? credentials = nu
         }
         while (continuationToken is not null);
 
-        Dictionary<string, List<string>> uniqueImageKeysById = [];
+        Dictionary<string, List<string>> activeFolderNames = [];
         foreach (Grabber grabber in grabberCollection.Grabbers)
         {
-            List<string> distinctImageKeys = runs
+            activeFolderNames[grabber.ID] = runs
                 .SelectMany(x => x.Grabs)
                 .Where(x => x.GrabberId == grabber.ID)
                 .Select(x => x.Image)
                 .OfType<QrssPlusBucket.RunGrabImage>()
+                .OrderBy(x => x.Full)
                 .DistinctBy(x => x.Hash)
-                .Select(x => x.Full)
-                .Order()
+                .Select(x => x.Full.Split('/')[1])
                 .ToList();
+        }
 
-            uniqueImageKeysById[grabber.ID] = distinctImageKeys;
+        Dictionary<string, MultiRunIndexGrabber> grabbersById = [];
+        foreach (Grabber grabber in grabberCollection.Grabbers)
+        {
+            MultiRunIndexGrabber multiRunGrabber = new()
+            {
+                Grabber = grabber,
+                ActiveFolderNames = activeFolderNames[grabber.ID],
+            };
+            grabbersById[grabber.ID] = multiRunGrabber;
         }
 
         MultiRunIndex multiRunIndex = new()
         {
-            Grabbers = grabberCollection.Grabbers,
-            UniqueImageKeysById = uniqueImageKeysById,
+            GrabbersById = grabbersById,
         };
 
         await UploadJson(JsonSerializer.Serialize(multiRunIndex), "index.json", ct);
