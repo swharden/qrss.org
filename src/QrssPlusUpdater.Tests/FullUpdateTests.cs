@@ -8,13 +8,20 @@ internal class FullUpdateTests
     {
         GrabberCollection grabberCollection = await GrabberCollection.DownloadFromGitHub();
 
-        GrabberCollection.DownloadReport dlReport = await grabberCollection.DownloadInParallel();
+        GrabberCollection.DownloadReport dlReport = await grabberCollection.DownloadInParallel(10);
         Console.WriteLine($"Downloaded {dlReport.DownloadCount} grabs in {dlReport.Elapsed.TotalSeconds} sec");
 
         QrssPlusBucket bucket = new();
         QrssPlusBucket.UploadReport ulReport = await bucket.UploadInParallel(dlReport.Grabs);
         Console.WriteLine($"Uploaded {ulReport.UploadCount} grabs in {ulReport.Elapsed.TotalSeconds} sec");
 
-        await bucket.UploadLatestGrabsJson(grabberCollection, ulReport);
+        QrssPlusBucket.RunIndex runIndex = await bucket.AddRunIndex(grabberCollection, dlReport, ulReport);
+        Console.WriteLine($"Created run index {runIndex.IndexJsonUrl}");
+
+        List<string> deletedFolderKeys = await bucket.DeleteOldFolders();
+        Console.WriteLine($"Deleted {deletedFolderKeys} old folders");
+
+        QrssPlusBucket.MultiRunIndex multiRunIndex = await bucket.GenerateMultiRunIndex(grabberCollection);
+        Console.WriteLine($"Created run index {multiRunIndex.IndexJsonUrl}");
     }
 }

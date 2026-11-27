@@ -1,0 +1,33 @@
+﻿using SkiaSharp;
+
+namespace QrssPlusUpdater;
+
+public class Imaging
+{
+    public static byte[] CreateJpegThumbnail(byte[] imageBytes, int width = 150, int height = 100, int quality = 85)
+    {
+        using SKBitmap original = SKBitmap.Decode(imageBytes)
+            ?? throw new InvalidDataException("Could not decode image data.");
+
+        // Scale so the image fully covers the target, then center-crop the excess.
+        float scale = Math.Max((float)width / original.Width, (float)height / original.Height);
+        float scaledW = original.Width * scale;
+        float scaledH = original.Height * scale;
+        float offsetX = (width - scaledW) / 2f;
+        float offsetY = (height - scaledH) / 2f;
+
+        using SKSurface surface = SKSurface.Create(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Opaque));
+        SKCanvas canvas = surface.Canvas;
+
+        SKRect dest = new(offsetX, offsetY, offsetX + scaledW, offsetY + scaledH);
+        using SKPaint paint = new() { IsAntialias = true };
+        SKSamplingOptions sampling = new(SKFilterMode.Linear, SKMipmapMode.Linear);
+
+        using SKImage image = SKImage.FromBitmap(original);
+        canvas.DrawImage(image, dest, sampling, paint);
+
+        using SKImage thumb = surface.Snapshot();
+        using SKData data = thumb.Encode(SKEncodedImageFormat.Jpeg, quality);
+        return data.ToArray();
+    }
+}

@@ -2,6 +2,7 @@ using Amazon.S3;
 using Amazon.S3.Model;
 using System.Collections.Concurrent;
 using System.Text.Json;
+using static QrssPlusUpdater.QrssPlusBucket;
 
 namespace QrssPlusUpdater;
 
@@ -19,7 +20,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
 
         await DeleteExistingFolder(s3Client, folderName, ct);
 
-        ConcurrentDictionary<string, string> keysById = new();
+        ConcurrentDictionary<string, RunGrab> grabsById = new();
 
         await Parallel.ForEachAsync(
             grabs,
@@ -30,37 +31,75 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
             },
             async (grab, cancellationToken) =>
             {
-                string? key = await Upload(s3Client, grab, folderName, cancellationToken);
-                if (key is not null)
-                    keysById.TryAdd(grab.Grabber.ID, key);
+                if (grab.Error is null)
+                {
+                    RunGrab grabUpload = await Upload(s3Client, grab, folderName, cancellationToken);
+                    grabsById.TryAdd(grab.Grabber.ID, grabUpload);
+                }
+                else
+                {
+                    RunGrab grabUpload = new()
+                    {
+                        GrabberId = grab.Grabber.ID,
+                        Image = null,
+                        Error = grab.Error,
+                    };
+                    grabsById.TryAdd(grab.Grabber.ID, grabUpload);
+                }
             });
 
         return new UploadReport()
         {
-            UploadCount = keysById.Values.Count(x => x is not null),
+            FolderName = folderName,
+            UploadCount = grabsById.Values.Count(x => x is not null),
             Started = started,
             Ended = DateTime.UtcNow,
             Elapsed = DateTime.UtcNow - started,
-            KeysById = keysById.ToDictionary(),
+            RunGrabsById = grabsById.ToDictionary(),
         };
     }
 
-    public async Task<string?> Upload(AmazonS3Client s3Client, Grab grab, string folderName, CancellationToken ct = default)
+    public async Task<RunGrab> Upload(AmazonS3Client s3Client, Grab grab, string folderName, CancellationToken ct = default)
     {
         if (grab.OriginalData is null)
-            return null; // do nothing if the grab has no data
+            throw new NullReferenceException();
 
-        string key = $"grabs/{folderName}/{grab.Grabber.ID}_{grab.OriginalFilename}";
+        if (grab.ThumbnailData is null)
+            throw new NullReferenceException();
 
-        using var data = new MemoryStream(grab.OriginalData, writable: false);
+        if (grab.OriginalDataHash is null)
+            throw new NullReferenceException();
+
+        string imageKey = $"grabs/{folderName}/images/{grab.Grabber.ID}{Path.GetExtension(grab.OriginalFilename)}";
+        await UploadBinary(s3Client, imageKey, grab.OriginalData, ct);
+
+        string thumbnailKey = $"grabs/{folderName}/thumbnails/{grab.Grabber.ID}.jpg";
+        await UploadBinary(s3Client, thumbnailKey, grab.ThumbnailData, ct);
+
+        RunGrabImage runGrabImage = new()
+        {
+            Full = imageKey,
+            Thumb = thumbnailKey,
+            Hash = grab.OriginalDataHash,
+        };
+
+        return new RunGrab()
+        {
+            GrabberId = grab.Grabber.ID,
+            Image = runGrabImage,
+            Error = null,
+        };
+    }
+
+    private async Task UploadBinary(AmazonS3Client s3Client, string key, byte[] data, CancellationToken ct)
+    {
+        using var ms = new MemoryStream(data, writable: false);
         await s3Client.PutObjectAsync(new PutObjectRequest
         {
             BucketName = Credentials.BucketName,
             Key = key,
-            InputStream = data,
+            InputStream = ms,
         }, ct);
-
-        return key;
     }
 
     private async Task DeleteExistingFolder(AmazonS3Client s3Client, string folderName, CancellationToken ct)
@@ -100,32 +139,73 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
 
     public class UploadReport
     {
+        public required string FolderName { get; set; }
         public required int UploadCount { get; set; }
         public required DateTime Started { get; set; }
         public required DateTime Ended { get; set; }
         public required TimeSpan Elapsed { get; set; }
-        public required Dictionary<string, string> KeysById { get; set; }
+        public required Dictionary<string, RunGrab> RunGrabsById { get; set; }
     }
 
-    public async Task UploadLatestGrabsJson(GrabberCollection grabberCollection, QrssPlusBucket.UploadReport ulReport, CancellationToken ct = default)
+    public class RunGrab
     {
-        List<LatestRecord> records = [];
+        public required string GrabberId { get; set; }
+        public required RunGrabImage? Image { get; set; }
+        public required string? Error { get; set; }
+    }
+    public class RunGrabImage
+    {
+        public required string Full { get; set; }
+        public required string Hash { get; set; }
+        public required string Thumb { get; set; }
+    }
+
+    public class RunIndex
+    {
+        public required DateTime Started { get; set; }
+        public required double DownloadTimeSec { get; set; }
+        public required double UploadTimeSec { get; set; }
+        public required double TotalTimeSec { get; set; }
+        public required string FolderName { get; set; }
+        public required string BaseUrl { get; set; }
+        public required string IndexJsonUrl { get; set; }
+        public required List<RunGrab> Grabs { get; set; }
+    }
+
+    public class MultiRunIndex
+    {
+        public required List<Grabber> Grabbers { get; set; }
+        public required Dictionary<string, bool> ActiveById { get; set; }
+        public required string IndexJsonUrl { get; set; }
+    }
+
+    public async Task<RunIndex> AddRunIndex(GrabberCollection grabberCollection, GrabberCollection.DownloadReport dlReport, QrssPlusBucket.UploadReport ulReport, CancellationToken ct = default)
+    {
+        List<RunGrab> grabs = [];
         foreach (Grabber grabber in grabberCollection.Grabbers)
         {
-            string? key = ulReport.KeysById.GetValueOrDefault(grabber.ID);
-            string? url = key is null ? null : $"{BASE_URL}/{key}";
-
-            LatestRecord record = new()
-            {
-                Grabber = grabber,
-                LatestImageUrl = url,
-            };
-
-            records.Add(record);
+            RunGrab? grabUpload = ulReport.RunGrabsById.GetValueOrDefault(grabber.ID);
+            if (grabUpload is not null)
+                grabs.Add(grabUpload);
         }
 
-        string json = JsonSerializer.Serialize(records);
-        await UploadJson(json, "latest.json", ct);
+        RunIndex runIndex = new()
+        {
+            Started = dlReport.Started,
+            DownloadTimeSec = dlReport.Elapsed.TotalSeconds,
+            UploadTimeSec = ulReport.Elapsed.TotalSeconds,
+            TotalTimeSec = dlReport.Elapsed.TotalSeconds + ulReport.Elapsed.TotalSeconds,
+            FolderName = ulReport.FolderName,
+            BaseUrl = BASE_URL,
+            IndexJsonUrl = $"{BASE_URL}/{ulReport.FolderName}/index.json",
+            Grabs = grabs,
+        };
+
+        string json = JsonSerializer.Serialize(runIndex);
+        string indexKey = $"grabs/{runIndex.FolderName}/index.json";
+        await UploadJson(json, indexKey, ct);
+
+        return runIndex;
     }
 
     private async Task UploadJson(string json, string key, CancellationToken ct)
@@ -141,9 +221,53 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         }, ct);
     }
 
-    public class LatestRecord()
+    public async Task<List<string>> DeleteOldFolders(double maxAgeHours = 2)
     {
-        public required Grabber Grabber { get; set; }
-        public required string? LatestImageUrl { get; set; }
+        List<string> deletedFolderKeys = [];
+        // TODO: find all folders in  /grabs/
+        // TODO: assume they are named according to the UTC DateTime "yyyy.MM.dd.HH.mm"
+        // TODO: delete every folder older than maxAgeHours
+        return deletedFolderKeys;
+    }
+
+    public async Task<MultiRunIndex> GenerateMultiRunIndex(GrabberCollection grabberCollection)
+    {
+        // TODO: find all folders in  /grabs/ and deserialize every index.json as RunIndex
+        List<RunIndex> runs = [];
+
+        Dictionary<string, List<string>> hashesById = [];
+        foreach (Grabber grabber in grabberCollection.Grabbers)
+        {
+            hashesById[grabber.ID] = [];
+            foreach (RunIndex run in runs)
+            {
+                string? hash = run.Grabs
+                    .Where(x => x.GrabberId == grabber.ID)
+                    .Select(x => x.Image?.Hash)
+                    .OfType<string>()
+                    .SingleOrDefault();
+                if (hash is not null)
+                {
+                    hashesById[grabber.ID].Add(hash);
+                }
+            }
+        }
+
+        Dictionary<string, bool> activeById = [];
+        foreach (Grabber grabber in grabberCollection.Grabbers)
+        {
+            int distinctHashCount = hashesById[grabber.ID].Distinct().Count();
+            bool isActive = distinctHashCount > 1;
+            activeById[grabber.ID] = isActive;
+        }
+
+        MultiRunIndex multiRunIndex = new()
+        {
+            Grabbers = grabberCollection.Grabbers,
+            IndexJsonUrl = $"{BASE_URL}/index.json",
+            ActiveById = activeById,
+        };
+
+        return multiRunIndex;
     }
 }

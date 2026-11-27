@@ -16,9 +16,6 @@ public class Grabber
     /// </summary>
     public string? Validate()
     {
-        if (ID.Contains('_'))
-            return "grabber ID must not contain underscores";
-
         if (Callsign.Length < 3 || Callsign.Length > 10)
             return "invalid callsign length";
 

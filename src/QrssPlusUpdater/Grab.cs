@@ -1,42 +1,59 @@
-﻿namespace QrssPlusUpdater;
+﻿using System.Security.Cryptography;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace QrssPlusUpdater;
 
 public class Grab
 {
     public required Grabber Grabber { get; set; }
     public required string OriginalFilename { get; set; }
     public required byte[]? OriginalData { get; set; }
-    public required int ResponseCode { get; set; }
-    public required DateTime DownloadStarted { get; set; }
-    public required DateTime DownloadEnded { get; set; }
+    public required string? OriginalDataHash { get; set; }
+    public required byte[]? ThumbnailData { get; set; }
+    public required string? Error { get; set; }
+
+    private Grab() { }
+
+    private static Grab Success(Grabber grabber, byte[] image, byte[] thumb, string hash) => new()
+    {
+        Grabber = grabber,
+        OriginalFilename = Path.GetFileName(grabber.ImageUrl),
+        OriginalData = image,
+        OriginalDataHash = hash,
+        ThumbnailData = thumb,
+        Error = null,
+    };
+
+    private static Grab Fail(Grabber grabber, string error) => new()
+    {
+        Grabber = grabber,
+        OriginalFilename = Path.GetFileName(grabber.ImageUrl),
+        OriginalData = null,
+        OriginalDataHash = null,
+        ThumbnailData = null,
+        Error = error,
+    };
 
     public static async Task<Grab> Download(Grabber grabber, HttpClient httpClient)
     {
-        DateTime downloadStarted = DateTime.UtcNow;
-        byte[]? bytes = null;
-        HttpResponseMessage? response = null;
+        if (grabber.Enabled == false)
+            return Fail(grabber, "grabber disabled");
+
         try
         {
-            if (grabber.Enabled == false)
-                throw new InvalidOperationException();
+            HttpResponseMessage? response = await httpClient.GetAsync(grabber.ImageUrl);
+            if (!response.IsSuccessStatusCode)
+                return Fail(grabber, $"{(int)response.StatusCode} {response.StatusCode}");
 
-            response = await httpClient.GetAsync(grabber.ImageUrl);
-            if (response.IsSuccessStatusCode)
-                bytes = await response.Content.ReadAsByteArrayAsync();
-        }
-        catch
-        {
-            // do nothing
-        }
-        DateTime downloadEnded = DateTime.UtcNow;
+            byte[] imageBytes = await response.Content.ReadAsByteArrayAsync();
+            string hash = Convert.ToHexString(MD5.HashData(imageBytes)).ToLower();
+            byte[] thumbnailBytes = Imaging.CreateJpegThumbnail(imageBytes);
 
-        return new Grab()
+            return Success(grabber, imageBytes, thumbnailBytes, hash);
+        }
+        catch (Exception ex)
         {
-            Grabber = grabber,
-            OriginalFilename = Path.GetFileName(grabber.ImageUrl),
-            OriginalData = bytes,
-            ResponseCode = response is not null ? (int)response.StatusCode : -1,
-            DownloadStarted = downloadStarted,
-            DownloadEnded = downloadEnded,
-        };
+            return Fail(grabber, ex.Message);
+        }
     }
 }
