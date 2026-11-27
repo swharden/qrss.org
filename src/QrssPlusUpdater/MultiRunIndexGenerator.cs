@@ -25,8 +25,8 @@ public sealed class MultiRunIndexGenerator(S3BucketCredentials? credentials = nu
     public class MultiRunIndexGrabber
     {
         public required Grabber Grabber { get; set; }
-        public bool IsActive => ActiveFolderNames.Count > 1;
-        public required List<string> ActiveFolderNames { get; set; }
+        public bool IsActive => ActiveGrabUrls.Count > 1;
+        public required List<string> ActiveGrabUrls { get; set; }
     }
 
     public async Task<MultiRunIndex> GenerateMultiRunIndex(GrabberCollection grabberCollection, CancellationToken ct = default)
@@ -84,7 +84,7 @@ public sealed class MultiRunIndexGenerator(S3BucketCredentials? credentials = nu
                 .OfType<QrssPlusBucket.RunGrabImage>()
                 .OrderBy(x => x.Full)
                 .DistinctBy(x => x.Hash)
-                .Select(x => x.Full.Split('/')[1])
+                .Select(x => $"{QrssPlusBucket.BASE_URL}/{x.Full}")
                 .ToList();
         }
 
@@ -94,7 +94,7 @@ public sealed class MultiRunIndexGenerator(S3BucketCredentials? credentials = nu
             MultiRunIndexGrabber multiRunGrabber = new()
             {
                 Grabber = grabber,
-                ActiveFolderNames = activeFolderNames[grabber.ID],
+                ActiveGrabUrls = activeFolderNames[grabber.ID],
             };
             grabbersById[grabber.ID] = multiRunGrabber;
         }
