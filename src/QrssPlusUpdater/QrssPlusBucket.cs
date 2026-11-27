@@ -159,7 +159,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         public required string Thumb { get; set; }
     }
 
-    public async Task<List<string>> DeleteOldFolders(double maxAgeHours = 2)
+    public async Task<List<string>> DeleteOldFolders(double maxAgeHours = 8)
     {
         List<string> deletedFolderKeys = [];
         if (!double.IsFinite(maxAgeHours) || maxAgeHours < 0)
