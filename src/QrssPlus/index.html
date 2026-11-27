@@ -122,6 +122,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      margin: 0;
+      background: #fff;
+      border: 1px solid #ced4da;
+      border-radius: .5rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, .12);
+      transition: background-color .15s ease, box-shadow .15s ease;
+    }
+
+    .grabber-table-toggle:hover {
+      background: #f8f9fa;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .18);
+    }
+
+    .grabber-table-toggle:focus-visible {
+      outline: 3px solid rgba(13, 110, 253, .5);
+      outline-offset: 2px;
+    }
+
+    .grabber-table-toggle::after {
+      content: "Click to expand";
+      margin-left: auto;
+      color: #495057;
+      font-size: .9rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     .grabber-table-toggle::-webkit-details-marker {
@@ -129,17 +156,25 @@
     }
 
     .grabber-table-toggle::after {
-      content: "⌄";
-      color: #6c757d;
-      font-size: 1.25rem;
+      content: "Click to expand  ⌄";
     }
 
     details[open] > .grabber-table-toggle::after {
-      content: "⌃";
+      content: "Click to collapse  ⌃";
     }
 
     .grabber-card {
       scroll-margin-top: 1rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .18);
+    }
+
+    .grabber-card-title {
+      font-size: 1.75rem;
+    }
+
+    .grabber-card-title a,
+    .grabber-card-title a:visited {
+      color: #212529;
     }
 
     .mobile-view .desktop-only {
@@ -244,7 +279,7 @@
 
     <section class="desktop-only mb-5" id="all-grabbers">
       <details>
-        <summary class="h3 grabber-table-toggle">All Grabbers</summary>
+        <summary class="h3 grabber-table-toggle">Grabber Configuration</summary>
         <div class="table-responsive mt-3">
           <table class="table table-sm table-striped table-hover align-middle">
             <thead class="table-dark">
@@ -322,7 +357,12 @@
       function thumbnailUrl(url) {
         const full = imageUrl(url);
         if (!full) return '';
-        return full.replace('/full/', '/thumbnail/').replace(/\.(png|jpe?g|gif|webp)(?=($|\?))/i, '.jpg');
+        const thumbnail = new URL(full);
+        thumbnail.pathname = thumbnail.pathname.replace('/images/', '/thumbnails/');
+        thumbnail.pathname = /\.[^/.]+$/.test(thumbnail.pathname)
+          ? thumbnail.pathname.replace(/\.[^/.]+$/, '.jpg')
+          : `${thumbnail.pathname}.jpg`;
+        return thumbnail.href;
       }
       function dateValue(value) {
         if (!value) return null;
@@ -388,7 +428,7 @@
       function render(data, lastData) {
         const entries = entriesFrom(data);
         const lastActive = lastData.LastActive || {};
-        const active = entries.filter(e => e.grabber.Enabled && (e.active || e.urls.length));
+        const active = entries.filter(e => e.grabber.Enabled && e.active);
         document.getElementById('active-count').textContent = `(${active.length} of ${data.TotalCount ?? entries.length})`;
         document.getElementById('data-updated').textContent = data.Updated ? new Date(data.Updated).toLocaleString() : 'Unknown';
         document.getElementById('updated-age').textContent = data.Updated ? `(${ageText(dateValue(data.Updated))})` : '';
@@ -412,6 +452,8 @@
           const label = document.createElement('span'); label.className = 'thumb-label'; label.textContent = entry.id;
           anchor.append(img, label); grid.append(anchor);
 
+          if (!entry.active) continue;
+
           const call = escapeHtml(g.Callsign || '');
           const qrz = `https://www.qrz.com/lookup/${encodeURIComponent(g.Callsign || '')}`;
           const website = safeUrl(g.WebsiteUrl);
@@ -424,7 +466,7 @@
             return fullUrl ? `<a href="${fullUrl}" data-image-viewer data-image-title="${escapeHtml(title)}" title="${escapeHtml(title)}"><img loading="lazy" src="${thumbUrl || fullUrl}" alt="Historical grab for ${escapeHtml(entry.id)}"><span class="thumb-label history-label">${escapeHtml(timestamp)}</span></a>` : '';
           }).join('');
           const card = document.createElement('article'); card.className = 'card grabber-card'; card.id = `grabber-${entry.id}`;
-          card.innerHTML = `<div class="card-body"><h3 class="card-title h4"><a href="#grabber-${encodeURIComponent(entry.id)}">${escapeHtml(entry.id)}</a></h3><p class="card-subtitle text-muted mb-3">${subtitle}</p><p class="text-muted small text-center mb-2">${escapeHtml(grabTimeLabel(latest))}</p><a href="${full}" data-image-viewer data-image-title="${escapeHtml(entry.id)}"><img class="latest-image d-block mx-auto mb-3" src="${full}" alt="Latest spectrogram for ${escapeHtml(entry.id)}"></a>${historyHtml ? `<h4 class="h6">Historical grabs</h4><div class="history d-flex pb-2">${historyHtml}</div>` : ''}</div>`;
+          card.innerHTML = `<div class="card-body"><h3 class="card-title grabber-card-title"><a href="#grabber-${encodeURIComponent(entry.id)}">${escapeHtml(entry.id)}</a></h3><p class="card-subtitle text-muted mb-3">${subtitle}</p><p class="text-muted small text-center mb-2">${escapeHtml(grabTimeLabel(latest))}</p><a href="${full}" data-image-viewer data-image-title="${escapeHtml(entry.id)}"><img class="latest-image d-block mx-auto mb-3" src="${full}" alt="Latest spectrogram for ${escapeHtml(entry.id)}"></a>${historyHtml ? `<h4 class="h6">Historical grabs</h4><div class="history d-flex pb-2">${historyHtml}</div>` : ''}</div>`;
           cards.append(card);
         }
         for (const entry of entries) {

@@ -8,12 +8,13 @@
     * retrieve it via HTTP from https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/index.json on all hosts, including during local development; do not use local sample data.
     * the `UniqueGrabUrls` property for each grabber contains a collection of URLs for full size active grabber images.
     * full images may be arbitrary dimensions and use different file formats (.jpg and .png are typical)
-    * edit the URLs in `UniqueGrabUrls` by replacing `/full/` with `/thumbnail/` to get a thumbnail.
-    * thumbnails are sized 150x100px and are always in .jpg format.
+    * derive thumbnail URLs from the full image URLs by replacing `/images/` with `/thumbnails/` and replacing the filename extension with `.jpg` (append `.jpg` if there is no extension).
+    * thumbnails are sized 150x100px and their URLs always use a `.jpg` extension, regardless of the full image format.
 * additional information about the last time a grabber was live is sourced from another json file:
     * retrieve it via HTTP from https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/last-active.json on all hosts, including during local development.
 * Active Grabbers Thumbnails
     * At the top of the page there should be a grid of thumbnails showing the latest grabs from all active grabbers. 
+    * Include a grabber in the active thumbnail list only when its `IsActive` property is true and it is enabled; image URLs alone do not make it active.
     * Each thumbnail should link to the grabber details area. 
     * Thumbnails should be 150x100 px. 
     * Use explicit sizing for all thumbnails to prevent the page from shifting as the images are loaded or if loading of some images fails.
@@ -24,7 +25,10 @@
     * Use a heading label similar to "Active Grabbers (63 of 172)"
 * Active Grabber Detail Cards
     * The grabber details area (one per grabber) should appear as a card that shows the grabber details, the full size latest grabber image, and a collection of thumbnails for historical grabs.
+    * Only show detail cards for grabbers included in the active list: their `IsActive` property must be true and they must be enabled.
     * The card title should be the grabber ID.
+    * Give detail cards a subtle box shadow to visually lift them from the page.
+    * Make the grabber ID heading larger than the prior default card title, and keep it dark even when its self-link is visited.
     * Make the card title an anchor that links to its own card.
     * The card subtitle should be formatted like "<name> (<callsign>) in <location> (website)"
     * The card subtitle link to https://www.qrz.com/lookup/<callsign> when displaying the callsign.
@@ -42,8 +46,9 @@
         * URL to a personal website (optional)
     * Dropbox users must ensure their URL returns an _image file_, not a _web page_ that displays an image. To fix this, replace `www.dropbox.com` with `dl.dropboxusercontent.com` in the URL.
     * If the URL contains a `?`, delete it and all the characters after it.
-* The bottom of the page should display a table of all grabbers, including disabled grabbers, and indicate whether each grabber is enabled and when it was last updated.
-    * This area should be collapsible and default to collapsed, with a disclosure chevron beside the heading.
+* The bottom of the page should display a "Grabber Configuration" section with a table of all grabbers, including disabled grabbers, and indicate whether each grabber is enabled and when it was last updated.
+    * Present it as an expanding card that defaults to collapsed.
+    * Style the clickable heading as a prominent white card with hover and keyboard focus feedback, and explicit expand/collapse text with a disclosure chevron.
     * Use striped table with a dark header and mouseover effects.
     * These rules take precedence from top to bottom.
     * If a grabber is disabled, mark its row as gray.
