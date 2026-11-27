@@ -2,45 +2,312 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>QRSS Plus</title>
-    <meta name="description"
-        content="QRSS Plus: live spectrograms, frequency monitoring, and resources for ultra-narrowband ham radio experimenters.">
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QRSS Plus</title>
+  <meta name="description" content="Live radio spectrograms from QRSS grabbers around the world.">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    a {
+      text-decoration: none;
+    }
 
-    <style>
-        a {
-            text-decoration: none;
-        }
+    a:hover {
+      text-decoration: underline;
+    }
 
-        a:hover {
-            text-decoration: underline;
-        }
+    .thumb {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      background: #e9ecef;
+    }
 
-        li {
-            margin-top: 1em;
-        }
-    </style>
+    .thumb-link {
+      display: inline-block;
+    }
+
+    .latest-image {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #f1f3f5;
+    }
+
+    .history {
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .history img {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    .grabber-card {
+      scroll-margin-top: 1rem;
+    }
+
+    .mobile-view .desktop-only {
+      display: none !important;
+    }
+
+    .mobile-view main {
+      max-width: 100%;
+    }
+
+    .mobile-view .active-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: .5rem;
+    }
+
+    .mobile-view .active-grid .thumb-link {
+      width: 150px;
+    }
+
+    #mobile-image-view {
+      display: none;
+    }
+
+    #mobile-image-view.visible {
+      display: block;
+    }
+
+    #mobile-image-view img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+    }
+
+    .status-disabled {
+      background: #e9ecef !important;
+    }
+
+    .status-stale {
+      background: #f8d7da !important;
+    }
+
+    .status-old {
+      background: #fff3cd !important;
+    }
+  </style>
 </head>
 
 <body>
-    <main class="container">
+  <main class="container py-4">
+    <header class="mb-5" id="page-header">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+          <h1 class="mb-1">QRSS Plus</h1>
+          <h2 class="fw-light fs-4 desktop-only">Automatically Updating Active QRSS Grabbers List</h2>
+          <p class="text-muted desktop-only">by <a href="https://swharden.com">Scott Harden (AJ4VD)</a> and <a
+              href="https://sites.google.com/view/andy-g0ftd">Andy (G0FTD)</a></p>
+        </div>
+        <label class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox"
+            id="mobile-toggle"><span class="form-check-label">Mobile view</span></label>
+      </div>
+      <div class="desktop-only">
+        <p><a href="https://swharden.com/blog/2020-10-03-new-age-of-qrss/#qrss-frequency-bands">QRSS Frequencies</a> ·
+          <a href="#request-modification">Request a Modification</a>
+        </p>
+        <p class="small text-muted mb-0">Data last updated: <time id="data-updated">Loading…</time> <span
+            id="updated-age"></span></p>
+        <p class="small text-muted mb-0">Current UTC: <time id="utc-clock"></time></p>
+        <p class="small text-muted">Grabbers update every 10 minutes on the 2s (:02, :12, :22, etc.).</p>
+        <div id="load-error" class="alert alert-warning d-none" role="alert"></div>
+      </div>
+    </header>
 
-        <header class="my-5">
-            <h1 class="display-3">QRSS Plus</h1>
-        </header>
+    <section id="active-section" class="mb-5">
+      <h2 class="h3">Active Grabbers <small class="text-muted fs-6" id="active-count"></small></h2>
+      <div id="active-thumbnails" class="active-grid d-flex flex-wrap gap-2" aria-label="Active grabber thumbnails">
+      </div>
+    </section>
 
-        <article>
-            <h4 class="fw-light">This page is under development...</h4>
-        </article>
+    <section id="mobile-image-view" class="text-center mb-4">
+      <button type="button" class="btn btn-outline-secondary mb-3" id="mobile-back">← All active grabbers</button>
+      <h2 id="mobile-image-title" class="h5"></h2>
+      <img id="mobile-full-image" alt="Full size QRSS grabber image">
+    </section>
 
-    </main>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-        crossorigin="anonymous"></script>
+    <section class="desktop-only mb-5" id="grabber-details">
+      <h2 class="h3 mb-3">Grabber Details</h2>
+      <div id="grabber-cards" class="d-grid gap-3"></div>
+    </section>
+
+    <section class="desktop-only mb-5" id="all-grabbers">
+      <h2 class="h3">All Grabbers</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Callsign</th>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Enabled</th>
+              <th scope="col">Last updated</th>
+            </tr>
+          </thead>
+          <tbody id="grabber-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="desktop-only mb-5" id="request-modification">
+      <h2 class="h3">Request a Modification</h2>
+      <p>To submit or modify a grabber listing, e-mail Andy (G0FTD) at <a
+          href="mailto:punkbiscuit@googlemail.com">punkbiscuit@googlemail.com</a> or post a message to the <a
+          href="https://groups.io/g/qrssknights">Knights QRSS Mailing List</a>. Please provide the latest grabber
+        information:</p>
+      <ul>
+        <li>Callsign</li>
+        <li>Location</li>
+        <li>URL to the grabber image</li>
+        <li>URL to a personal website (optional)</li>
+      </ul>
+      <p>Dropbox users must ensure their URL returns an <em>image file</em>, not a web page that displays an image.
+        Replace <code>www.dropbox.com</code> with <code>dl.dropboxusercontent.com</code> in the URL. If the URL contains
+        a <code>?</code>, delete it and all the characters after it.</p>
+    </section>
+
+    <footer class="desktop-only border-top pt-3 pb-4 text-muted small">
+      <p>© <span id="copyright-year"></span> QRSS.org · by <a href="https://swharden.com">Scott Harden (AJ4VD)</a> and
+        <a href="https://sites.google.com/view/andy-g0ftd">Andy (G0FTD)</a> · <a
+          href="https://github.com/swharden/qrss.org">View source on GitHub</a>
+      </p>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const bucket = 'https://qrss-plus-bucket.s3.us-east-2.amazonaws.com';
+      const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '';
+      const dataBase = local ? './sample-data' : bucket;
+      const params = new URLSearchParams(location.search);
+      let mobile = params.get('view') === 'mobile';
+      document.body.classList.toggle('mobile-view', mobile);
+      document.getElementById('mobile-toggle').checked = mobile;
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+      function setMobile(enabled) {
+        const url = new URL(location.href);
+        if (enabled) url.searchParams.set('view', 'mobile'); else url.searchParams.delete('view');
+        location.href = url.pathname + url.search + url.hash;
+      }
+      document.getElementById('mobile-toggle').addEventListener('change', e => setMobile(e.target.checked));
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+      function safeUrl(value) {
+        try { const u = new URL(value, location.href); return ['http:', 'https:'].includes(u.protocol) ? u.href : ''; } catch { return ''; }
+      }
+      function imageUrl(url) { return safeUrl(url); }
+      function thumbnailUrl(url) {
+        const full = imageUrl(url);
+        if (!full) return '';
+        return full.replace('/full/', '/thumbnail/').replace(/\.(png|jpe?g|gif|webp)(?=($|\?))/i, '.jpg');
+      }
+      function dateValue(value) {
+        if (!value) return null;
+        const iso = String(value).replace(/^(\d{4})\.(\d\d)\.(\d\d)\.(\d\d)\.(\d\d)$/, '$1-$2-$3T$4:$5:00Z');
+        const d = new Date(iso);
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+      function ageText(date) {
+        if (!date) return 'Unknown';
+        const mins = Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
+        if (mins < 1) return 'just now';
+        if (mins < 60) return `${mins} minute${mins === 1 ? '' : 's'} ago`;
+        const hours = Math.floor(mins / 60);
+        if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'} ago`;
+        const days = Math.floor(hours / 24);
+        return `${days} day${days === 1 ? '' : 's'} ago`;
+      }
+      function timeLabel(value) {
+        const date = dateValue(value);
+        return date ? `${date.toLocaleString()} (${ageText(date)})` : 'Never';
+      }
+      function entriesFrom(data) {
+        const source = data.GrabbersById || data.Grabbers || {};
+        return Object.entries(source).map(([id, item]) => {
+          const grabber = item.Grabber || item;
+          const urls = item.UniqueGrabUrls || item.ActiveGrabUrls || [];
+          return { id: grabber.ID || id, grabber, active: !!item.IsActive, urls: Array.isArray(urls) ? urls : [] };
+        });
+      }
+      function showMobileImage(entry, url) {
+        document.getElementById('mobile-image-title').textContent = entry.id;
+        document.getElementById('mobile-full-image').src = url;
+        document.getElementById('mobile-image-view').classList.add('visible');
+        document.getElementById('active-section').hidden = true;
+      }
+      document.getElementById('mobile-back').addEventListener('click', () => {
+        document.getElementById('mobile-image-view').classList.remove('visible');
+        document.getElementById('mobile-full-image').removeAttribute('src');
+        document.getElementById('active-section').hidden = false;
+      });
+      function render(data, lastData) {
+        const entries = entriesFrom(data);
+        const lastActive = lastData.LastActive || {};
+        const active = entries.filter(e => e.grabber.Enabled && (e.active || e.urls.length));
+        document.getElementById('active-count').textContent = `(${active.length} of ${data.TotalCount ?? entries.length})`;
+        document.getElementById('data-updated').textContent = data.Updated ? new Date(data.Updated).toLocaleString() : 'Unknown';
+        document.getElementById('updated-age').textContent = data.Updated ? `(${ageText(dateValue(data.Updated))})` : '';
+        const grid = document.getElementById('active-thumbnails');
+        const cards = document.getElementById('grabber-cards');
+        const rows = document.getElementById('grabber-table');
+        for (const entry of active) {
+          const g = entry.grabber, latest = entry.urls[entry.urls.length - 1] || g.ImageUrl;
+          const full = imageUrl(latest);
+          if (!full) continue;
+          const thumb = thumbnailUrl(latest);
+          const anchor = document.createElement('a');
+          anchor.className = 'thumb-link'; anchor.title = entry.id;
+          if (mobile) {
+            anchor.href = full;
+            anchor.addEventListener('click', e => { e.preventDefault(); showMobileImage(entry, full); });
+          } else anchor.href = `#grabber-${encodeURIComponent(entry.id)}`;
+          const img = document.createElement('img'); img.className = 'thumb rounded border'; img.src = thumb || full; img.alt = `${entry.id} latest spectrogram`; img.loading = 'lazy';
+          img.onerror = () => { if (img.src !== full) img.src = full; };
+          anchor.append(img); grid.append(anchor);
+
+          const call = escapeHtml(g.Callsign || '');
+          const qrz = `https://www.qrz.com/lookup/${encodeURIComponent(g.Callsign || '')}`;
+          const website = safeUrl(g.WebsiteUrl);
+          const subtitle = `${escapeHtml(g.Name)} (<a href="${qrz}" target="_blank" rel="noopener">${call}</a>) in ${escapeHtml(g.Location)}${website ? ` (<a href="${website}" target="_blank" rel="noopener">website</a>)` : ''}`;
+          const history = entry.urls.slice(0, -1).reverse();
+          const historyHtml = history.map((url, i) => {
+            const fullUrl = imageUrl(url), thumbUrl = thumbnailUrl(url);
+            return fullUrl ? `<a href="${fullUrl}" target="_blank" rel="noopener" title="Historical grab ${history.length - i}"><img class="rounded border" loading="lazy" src="${thumbUrl || fullUrl}" alt="Historical grab for ${escapeHtml(entry.id)}"></a>` : '';
+          }).join('');
+          const card = document.createElement('article'); card.className = 'card grabber-card'; card.id = `grabber-${entry.id}`;
+          card.innerHTML = `<div class="card-body"><h3 class="card-title h4">${escapeHtml(entry.id)}</h3><p class="card-subtitle text-muted mb-3">${subtitle}</p><a href="${full}" target="_blank" rel="noopener"><img class="latest-image d-block mx-auto mb-3" src="${full}" alt="Latest spectrogram for ${escapeHtml(entry.id)}"></a>${historyHtml ? `<h4 class="h6">Historical grabs</h4><div class="history d-flex gap-2 pb-2">${historyHtml}</div>` : ''}</div>`;
+          cards.append(card);
+        }
+        for (const entry of entries) {
+          const g = entry.grabber, stamp = lastActive[entry.id] ?? lastActive[g.ID];
+          const updated = dateValue(stamp), days = updated ? (Date.now() - updated.getTime()) / 86400000 : Infinity;
+          const row = document.createElement('tr');
+          row.className = !g.Enabled ? 'status-disabled' : days > 30 ? 'status-stale' : days > 7 ? 'status-old' : '';
+          row.innerHTML = `<th scope="row">${escapeHtml(entry.id)}</th><td>${escapeHtml(g.Callsign)}</td><td>${escapeHtml(g.Name)}</td><td>${escapeHtml(g.Location)}</td><td>${g.Enabled ? 'Yes' : 'No'}</td><td>${escapeHtml(timeLabel(stamp))}</td>`;
+          rows.append(row);
+        }
+      }
+      function tick() {
+        const now = new Date();
+        document.getElementById('utc-clock').textContent = now.toISOString().slice(11, 19) + ' UTC';
+        document.getElementById('updated-age').textContent = window.qrssUpdatedAt ? `(${ageText(window.qrssUpdatedAt)})` : document.getElementById('updated-age').textContent;
+      }
+      setInterval(tick, 1000); tick();
+      Promise.all([fetch(`${dataBase}/index.json`).then(r => { if (!r.ok) throw new Error(`index.json: ${r.status}`); return r.json(); }), fetch(`${dataBase}/last-active.json`).then(r => { if (!r.ok) throw new Error(`last-active.json: ${r.status}`); return r.json(); })])
+        .then(([data, last]) => { window.qrssUpdatedAt = dateValue(data.Updated); render(data, last); tick(); })
+        .catch(error => { const el = document.getElementById('load-error'); el.textContent = `Unable to load grabber data: ${error.message}`; el.classList.remove('d-none'); });
+    })();
+  </script>
 </body>
 
 </html>
