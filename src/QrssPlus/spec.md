@@ -17,6 +17,7 @@
     * Each thumbnail should link to the grabber details area. 
     * Thumbnails should be 150x100 px. 
     * Use explicit sizing for all thumbnails to prevent the page from shifting as the images are loaded or if loading of some images fails.
+    * Give each thumbnail link a fixed 150x100px container with clipped overflow so broken-image alt text cannot change the grid layout.
     * Use a heading label similar to "Active Grabbers (63 of 172)"
 * Active Grabber Detail Cards
     * The grabber details area (one per grabber) should appear as a card that shows the grabber details, the full size latest grabber image, and a collection of thumbnails for historical grabs.

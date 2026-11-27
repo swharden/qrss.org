@@ -18,14 +18,26 @@
     }
 
     .thumb {
+      display: block;
       width: 150px;
       height: 100px;
+      min-width: 150px;
+      min-height: 100px;
+      flex: 0 0 150px;
       object-fit: cover;
       background: #e9ecef;
+      color: transparent;
+      font-size: 0;
     }
 
     .thumb-link {
-      display: inline-block;
+      display: block;
+      width: 150px;
+      height: 100px;
+      flex: 0 0 150px;
+      overflow: hidden;
+      background: #e9ecef;
+      line-height: 0;
     }
 
     .latest-image {
@@ -43,7 +55,28 @@
     .history img {
       width: 150px;
       height: 100px;
+      min-width: 150px;
+      min-height: 100px;
+      flex: 0 0 150px;
       object-fit: cover;
+      background: #e9ecef;
+    }
+
+    .grabber-table-toggle {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .grabber-table-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .grabber-table-toggle::before {
+      content: "＋ ";
+    }
+
+    details[open] > .grabber-table-toggle::before {
+      content: "− ";
     }
 
     .grabber-card {
@@ -66,6 +99,8 @@
 
     .mobile-view .active-grid .thumb-link {
       width: 150px;
+      height: 100px;
+      flex: 0 0 150px;
     }
 
     #mobile-image-view {
@@ -139,22 +174,24 @@
     </section>
 
     <section class="desktop-only mb-5" id="all-grabbers">
-      <h2 class="h3">All Grabbers</h2>
-      <div class="table-responsive">
-        <table class="table table-sm table-hover align-middle">
-          <thead>
-            <tr>
-              <th scope="col">ID</th>
-              <th scope="col">Callsign</th>
-              <th scope="col">Name</th>
-              <th scope="col">Location</th>
-              <th scope="col">Enabled</th>
-              <th scope="col">Last updated</th>
-            </tr>
-          </thead>
-          <tbody id="grabber-table"></tbody>
-        </table>
-      </div>
+      <details>
+        <summary class="h3 grabber-table-toggle">All Grabbers</summary>
+        <div class="table-responsive mt-3">
+          <table class="table table-sm table-striped table-hover align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Callsign</th>
+                <th scope="col">Name</th>
+                <th scope="col">Location</th>
+                <th scope="col">Enabled</th>
+                <th scope="col">Last updated</th>
+              </tr>
+            </thead>
+            <tbody id="grabber-table"></tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <section class="desktop-only mb-5" id="request-modification">
