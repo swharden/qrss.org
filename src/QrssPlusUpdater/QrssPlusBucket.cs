@@ -1,5 +1,7 @@
 using Amazon.S3;
 using Amazon.S3.Model;
+using System.Text.Json;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace QrssPlusUpdater;
 
@@ -46,11 +48,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         if (grab.OriginalData is null)
             return null; // do nothing if the grab has no data
 
-        string filename = Path.GetFileName(grab.OriginalFilename);
-        if (string.IsNullOrWhiteSpace(filename))
-            throw new ArgumentException("The grab must have a valid original filename.", nameof(grab));
-
-        string key = $"grabs/{folderName}/{grab.Grabber.ID}-{filename}";
+        string key = $"grabs/{folderName}/{grab.Grabber.ID}-{grab.OriginalFilename}";
 
         using var data = new MemoryStream(grab.OriginalData, writable: false);
         await s3Client.PutObjectAsync(new PutObjectRequest
@@ -105,5 +103,41 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         public required DateTime Ended { get; set; }
         public required TimeSpan Elapsed { get; set; }
         public required Dictionary<string, string?> KeysById { get; set; }
+    }
+
+    public async Task UploadLatestGrabsJson(GrabberCollection grabberCollection, QrssPlusBucket.UploadReport ulReport, CancellationToken ct = default)
+    {
+        List<LatestRecord> records = [];
+        foreach (Grabber grabber in grabberCollection.Grabbers)
+        {
+            LatestRecord record = new()
+            {
+                Grabber = grabber,
+                LatestImageUrl = ulReport.KeysById.GetValueOrDefault(grabber.ID),
+            };
+            records.Add(record);
+        }
+
+        string json = JsonSerializer.Serialize(records);
+        await UploadJson(json, "latest.json", ct);
+    }
+
+    private async Task UploadJson(string json, string key, CancellationToken ct)
+    {
+        using AmazonS3Client s3Client = Credentials.CreateClient();
+
+        await s3Client.PutObjectAsync(new PutObjectRequest
+        {
+            BucketName = Credentials.BucketName,
+            Key = key,
+            ContentBody = json,
+            ContentType = "application/json",
+        }, ct);
+    }
+
+    public class LatestRecord()
+    {
+        public required Grabber Grabber { get; set; }
+        public required string? LatestImageUrl { get; set; }
     }
 }

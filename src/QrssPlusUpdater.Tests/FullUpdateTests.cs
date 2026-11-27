@@ -1,10 +1,10 @@
 namespace QrssPlusUpdater.Tests;
 
-internal class QrssPlusBucketTests
+internal class FullUpdateTests
 {
     [Test]
-    [Explicit("requires an AWS CLI login with access to qrss-plus-bucket")]
-    public async Task Test_QrssPlusBucket_UpdateGrabberImages()
+    [Explicit("requires an AWS CLI login")]
+    public async Task Test_QrssPlus_FullUpdate()
     {
         GrabberCollection grabberCollection = await GrabberCollection.DownloadFromGitHub();
 
@@ -15,9 +15,6 @@ internal class QrssPlusBucketTests
         QrssPlusBucket.UploadReport ulReport = await bucket.UploadInParallel(dlReport.Grabs);
         Console.WriteLine($"Uploaded {ulReport.UploadCount} grabs in {ulReport.Elapsed.TotalSeconds} sec");
 
-        foreach (string key in ulReport.KeysById.Values.OfType<string>())
-        {
-            Console.WriteLine(key);
-        }
+        await bucket.UploadLatestGrabsJson(grabberCollection, ulReport);
     }
 }
