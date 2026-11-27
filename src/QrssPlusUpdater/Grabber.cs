@@ -2,7 +2,6 @@
 
 public class Grabber
 {
-    // #ID,callsign,title,name,location,website,file
     public required string ID { get; set; }
     public required string Callsign { get; set; }
     public required string Title { get; set; }
@@ -17,6 +16,9 @@ public class Grabber
     /// </summary>
     public string? Validate()
     {
+        if (ID.Contains('-')) // TODO: IsAlphaNumeric()
+            return "grabber ID must only contain alphanumeric characters";
+
         if (Callsign.Length < 3 || Callsign.Length > 10)
             return "invalid callsign length";
 
@@ -73,7 +75,7 @@ public class Grabber
         // TODO: more line validation?
         Grabber grabber = new()
         {
-            ID = parts[0],
+            ID = parts[0].ToLower(),
             Callsign = parts[1],
             Title = parts[2],
             Name = parts[3],

@@ -13,15 +13,26 @@ public class Grab
     public static async Task<Grab> Download(Grabber grabber, HttpClient httpClient)
     {
         DateTime downloadStarted = DateTime.UtcNow;
-        HttpResponseMessage response = await httpClient.GetAsync(grabber.ImageUrl);
+        byte[]? bytes = null;
+        HttpResponseMessage? response = null;
+        try
+        {
+            response = await httpClient.GetAsync(grabber.ImageUrl);
+            if (response.IsSuccessStatusCode)
+                bytes = await response.Content.ReadAsByteArrayAsync();
+        }
+        catch
+        {
+            // do nothing
+        }
         DateTime downloadEnded = DateTime.UtcNow;
 
         return new Grab()
         {
             Grabber = grabber,
             OriginalFilename = Path.GetFileName(grabber.ImageUrl),
-            OriginalData = response.IsSuccessStatusCode ? await response.Content.ReadAsByteArrayAsync() : null,
-            ResponseCode = (int)response.StatusCode,
+            OriginalData = bytes,
+            ResponseCode = response is not null ? (int)response.StatusCode : -1,
             DownloadStarted = downloadStarted,
             DownloadEnded = downloadEnded,
             DownloadTime = downloadEnded - downloadStarted,

@@ -6,6 +6,14 @@ public class GrabberCollection
 
     public GrabberCollection(IEnumerable<Grabber> grabbers)
     {
+        HashSet<string> ids = [];
+        foreach (Grabber grabber in grabbers)
+        {
+            if (ids.Contains(grabber.ID))
+                throw new InvalidOperationException($"Duplicate grabber ID: {grabbers}");
+            ids.Add(grabber.ID);
+        }
+
         Grabbers.AddRange(grabbers);
     }
 
@@ -24,19 +32,19 @@ public class GrabberCollection
         return FromCsv(csv);
     }
 
-    public static async Task<GrabberCollection> FromQrssPlusGitHub()
+    public static async Task<GrabberCollection> DownloadFromGitHub()
     {
         string url = "https://raw.githubusercontent.com/swharden/QRSSplus/refs/heads/master/grabbers.csv";
         return await FromUrl(url);
     }
 
-    public async Task<List<Grab>> DownloadInParallel(HttpClient? httpClient = null, CancellationToken ct = default)
+    public async Task<List<Grab>> DownloadInParallel(int limit = int.MaxValue, HttpClient? httpClient = null, CancellationToken ct = default)
     {
         httpClient ??= new();
         List<Grab> grabs = [];
 
         await Parallel.ForEachAsync(
-            Grabbers,
+            Grabbers.Where(x => x.Enabled).Take(limit),
             new ParallelOptions
             {
                 MaxDegreeOfParallelism = 8,
