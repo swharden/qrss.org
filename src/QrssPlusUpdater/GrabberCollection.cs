@@ -29,4 +29,25 @@ public class GrabberCollection
         string url = "https://raw.githubusercontent.com/swharden/QRSSplus/refs/heads/master/grabbers.csv";
         return await FromUrl(url);
     }
+
+    public async Task<List<Grab>> DownloadInParallel(HttpClient? httpClient = null, CancellationToken ct = default)
+    {
+        httpClient ??= new();
+        List<Grab> grabs = [];
+
+        await Parallel.ForEachAsync(
+            Grabbers,
+            new ParallelOptions
+            {
+                MaxDegreeOfParallelism = 8,
+                CancellationToken = ct,
+            },
+            async (grabber, ct) =>
+            {
+                Grab grab = await grabber.Download(httpClient);
+                grabs.Add(grab);
+            });
+
+        return grabs;
+    }
 }

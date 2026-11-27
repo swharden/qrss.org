@@ -1,6 +1,4 @@
-﻿using System.Diagnostics;
-
-namespace QrssPlusUpdater;
+﻿namespace QrssPlusUpdater;
 
 public class Grab
 {
@@ -8,13 +6,15 @@ public class Grab
     public required string OriginalFilename { get; set; }
     public required byte[]? OriginalData { get; set; }
     public required int ResponseCode { get; set; }
-    public required TimeSpan ResponseTime { get; set; }
+    public required DateTime DownloadStarted { get; set; }
+    public required DateTime DownloadEnded { get; set; }
+    public required TimeSpan DownloadTime { get; set; }
 
     public static async Task<Grab> Download(Grabber grabber, HttpClient httpClient)
     {
-        Stopwatch sw = Stopwatch.StartNew();
+        DateTime downloadStarted = DateTime.UtcNow;
         HttpResponseMessage response = await httpClient.GetAsync(grabber.ImageUrl);
-        sw.Stop();
+        DateTime downloadEnded = DateTime.UtcNow;
 
         return new Grab()
         {
@@ -22,7 +22,9 @@ public class Grab
             OriginalFilename = Path.GetFileName(grabber.ImageUrl),
             OriginalData = response.IsSuccessStatusCode ? await response.Content.ReadAsByteArrayAsync() : null,
             ResponseCode = (int)response.StatusCode,
-            ResponseTime = sw.Elapsed,
+            DownloadStarted = downloadStarted,
+            DownloadEnded = downloadEnded,
+            DownloadTime = downloadEnded - downloadStarted,
         };
     }
 }
