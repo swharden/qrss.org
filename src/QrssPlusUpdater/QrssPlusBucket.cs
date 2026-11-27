@@ -1,6 +1,7 @@
 using Amazon.S3;
 using Amazon.S3.Model;
 using System.Collections.Concurrent;
+using System.Globalization;
 using System.Text.Json;
 using static QrssPlusUpdater.QrssPlusBucket;
 
@@ -224,9 +225,44 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
     public async Task<List<string>> DeleteOldFolders(double maxAgeHours = 2)
     {
         List<string> deletedFolderKeys = [];
-        // TODO: find all folders in  /grabs/
-        // TODO: assume they are named according to the UTC DateTime "yyyy.MM.dd.HH.mm"
-        // TODO: delete every folder older than maxAgeHours
+        if (!double.IsFinite(maxAgeHours) || maxAgeHours < 0)
+            throw new ArgumentOutOfRangeException(nameof(maxAgeHours), "Age must be a finite, non-negative number of hours.");
+
+        using AmazonS3Client s3Client = Credentials.CreateClient();
+        DateTime cutoffUtc = DateTime.UtcNow.AddHours(-maxAgeHours);
+        string? continuationToken = null;
+
+        do
+        {
+            ListObjectsV2Response response = await s3Client.ListObjectsV2Async(
+                new ListObjectsV2Request
+                {
+                    BucketName = Credentials.BucketName,
+                    Prefix = "grabs/",
+                    Delimiter = "/",
+                    ContinuationToken = continuationToken,
+                });
+
+            foreach (string folderPrefix in response.CommonPrefixes ?? [])
+            {
+                string folderName = folderPrefix["grabs/".Length..].TrimEnd('/');
+                if (DateTime.TryParseExact(
+                        folderName,
+                        "yyyy.MM.dd.HH.mm",
+                        CultureInfo.InvariantCulture,
+                        DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                        out DateTime folderUtc)
+                    && folderUtc < cutoffUtc)
+                {
+                    await DeleteExistingFolder(s3Client, folderName, CancellationToken.None);
+                    deletedFolderKeys.Add(folderPrefix);
+                }
+            }
+
+            continuationToken = response.IsTruncated == true ? response.NextContinuationToken : null;
+        }
+        while (continuationToken is not null);
+
         return deletedFolderKeys;
     }
 
