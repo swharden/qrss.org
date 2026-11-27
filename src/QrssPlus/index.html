@@ -17,6 +17,24 @@
       --bs-card-bg: #fff;
     }
 
+    .card-header-themed {
+      background: #17324d;
+      color: #f8f9fa;
+    }
+
+    .card-header-themed .card-title,
+    .card-header-themed h1,
+    .card-header-themed h2,
+    .card-header-themed h3,
+    .card-header-themed h4 {
+      color: inherit;
+    }
+
+    #grabber-table-heading th {
+      background: #17324d;
+      color: #f8f9fa;
+    }
+
     a {
       text-decoration: none;
     }
@@ -116,51 +134,8 @@
       box-shadow: none;
     }
 
-    .grabber-table-toggle {
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
-      margin: 0;
-      background: #fff;
-      border: 1px solid #ced4da;
-      border-radius: .5rem;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, .12);
-      transition: background-color .15s ease, box-shadow .15s ease;
-    }
-
-    .grabber-table-toggle:hover {
-      background: #f8f9fa;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, .18);
-    }
-
-    .grabber-table-toggle:focus-visible {
-      outline: 3px solid rgba(13, 110, 253, .5);
-      outline-offset: 2px;
-    }
-
-    .grabber-table-toggle::after {
-      content: "Click to expand";
-      margin-left: auto;
-      color: #495057;
-      font-size: .9rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .grabber-table-toggle::-webkit-details-marker {
-      display: none;
-    }
-
-    .grabber-table-toggle::after {
-      content: "Click to expand  ⌄";
-    }
-
-    details[open] > .grabber-table-toggle::after {
-      content: "Click to collapse  ⌃";
+    #all-grabbers[hidden] {
+      display: none !important;
     }
 
     .grabber-card {
@@ -227,16 +202,25 @@
       object-fit: contain;
     }
 
-    .status-disabled {
-      background: #e9ecef !important;
+    #grabber-table tr.status-disabled > * {
+      --bs-table-bg: #e9ecef;
+      --bs-table-accent-bg: #e9ecef;
+      --bs-table-hover-bg: #e9ecef;
+      background-color: #e9ecef !important;
     }
 
-    .status-stale {
-      background: #f8d7da !important;
+    #grabber-table tr.status-stale > * {
+      --bs-table-bg: #f8d7da;
+      --bs-table-accent-bg: #f8d7da;
+      --bs-table-hover-bg: #f8d7da;
+      background-color: #f8d7da !important;
     }
 
-    .status-old {
-      background: #fff3cd !important;
+    #grabber-table tr.status-old > * {
+      --bs-table-bg: #fff3cd;
+      --bs-table-accent-bg: #fff3cd;
+      --bs-table-hover-bg: #fff3cd;
+      background-color: #fff3cd !important;
     }
   </style>
 </head>
@@ -266,6 +250,33 @@
       </div>
     </header>
 
+    <nav class="desktop-only mb-3" aria-label="QRSS dashboards">
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-outline-secondary">Geophysical Alert</button>
+        <button type="button" class="btn btn-outline-secondary">Aurora Forecast</button>
+        <button type="button" class="btn btn-outline-secondary">Sunlit Map</button>
+        <button type="button" class="btn btn-primary" id="grabber-dashboard-toggle" aria-controls="all-grabbers" aria-expanded="false">Grabber Dashboard</button>
+      </div>
+    </nav>
+
+    <section class="desktop-only mb-5" id="all-grabbers" hidden>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+          <thead id="grabber-table-heading">
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Callsign</th>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Enabled</th>
+              <th scope="col">Last updated</th>
+            </tr>
+          </thead>
+          <tbody id="grabber-table"></tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="active-section" class="mb-5">
       <h2 class="h3">Active Grabbers <small class="text-muted fs-6" id="active-count"></small></h2>
       <div id="active-thumbnails" class="active-grid d-flex flex-wrap" aria-label="Active grabber thumbnails">
@@ -275,27 +286,6 @@
     <section class="desktop-only mb-5" id="grabber-details">
       <h2 class="h3 mb-3">Grabber Details</h2>
       <div id="grabber-cards" class="d-grid gap-3"></div>
-    </section>
-
-    <section class="desktop-only mb-5" id="all-grabbers">
-      <details>
-        <summary class="h3 grabber-table-toggle">Grabber Configuration</summary>
-        <div class="table-responsive mt-3">
-          <table class="table table-sm table-striped table-hover align-middle">
-            <thead class="table-dark">
-              <tr>
-                <th scope="col">ID</th>
-                <th scope="col">Callsign</th>
-                <th scope="col">Name</th>
-                <th scope="col">Location</th>
-                <th scope="col">Enabled</th>
-                <th scope="col">Last updated</th>
-              </tr>
-            </thead>
-            <tbody id="grabber-table"></tbody>
-          </table>
-        </div>
-      </details>
     </section>
 
     <section class="desktop-only card mb-5" id="request-modification">
@@ -347,6 +337,12 @@
         location.href = url.pathname + url.search + url.hash;
       }
       document.getElementById('mobile-toggle').addEventListener('change', e => setMobile(e.target.checked));
+      const dashboardToggle = document.getElementById('grabber-dashboard-toggle');
+      const grabberConfiguration = document.getElementById('all-grabbers');
+      dashboardToggle.addEventListener('click', () => {
+        grabberConfiguration.hidden = !grabberConfiguration.hidden;
+        dashboardToggle.setAttribute('aria-expanded', String(!grabberConfiguration.hidden));
+      });
       function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
@@ -473,7 +469,7 @@
           const g = entry.grabber, stamp = lastActive[entry.id] ?? lastActive[g.ID];
           const updated = dateValue(stamp), days = updated ? (Date.now() - updated.getTime()) / 86400000 : Infinity;
           const row = document.createElement('tr');
-          row.className = !g.Enabled ? 'status-disabled' : days > 30 ? 'status-stale' : days > 7 ? 'status-old' : '';
+          row.className = !g.Enabled ? 'status-disabled' : !updated || days > 30 ? 'status-stale' : days > 7 ? 'status-old' : '';
           row.innerHTML = `<th scope="row">${escapeHtml(entry.id)}</th><td>${escapeHtml(g.Callsign)}</td><td>${escapeHtml(g.Name)}</td><td>${escapeHtml(g.Location)}</td><td>${g.Enabled ? 'Yes' : 'No'}</td><td>${escapeHtml(timeLabel(stamp))}</td>`;
           rows.append(row);
         }

@@ -1,5 +1,6 @@
 # Specification for Agents
 * This website is QRSS Plus (Live radio spectrograms from QRSS grabbers around the world)
+* The QRSS Plus updater retains grab image folders for 8 hours before deleting them from the bucket.
 * index.html should display a collection of active QRSS Grabbers
 * Use Bootstrap 5 for CSS styling
 * Use a fluid layout that occupies the available page width.
@@ -46,14 +47,12 @@
         * URL to a personal website (optional)
     * Dropbox users must ensure their URL returns an _image file_, not a _web page_ that displays an image. To fix this, replace `www.dropbox.com` with `dl.dropboxusercontent.com` in the URL.
     * If the URL contains a `?`, delete it and all the characters after it.
-* The bottom of the page should display a "Grabber Configuration" section with a table of all grabbers, including disabled grabbers, and indicate whether each grabber is enabled and when it was last updated.
-    * Present it as an expanding card that defaults to collapsed.
-    * Style the clickable heading as a prominent white card with hover and keyboard focus feedback, and explicit expand/collapse text with a disclosure chevron.
-    * Use striped table with a dark header and mouseover effects.
-    * These rules take precedence from top to bottom.
-    * If a grabber is disabled, mark its row as gray.
-    * If an enabled grabber hasn't been active in more than 30 days, mark it as red.
-    * If an enabled grabber hasn't updated in more than 7 days, mark it as yellow.
+* Near the top of the page, show buttons labeled "Geophysical Alert", "Aurora Forecast", "Sunlit Map", and "Grabber Dashboard".
+    * The first three buttons have no action for now.
+    * Clicking "Grabber Dashboard" reveals or hides the grabber table; the table is hidden by default and displayed outside a card without a separate heading.
+* The Grabber Dashboard table appears above Active Grabbers and lists all grabbers, including disabled grabbers, indicating whether each grabber is enabled and when it was last updated.
+    * Match the table heading background to the card header theme and use light text; retain mouseover effects without striped row coloring.
+    * Apply row colors in this order: disabled grabbers are gray; enabled grabbers with no update time or no activity for more than 30 days are red; other enabled grabbers that have not updated in more than 7 days are yellow.
 * Header:
     * Title: QRSS Plus
     * Subtitle: Automatically Updating Active QRSS Grabbers List
