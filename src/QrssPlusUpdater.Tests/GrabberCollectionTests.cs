@@ -19,7 +19,7 @@ public class GrabberCollectionTests
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(grabber1.ID, Is.EqualTo("AA7US"));
+            Assert.That(grabber1.ID, Is.EqualTo("aa7us"));
             Assert.That(grabber1.Callsign, Is.EqualTo("AA7US"));
             Assert.That(grabber1.Title, Is.EqualTo("Variable band"));
             Assert.That(grabber1.Name, Is.EqualTo("John"));
