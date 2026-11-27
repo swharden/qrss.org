@@ -9,6 +9,14 @@
   <link rel="shortcut icon" href="/favicon.ico">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
+    body {
+      background: #f1f3f5;
+    }
+
+    .card {
+      --bs-card-bg: #fff;
+    }
+
     a {
       text-decoration: none;
     }
@@ -28,21 +36,47 @@
       background: #e9ecef;
       color: transparent;
       font-size: 0;
+      border: 2px solid #343a40 !important;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .thumb-link {
       display: block;
+      position: relative;
       width: 150px;
       height: 100px;
       flex: 0 0 150px;
       overflow: hidden;
       background: #e9ecef;
       line-height: 0;
+      border-radius: 0;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, .5);
+    }
+
+    .thumb-label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: max-content;
+      max-width: 100%;
+      overflow: hidden;
+      padding: .1rem .25rem;
+      background: rgba(0, 0, 0, .7);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .active-grid {
+      gap: .75rem;
     }
 
     .latest-image {
       max-width: 100%;
-      max-height: 70vh;
       object-fit: contain;
       background: #f1f3f5;
     }
@@ -50,6 +84,18 @@
     .history {
       overflow-x: auto;
       white-space: nowrap;
+      column-gap: .75rem;
+      padding: .5rem .35rem .75rem;
+    }
+
+    .history a {
+      display: block;
+      width: 150px;
+      height: 100px;
+      flex: 0 0 150px;
+      overflow: hidden;
+      border-radius: 0;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, .5);
     }
 
     .history img {
@@ -60,23 +106,31 @@
       flex: 0 0 150px;
       object-fit: cover;
       background: #e9ecef;
+      border: 2px solid #343a40 !important;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .grabber-table-toggle {
       cursor: pointer;
       list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .grabber-table-toggle::-webkit-details-marker {
       display: none;
     }
 
-    .grabber-table-toggle::before {
-      content: "＋ ";
+    .grabber-table-toggle::after {
+      content: "⌄";
+      color: #6c757d;
+      font-size: 1.25rem;
     }
 
-    details[open] > .grabber-table-toggle::before {
-      content: "− ";
+    details[open] > .grabber-table-toggle::after {
+      content: "⌃";
     }
 
     .grabber-card {
@@ -94,7 +148,7 @@
     .mobile-view .active-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: .5rem;
+      gap: .75rem;
     }
 
     .mobile-view .active-grid .thumb-link {
@@ -103,17 +157,33 @@
       flex: 0 0 150px;
     }
 
-    #mobile-image-view {
+    .image-viewer[hidden] {
       display: none;
     }
 
-    #mobile-image-view.visible {
-      display: block;
+    .image-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      padding: 1rem;
+      background: rgba(0, 0, 0, .96);
+      color: #fff;
     }
 
-    #mobile-image-view img {
+    .image-viewer-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .image-viewer img {
+      display: block;
       max-width: 100%;
-      max-height: 82vh;
+      max-height: calc(100vh - 5rem);
+      margin: auto;
       object-fit: contain;
     }
 
@@ -132,7 +202,7 @@
 </head>
 
 <body>
-  <main class="container py-4">
+  <main class="container-fluid px-3 px-lg-4 py-4">
     <header class="mb-5" id="page-header">
       <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
         <div>
@@ -158,14 +228,8 @@
 
     <section id="active-section" class="mb-5">
       <h2 class="h3">Active Grabbers <small class="text-muted fs-6" id="active-count"></small></h2>
-      <div id="active-thumbnails" class="active-grid d-flex flex-wrap gap-2" aria-label="Active grabber thumbnails">
+      <div id="active-thumbnails" class="active-grid d-flex flex-wrap" aria-label="Active grabber thumbnails">
       </div>
-    </section>
-
-    <section id="mobile-image-view" class="text-center mb-4">
-      <button type="button" class="btn btn-outline-secondary mb-3" id="mobile-back">← All active grabbers</button>
-      <h2 id="mobile-image-title" class="h5"></h2>
-      <img id="mobile-full-image" alt="Full size QRSS grabber image">
     </section>
 
     <section class="desktop-only mb-5" id="grabber-details">
@@ -194,8 +258,9 @@
       </details>
     </section>
 
-    <section class="desktop-only mb-5" id="request-modification">
-      <h2 class="h3">Request a Modification</h2>
+    <section class="desktop-only card mb-5" id="request-modification">
+      <div class="card-body">
+      <h2 class="h3 card-title">Request a Modification</h2>
       <p>To submit or modify a grabber listing, e-mail Andy (G0FTD) at <a
           href="mailto:punkbiscuit@googlemail.com">punkbiscuit@googlemail.com</a> or post a message to the <a
           href="https://groups.io/g/qrssknights">Knights QRSS Mailing List</a>. Please provide the latest grabber
@@ -209,6 +274,7 @@
       <p>Dropbox users must ensure their URL returns an <em>image file</em>, not a web page that displays an image.
         Replace <code>www.dropbox.com</code> with <code>dl.dropboxusercontent.com</code> in the URL. If the URL contains
         a <code>?</code>, delete it and all the characters after it.</p>
+      </div>
     </section>
 
     <footer class="desktop-only border-top pt-3 pb-4 text-muted small">
@@ -218,12 +284,17 @@
       </p>
     </footer>
   </main>
+  <div id="image-viewer" class="image-viewer" role="dialog" aria-modal="true" aria-label="Full size grabber image viewer" hidden>
+    <div class="image-viewer-toolbar">
+      <h2 id="image-viewer-title" class="h5 mb-0"></h2>
+      <button id="image-viewer-close" type="button" class="btn btn-light" aria-label="Close image viewer">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <img id="image-viewer-image" alt="Full size QRSS grabber image">
+  </div>
   <script>
     (() => {
       'use strict';
       const bucket = 'https://qrss-plus-bucket.s3.us-east-2.amazonaws.com';
-      const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '';
-      const dataBase = local ? './sample-data' : bucket;
       const params = new URLSearchParams(location.search);
       let mobile = params.get('view') === 'mobile';
       document.body.classList.toggle('mobile-view', mobile);
@@ -276,16 +347,26 @@
           return { id: grabber.ID || id, grabber, active: !!item.IsActive, urls: Array.isArray(urls) ? urls : [] };
         });
       }
-      function showMobileImage(entry, url) {
-        document.getElementById('mobile-image-title').textContent = entry.id;
-        document.getElementById('mobile-full-image').src = url;
-        document.getElementById('mobile-image-view').classList.add('visible');
-        document.getElementById('active-section').hidden = true;
+      const viewer = document.getElementById('image-viewer');
+      const viewerImage = document.getElementById('image-viewer-image');
+      function closeImageViewer() {
+        viewer.hidden = true;
+        viewerImage.removeAttribute('src');
+        document.body.style.overflow = '';
       }
-      document.getElementById('mobile-back').addEventListener('click', () => {
-        document.getElementById('mobile-image-view').classList.remove('visible');
-        document.getElementById('mobile-full-image').removeAttribute('src');
-        document.getElementById('active-section').hidden = false;
+      document.getElementById('image-viewer-close').addEventListener('click', closeImageViewer);
+      viewer.addEventListener('click', e => { if (e.target === viewer) closeImageViewer(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !viewer.hidden) closeImageViewer(); });
+      document.addEventListener('click', e => {
+        const link = e.target.closest('a[data-image-viewer]');
+        if (!link) return;
+        e.preventDefault();
+        document.getElementById('image-viewer-title').textContent = link.dataset.imageTitle || 'QRSS Grabber image';
+        viewerImage.src = link.href;
+        viewerImage.alt = `Full size image for ${link.dataset.imageTitle || 'QRSS grabber'}`;
+        viewer.hidden = false;
+        document.body.style.overflow = 'hidden';
+        document.getElementById('image-viewer-close').focus();
       });
       function render(data, lastData) {
         const entries = entriesFrom(data);
@@ -306,11 +387,13 @@
           anchor.className = 'thumb-link'; anchor.title = entry.id;
           if (mobile) {
             anchor.href = full;
-            anchor.addEventListener('click', e => { e.preventDefault(); showMobileImage(entry, full); });
+            anchor.dataset.imageViewer = '';
+            anchor.dataset.imageTitle = entry.id;
           } else anchor.href = `#grabber-${encodeURIComponent(entry.id)}`;
-          const img = document.createElement('img'); img.className = 'thumb rounded border'; img.src = thumb || full; img.alt = `${entry.id} latest spectrogram`; img.loading = 'lazy';
+          const img = document.createElement('img'); img.className = 'thumb border'; img.src = thumb || full; img.alt = `${entry.id} latest spectrogram`; img.loading = 'lazy';
           img.onerror = () => { if (img.src !== full) img.src = full; };
-          anchor.append(img); grid.append(anchor);
+          const label = document.createElement('span'); label.className = 'thumb-label'; label.textContent = entry.id;
+          anchor.append(img, label); grid.append(anchor);
 
           const call = escapeHtml(g.Callsign || '');
           const qrz = `https://www.qrz.com/lookup/${encodeURIComponent(g.Callsign || '')}`;
@@ -319,10 +402,11 @@
           const history = entry.urls.slice(0, -1).reverse();
           const historyHtml = history.map((url, i) => {
             const fullUrl = imageUrl(url), thumbUrl = thumbnailUrl(url);
-            return fullUrl ? `<a href="${fullUrl}" target="_blank" rel="noopener" title="Historical grab ${history.length - i}"><img class="rounded border" loading="lazy" src="${thumbUrl || fullUrl}" alt="Historical grab for ${escapeHtml(entry.id)}"></a>` : '';
+            const title = `${entry.id} historical grab ${history.length - i}`;
+            return fullUrl ? `<a href="${fullUrl}" data-image-viewer data-image-title="${escapeHtml(title)}" title="${escapeHtml(title)}"><img loading="lazy" src="${thumbUrl || fullUrl}" alt="Historical grab for ${escapeHtml(entry.id)}"></a>` : '';
           }).join('');
           const card = document.createElement('article'); card.className = 'card grabber-card'; card.id = `grabber-${entry.id}`;
-          card.innerHTML = `<div class="card-body"><h3 class="card-title h4">${escapeHtml(entry.id)}</h3><p class="card-subtitle text-muted mb-3">${subtitle}</p><a href="${full}" target="_blank" rel="noopener"><img class="latest-image d-block mx-auto mb-3" src="${full}" alt="Latest spectrogram for ${escapeHtml(entry.id)}"></a>${historyHtml ? `<h4 class="h6">Historical grabs</h4><div class="history d-flex gap-2 pb-2">${historyHtml}</div>` : ''}</div>`;
+          card.innerHTML = `<div class="card-body"><h3 class="card-title h4">${escapeHtml(entry.id)}</h3><p class="card-subtitle text-muted mb-3">${subtitle}</p><a href="${full}" data-image-viewer data-image-title="${escapeHtml(entry.id)}"><img class="latest-image d-block mx-auto mb-3" src="${full}" alt="Latest spectrogram for ${escapeHtml(entry.id)}"></a>${historyHtml ? `<h4 class="h6">Historical grabs</h4><div class="history d-flex pb-2">${historyHtml}</div>` : ''}</div>`;
           cards.append(card);
         }
         for (const entry of entries) {
@@ -340,7 +424,7 @@
         document.getElementById('updated-age').textContent = window.qrssUpdatedAt ? `(${ageText(window.qrssUpdatedAt)})` : document.getElementById('updated-age').textContent;
       }
       setInterval(tick, 1000); tick();
-      Promise.all([fetch(`${dataBase}/index.json`).then(r => { if (!r.ok) throw new Error(`index.json: ${r.status}`); return r.json(); }), fetch(`${dataBase}/last-active.json`).then(r => { if (!r.ok) throw new Error(`last-active.json: ${r.status}`); return r.json(); })])
+      Promise.all([fetch(`${bucket}/index.json`).then(r => { if (!r.ok) throw new Error(`index.json: ${r.status}`); return r.json(); }), fetch(`${bucket}/last-active.json`).then(r => { if (!r.ok) throw new Error(`last-active.json: ${r.status}`); return r.json(); })])
         .then(([data, last]) => { window.qrssUpdatedAt = dateValue(data.Updated); render(data, last); tick(); })
         .catch(error => { const el = document.getElementById('load-error'); el.textContent = `Unable to load grabber data: ${error.message}`; el.classList.remove('d-none'); });
     })();

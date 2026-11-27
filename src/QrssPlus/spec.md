@@ -2,22 +2,25 @@
 * This website is QRSS Plus (Live radio spectrograms from QRSS grabbers around the world)
 * index.html should display a collection of active QRSS Grabbers
 * Use Bootstrap 5 for CSS styling
+* Use a fluid layout that occupies the available page width.
+* Use a light gray page background and white backgrounds for cards.
 * data for each grabber (grabber info, active state, and recent images) is sourced from a json file:
-    * when developing locally, it's ./sample-data/index.json
-    * when deployed, it's https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/index.json
+    * retrieve it via HTTP from https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/index.json on all hosts, including during local development; do not use local sample data.
     * the `UniqueGrabUrls` property for each grabber contains a collection of URLs for full size active grabber images.
     * full images may be arbitrary dimensions and use different file formats (.jpg and .png are typical)
     * edit the URLs in `UniqueGrabUrls` by replacing `/full/` with `/thumbnail/` to get a thumbnail.
     * thumbnails are sized 150x100px and are always in .jpg format.
 * additional information about the last time a grabber was live is sourced from another json file:
-    * when developing locally, it's ./sample-data/last-active.json
-    * when deployed, it's https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/last-active.json
+    * retrieve it via HTTP from https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/last-active.json on all hosts, including during local development.
 * Active Grabbers Thumbnails
     * At the top of the page there should be a grid of thumbnails showing the latest grabs from all active grabbers. 
     * Each thumbnail should link to the grabber details area. 
     * Thumbnails should be 150x100 px. 
     * Use explicit sizing for all thumbnails to prevent the page from shifting as the images are loaded or if loading of some images fails.
     * Give each thumbnail link a fixed 150x100px container with clipped overflow so broken-image alt text cannot change the grid layout.
+    * Show each grabber ID in a small label at the top of its thumbnail. The shaded label background should fit the text, up to the thumbnail width, and truncate longer IDs.
+    * Use square corners, a dark border, and a box shadow of `0 3px 5px rgba(0, 0, 0, .5)` on thumbnail containers.
+    * Keep .75rem of space between thumbnails.
     * Use a heading label similar to "Active Grabbers (63 of 172)"
 * Active Grabber Detail Cards
     * The grabber details area (one per grabber) should appear as a card that shows the grabber details, the full size latest grabber image, and a collection of thumbnails for historical grabs.
@@ -25,6 +28,9 @@
     * The card subtitle should be formatted like "<name> (<callsign>) in <location> (website)"
     * The card subtitle link to https://www.qrz.com/lookup/<callsign> when displaying the callsign.
     * The card subtitle link to the website using the word "website".
+    * Display the latest full-size image without a maximum-height constraint; limit its width to the card.
+    * Clicking the latest image or a historical thumbnail opens the full-size image in an in-page fullscreen viewer, not a new window.
+    * The fullscreen viewer has a close button and can also be dismissed by clicking its backdrop or pressing Escape.
 * Request a Modification - add a section to the bottom of the page with the following information:
     * To submit or modify a grabber listing, E-mail Andy (G0FTD) punkbiscuit@googlemail.com or post a message to the [Knights QRSS Mailing List](https://groups.io/g/qrssknights) and provide the latest grabber information:
         * Callsign
@@ -34,7 +40,7 @@
     * Dropbox users must ensure their URL returns an _image file_, not a _web page_ that displays an image. To fix this, replace `www.dropbox.com` with `dl.dropboxusercontent.com` in the URL.
     * If the URL contains a `?`, delete it and all the characters after it.
 * The bottom of the page should display a table of all grabbers, including disabled grabbers, and indicate whether each grabber is enabled and when it was last updated.
-    * This area should be collapsible, default collapsed.
+    * This area should be collapsible and default to collapsed, with a disclosure chevron beside the heading.
     * Use striped table with a dark header and mouseover effects.
     * These rules take precedence from top to bottom.
     * If a grabber is disabled, mark its row as gray.
@@ -58,5 +64,6 @@
     * "Andy (G0FTD)" in the header and footer should link to https://sites.google.com/view/andy-g0ftd
 * Mobile view: 
     * add an optional query parameter `?view=mobile` when enables a mobile view where it only shows a minimal header and a grid of thumbnails for active grabbers. 
-    * When a thumbnail is clicked, show the full size image.
+    * When a thumbnail is clicked, show the full size image in the in-page fullscreen viewer.
     * Add a checkbox to toggle mobile view (rewriting the URL to include/remove the query parameter)
+* Request a Modification should be visually isolated in a white card.
