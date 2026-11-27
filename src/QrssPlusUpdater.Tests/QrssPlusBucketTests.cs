@@ -11,7 +11,7 @@ internal class QrssPlusBucketTests
         GrabberCollection grabberCollection = await GrabberCollection.DownloadFromGitHub();
 
         Stopwatch sw = Stopwatch.StartNew();
-        List<Grab> grabs = await grabberCollection.DownloadInParallel(limit: 3);
+        List<Grab> grabs = await grabberCollection.DownloadInParallel(limit: 10);
         Console.WriteLine($"Downloaded {grabs.Count} grabs in {sw.Elapsed.TotalSeconds} sec");
 
         QrssPlusBucket bucket = new();

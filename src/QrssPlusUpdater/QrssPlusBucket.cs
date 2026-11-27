@@ -16,7 +16,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         await DeleteExistingFolder(s3Client, folderName, ct);
 
         await Parallel.ForEachAsync(
-            grabs,
+            grabs.Where(x=>x.OriginalData is not null), // skip grabbers with failed downloads
             new ParallelOptions
             {
                 MaxDegreeOfParallelism = 8,
@@ -30,11 +30,8 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
 
     public async Task Upload(AmazonS3Client s3Client, Grab grab, string folderName, CancellationToken ct = default)
     {
-        ArgumentNullException.ThrowIfNull(grab);
-        ArgumentException.ThrowIfNullOrWhiteSpace(folderName);
-
         if (grab.OriginalData is null)
-            return;
+            throw new NullReferenceException("filter-out grabs without data before uploading");
 
         string filename = Path.GetFileName(grab.OriginalFilename);
         if (string.IsNullOrWhiteSpace(filename))
@@ -67,7 +64,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
                 },
                 ct);
 
-            if (response.S3Objects.Count > 0)
+            if (response.S3Objects?.Count > 0)
             {
                 await s3Client.DeleteObjectsAsync(
                     new DeleteObjectsRequest
