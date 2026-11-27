@@ -1,9 +1,41 @@
 {
-    "Updated": "2026-11-27T19:32:47.9110505Z",
-    "ActiveCount": 0,
-    "InactiveCount": 172,
+    "Updated": "2026-11-27T20:12:55.2351846Z",
+    "ActiveCount": 31,
+    "InactiveCount": 141,
     "TotalCount": 172,
-    "ActiveGrabberIDs": [],
+    "ActiveGrabberIDs": [
+        "df6nm-2200m",
+        "dk7fc-2200m",
+        "g0mqw-10m-eu",
+        "g0mqw-10m-na",
+        "g0mqw-6m",
+        "g0mqw-30m",
+        "k5mo-fast-10m",
+        "k5mo-22m",
+        "kl7l-3",
+        "kl7l-6",
+        "m0hgu-30m",
+        "n0luf-3",
+        "ok1fcx-3",
+        "pa2ohh-10m",
+        "pa2ohh-20m",
+        "sa6bss-10m",
+        "sa6bss-12m",
+        "sa6bss-15m",
+        "sa6bss-17m",
+        "sa6bss-20m",
+        "sa6bss-30m",
+        "sa6bss-40m",
+        "sa6bss-60m",
+        "sa6bss-80m",
+        "sa6bss-160m",
+        "so5cw-30m",
+        "so5cw-long-30m",
+        "va3rom-22m",
+        "wm9c-10m",
+        "wm9c-20m",
+        "wm9c-30m"
+    ],
     "GrabbersById": {
         "aa7us": {
             "Grabber": {
@@ -45,7 +77,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "df6nm-2200m": {
             "Grabber": {
@@ -58,8 +92,11 @@
                 "ImageUrl": "http://df6nm.de/grabber/testTA.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "dk7fc-2200m": {
             "Grabber": {
@@ -72,8 +109,11 @@
                 "ImageUrl": "https://dk7fc.info/pub/bilder/RU60.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "ea8bvp-30m-fast": {
             "Grabber": {
@@ -87,7 +127,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "ea8bvp-30m-slow": {
             "Grabber": {
@@ -101,13 +143,15 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g0ftd-tests": {
             "Grabber": {
                 "ID": "g0ftd-tests",
                 "Callsign": "G0FTD",
-                "Title": "Usually remote SDR\u0027s",
+                "Title": "Usually remote SDR's",
                 "Name": "Andy",
                 "Location": "Kent",
                 "WebsiteUrl": "http://www.qsl.net/g0ftd/grabber.htm",
@@ -115,7 +159,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g0mqw-10m-eu": {
             "Grabber": {
@@ -128,8 +174,11 @@
                 "ImageUrl": "http://www.qsl.net/g0mqw/hf1.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "g0mqw-10m-na": {
             "Grabber": {
@@ -142,8 +191,11 @@
                 "ImageUrl": "http://www.qsl.net/g0mqw/hf2.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "g0mqw-6m": {
             "Grabber": {
@@ -156,8 +208,11 @@
                 "ImageUrl": "http://www.qsl.net/g0mqw/hf3.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "g0mqw-30m": {
             "Grabber": {
@@ -170,8 +225,11 @@
                 "ImageUrl": "http://www.qsl.net/g0mqw/hf4.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "g0mqw-e": {
             "Grabber": {
@@ -213,7 +271,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g3vyz-fast-40m": {
             "Grabber": {
@@ -227,7 +287,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g3vyz-fast-60m": {
             "Grabber": {
@@ -241,7 +303,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g3vyz-40m-slow": {
             "Grabber": {
@@ -255,7 +319,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g3vyz-5": {
             "Grabber": {
@@ -283,7 +349,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g3zjo": {
             "Grabber": {
@@ -297,7 +365,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-6m": {
             "Grabber": {
@@ -311,7 +381,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-10m": {
             "Grabber": {
@@ -325,7 +397,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-12m": {
             "Grabber": {
@@ -339,7 +413,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-15m": {
             "Grabber": {
@@ -353,7 +429,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-17m": {
             "Grabber": {
@@ -367,7 +445,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-20m": {
             "Grabber": {
@@ -381,7 +461,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-30m": {
             "Grabber": {
@@ -395,7 +477,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-40m": {
             "Grabber": {
@@ -409,7 +493,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-60m": {
             "Grabber": {
@@ -423,7 +509,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-80m": {
             "Grabber": {
@@ -437,7 +525,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g4iog-160m": {
             "Grabber": {
@@ -451,7 +541,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "g6avk": {
             "Grabber": {
@@ -465,7 +557,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "gm4slv": {
             "Grabber": {
@@ -493,7 +587,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "hb9fxx-10m": {
             "Grabber": {
@@ -507,7 +603,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "ja1nga-20m": {
             "Grabber": {
@@ -521,7 +619,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "k4byn-1": {
             "Grabber": {
@@ -535,7 +635,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "k4byn-2": {
             "Grabber": {
@@ -549,7 +651,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "k5mo-fast-10m": {
             "Grabber": {
@@ -562,8 +666,11 @@
                 "ImageUrl": "https://qsl.net/k5mo/hf3.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "k5mo-10m-long": {
             "Grabber": {
@@ -577,7 +684,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "k5mo-22m": {
             "Grabber": {
@@ -590,8 +699,11 @@
                 "ImageUrl": "https://www.qsl.net/k5mo/hifer.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "k5mo-long-22m": {
             "Grabber": {
@@ -605,7 +717,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "ko4bhx-10m": {
             "Grabber": {
@@ -619,7 +733,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "k8gu-30m": {
             "Grabber": {
@@ -633,7 +749,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "kl7l-0": {
             "Grabber": {
@@ -647,7 +765,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "kl7l-1": {
             "Grabber": {
@@ -661,7 +781,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "kl7l-2": {
             "Grabber": {
@@ -675,7 +797,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "kl7l-3": {
             "Grabber": {
@@ -688,8 +812,11 @@
                 "ImageUrl": "http://kl7l.com/20Alaska00000.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "kl7l-4": {
             "Grabber": {
@@ -703,7 +830,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "kl7l-5": {
             "Grabber": {
@@ -717,7 +846,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "kl7l-6": {
             "Grabber": {
@@ -730,8 +861,11 @@
                 "ImageUrl": "http://kl7l.com/30aAlaska00000.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "kl7l-7": {
             "Grabber": {
@@ -745,7 +879,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "kl7l-8": {
             "Grabber": {
@@ -773,7 +909,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "kq4lmv-10m": {
             "Grabber": {
@@ -829,7 +967,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "m0bmn": {
             "Grabber": {
@@ -856,8 +996,11 @@
                 "ImageUrl": "https://www.dctower.co.uk/qrss/grab.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "m0gbz": {
             "Grabber": {
@@ -871,7 +1014,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "m0pwx-x": {
             "Grabber": {
@@ -899,7 +1044,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "m0pwx-6m": {
             "Grabber": {
@@ -997,7 +1144,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "m0pwx-40m": {
             "Grabber": {
@@ -1067,7 +1216,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "n0luf-2": {
             "Grabber": {
@@ -1081,7 +1232,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "n0luf-3": {
             "Grabber": {
@@ -1094,8 +1247,11 @@
                 "ImageUrl": "https://www.qsl.net/n0luf/hf3.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "n0luf-4": {
             "Grabber": {
@@ -1137,7 +1293,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "n8nj-2": {
             "Grabber": {
@@ -1151,7 +1309,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "ok1fcx-1": {
             "Grabber": {
@@ -1165,7 +1325,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "ok1fcx-2": {
             "Grabber": {
@@ -1179,7 +1341,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "ok1fcx-3": {
             "Grabber": {
@@ -1192,8 +1356,11 @@
                 "ImageUrl": "http://www.qsl.net/ok1fcx/hf3.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "ok1fcx-6m": {
             "Grabber": {
@@ -1207,7 +1374,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "on4cdj": {
             "Grabber": {
@@ -1221,7 +1390,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "pa2ohh-10m": {
             "Grabber": {
@@ -1234,8 +1405,11 @@
                 "ImageUrl": "https://www.qsl.net/pa2ohh/grabber/hf5.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "pa2ohh-12-15m": {
             "Grabber": {
@@ -1249,7 +1423,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "pa2ohh-20m": {
             "Grabber": {
@@ -1262,8 +1438,11 @@
                 "ImageUrl": "https://www.qsl.net/pa2ohh/grabber/hf4.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "pa2ohh-30m": {
             "Grabber": {
@@ -1277,7 +1456,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "pa2ohh-40m": {
             "Grabber": {
@@ -1291,7 +1472,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "pa2ohh-60m": {
             "Grabber": {
@@ -1305,7 +1488,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "pa2ohh-80m": {
             "Grabber": {
@@ -1319,7 +1504,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "s52as-30m": {
             "Grabber": {
@@ -1333,7 +1520,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "sa6bss-10m": {
             "Grabber": {
@@ -1346,8 +1535,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/hf4.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-12m": {
             "Grabber": {
@@ -1360,8 +1552,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/mf2.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-15m": {
             "Grabber": {
@@ -1374,8 +1569,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/hf6.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-17m": {
             "Grabber": {
@@ -1388,8 +1586,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/hf7.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-20m": {
             "Grabber": {
@@ -1402,8 +1603,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/hf3.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-30m": {
             "Grabber": {
@@ -1416,8 +1620,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/hf1.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-40m": {
             "Grabber": {
@@ -1430,8 +1637,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/hf2.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-60m": {
             "Grabber": {
@@ -1444,8 +1654,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/hf9.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-80m": {
             "Grabber": {
@@ -1458,8 +1671,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/hf5.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-160m": {
             "Grabber": {
@@ -1472,8 +1688,11 @@
                 "ImageUrl": "http://www.qsl.net/sa6bss/mf1.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sa6bss-x": {
             "Grabber": {
@@ -1487,7 +1706,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "so5cw-30m": {
             "Grabber": {
@@ -1500,8 +1721,11 @@
                 "ImageUrl": "https://fkurz.net/ham/qrss/30m.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "so5cw-long-30m": {
             "Grabber": {
@@ -1514,8 +1738,11 @@
                 "ImageUrl": "https://fkurz.net/ham/qrss/fabian-30m-24h-view.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "sq4mik-1": {
             "Grabber": {
@@ -1529,7 +1756,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "tf3hz-1": {
             "Grabber": {
@@ -1543,7 +1772,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "va3vf-1": {
             "Grabber": {
@@ -1570,8 +1801,11 @@
                 "ImageUrl": "http://va3rom.com/QRSS/image1.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "va3ryv": {
             "Grabber": {
@@ -1585,7 +1819,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "ve1vdm-1": {
             "Grabber": {
@@ -1599,7 +1835,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "ve1vdm-2": {
             "Grabber": {
@@ -1627,7 +1865,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "vk4aan-10m": {
             "Grabber": {
@@ -1641,7 +1881,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "vk4aan-24hr-10m": {
             "Grabber": {
@@ -1655,7 +1897,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "vk4aan-30m": {
             "Grabber": {
@@ -1669,7 +1913,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "vk4aan-24hr-30m": {
             "Grabber": {
@@ -1683,7 +1929,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "vk4bap-10m": {
             "Grabber": {
@@ -1697,7 +1945,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "vk4bap-17m": {
             "Grabber": {
@@ -1711,7 +1961,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "vk4bap-20m": {
             "Grabber": {
@@ -1725,7 +1977,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "vk4bap-30m": {
             "Grabber": {
@@ -1739,7 +1993,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "vk4bap-40m": {
             "Grabber": {
@@ -1753,13 +2009,15 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "ve7igh-30m": {
             "Grabber": {
                 "ID": "ve7igh-30m",
                 "Callsign": "VE7IGH",
-                "Title": "10Mhz \u0026 attic antenna",
+                "Title": "10Mhz & attic antenna",
                 "Name": "Gregory",
                 "Location": "British Columbia,Canada",
                 "WebsiteUrl": "http://www.qsl.net/ve7igh/Grabber.htm",
@@ -1767,7 +2025,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "w1bw-wideshort": {
             "Grabber": {
@@ -1977,7 +2237,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-10-fast": {
             "Grabber": {
@@ -1991,7 +2253,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-15-fast": {
             "Grabber": {
@@ -2005,7 +2269,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-20-fast": {
             "Grabber": {
@@ -2019,7 +2285,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-30-fast": {
             "Grabber": {
@@ -2033,7 +2301,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-40-fast": {
             "Grabber": {
@@ -2047,7 +2317,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-80-fast": {
             "Grabber": {
@@ -2061,7 +2333,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-160-fast": {
             "Grabber": {
@@ -2089,7 +2363,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-15-slow": {
             "Grabber": {
@@ -2103,7 +2379,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-20-slow": {
             "Grabber": {
@@ -2117,7 +2395,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-30-slow": {
             "Grabber": {
@@ -2131,7 +2411,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-40-slow": {
             "Grabber": {
@@ -2145,7 +2427,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-80-slow": {
             "Grabber": {
@@ -2159,7 +2443,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wd4elg-160-slow": {
             "Grabber": {
@@ -2186,8 +2472,11 @@
                 "ImageUrl": "https://wm9c.telegraphy.de/10m/10m.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "wm9c-20m": {
             "Grabber": {
@@ -2200,8 +2489,11 @@
                 "ImageUrl": "https://wm9c.telegraphy.de/20m/20m.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "wm9c-30m": {
             "Grabber": {
@@ -2214,8 +2506,11 @@
                 "ImageUrl": "https://wm9c.telegraphy.de/WM9C30m.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": []
+            "IsActive": true,
+            "ActiveFolderNames": [
+                "2026.11.27.20.06",
+                "2026.11.27.20.12"
+            ]
         },
         "wm9c-stacked": {
             "Grabber": {
@@ -2313,7 +2608,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-10m": {
             "Grabber": {
@@ -2327,7 +2624,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-wide-10m": {
             "Grabber": {
@@ -2341,7 +2640,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-12m": {
             "Grabber": {
@@ -2355,7 +2656,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-15m": {
             "Grabber": {
@@ -2369,7 +2672,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-17m": {
             "Grabber": {
@@ -2383,7 +2688,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-20m": {
             "Grabber": {
@@ -2397,7 +2704,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-22m-hifer1": {
             "Grabber": {
@@ -2411,7 +2720,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-22m-hifer2": {
             "Grabber": {
@@ -2439,7 +2750,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-40m": {
             "Grabber": {
@@ -2453,7 +2766,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-80m": {
             "Grabber": {
@@ -2467,7 +2782,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         },
         "wa5djj-160m": {
             "Grabber": {
@@ -2481,7 +2798,9 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveFolderNames": [
+                "2026.11.27.20.06"
+            ]
         }
     }
 }
