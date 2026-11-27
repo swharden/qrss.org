@@ -1,7 +1,7 @@
 {
-    "Updated": "2026-11-27T20:12:55.2351846Z",
-    "ActiveCount": 31,
-    "InactiveCount": 141,
+    "Updated": "2026-11-27T20:28:19.642683Z",
+    "ActiveCount": 55,
+    "InactiveCount": 117,
     "TotalCount": 172,
     "ActiveGrabberIDs": [
         "df6nm-2200m",
@@ -10,15 +10,27 @@
         "g0mqw-10m-na",
         "g0mqw-6m",
         "g0mqw-30m",
+        "g4iog-6m",
+        "g4iog-10m",
+        "g4iog-15m",
+        "g4iog-20m",
+        "g4iog-30m",
+        "g4iog-40m",
+        "g4iog-60m",
+        "g4iog-80m",
         "k5mo-fast-10m",
         "k5mo-22m",
+        "k8gu-30m",
         "kl7l-3",
         "kl7l-6",
+        "la5goa-30m",
         "m0hgu-30m",
+        "m0pwx-30m",
         "n0luf-3",
         "ok1fcx-3",
         "pa2ohh-10m",
         "pa2ohh-20m",
+        "pa2ohh-30m",
         "sa6bss-10m",
         "sa6bss-12m",
         "sa6bss-15m",
@@ -32,9 +44,21 @@
         "so5cw-30m",
         "so5cw-long-30m",
         "va3rom-22m",
+        "wd4elg-10-fast",
         "wm9c-10m",
         "wm9c-20m",
-        "wm9c-30m"
+        "wm9c-30m",
+        "wa5djj-10m",
+        "wa5djj-wide-10m",
+        "wa5djj-12m",
+        "wa5djj-15m",
+        "wa5djj-17m",
+        "wa5djj-20m",
+        "wa5djj-22m-hifer1",
+        "wa5djj-30m",
+        "wa5djj-40m",
+        "wa5djj-80m",
+        "wa5djj-160m"
     ],
     "GrabbersById": {
         "aa7us": {
@@ -49,7 +73,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "aj4vd": {
             "Grabber": {
@@ -63,7 +87,7 @@
                 "Enabled": false
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "dj5cw-10m": {
             "Grabber": {
@@ -77,8 +101,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/dj5cw-10m.png"
             ]
         },
         "df6nm-2200m": {
@@ -93,9 +117,11 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/df6nm-2200m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/df6nm-2200m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/df6nm-2200m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.27/images/df6nm-2200m.jpg"
             ]
         },
         "dk7fc-2200m": {
@@ -110,9 +136,11 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/dk7fc-2200m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/dk7fc-2200m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/dk7fc-2200m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.27/images/dk7fc-2200m.jpg"
             ]
         },
         "ea8bvp-30m-fast": {
@@ -127,8 +155,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ea8bvp-30m-fast.jpg"
             ]
         },
         "ea8bvp-30m-slow": {
@@ -143,8 +171,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ea8bvp-30m-slow.jpg"
             ]
         },
         "g0ftd-tests": {
@@ -159,8 +187,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g0ftd-tests.jpg"
             ]
         },
         "g0mqw-10m-eu": {
@@ -175,9 +203,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g0mqw-10m-eu.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/g0mqw-10m-eu.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g0mqw-10m-eu.jpg"
             ]
         },
         "g0mqw-10m-na": {
@@ -192,9 +221,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g0mqw-10m-na.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/g0mqw-10m-na.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g0mqw-10m-na.jpg"
             ]
         },
         "g0mqw-6m": {
@@ -209,9 +239,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g0mqw-6m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/g0mqw-6m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g0mqw-6m.jpg"
             ]
         },
         "g0mqw-30m": {
@@ -226,9 +257,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g0mqw-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/g0mqw-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g0mqw-30m.jpg"
             ]
         },
         "g0mqw-e": {
@@ -243,7 +275,7 @@
                 "Enabled": false
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "g0mqw-x": {
             "Grabber": {
@@ -257,7 +289,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "g3vyz-fast-10m": {
             "Grabber": {
@@ -271,8 +303,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g3vyz-fast-10m.jpg"
             ]
         },
         "g3vyz-fast-40m": {
@@ -287,8 +319,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g3vyz-fast-40m.jpg"
             ]
         },
         "g3vyz-fast-60m": {
@@ -303,8 +335,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g3vyz-fast-60m.jpg"
             ]
         },
         "g3vyz-40m-slow": {
@@ -319,8 +351,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g3vyz-40m-slow.jpg"
             ]
         },
         "g3vyz-5": {
@@ -335,7 +367,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "g3vyz-60m-slow": {
             "Grabber": {
@@ -349,8 +381,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g3vyz-60m-slow.jpg"
             ]
         },
         "g3zjo": {
@@ -365,8 +397,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g3zjo.jpg"
             ]
         },
         "g4iog-6m": {
@@ -380,9 +412,10 @@
                 "ImageUrl": "http://qsl.net/g4iog/6mdir/hf6.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-6m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g4iog-6m.png"
             ]
         },
         "g4iog-10m": {
@@ -396,9 +429,10 @@
                 "ImageUrl": "http://qsl.net/g4iog/10mdir/hf1.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-10m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g4iog-10m.png"
             ]
         },
         "g4iog-12m": {
@@ -413,8 +447,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-12m.png"
             ]
         },
         "g4iog-15m": {
@@ -428,9 +462,10 @@
                 "ImageUrl": "http://qsl.net/g4iog/15mdir/hf15.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-15m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g4iog-15m.png"
             ]
         },
         "g4iog-17m": {
@@ -445,8 +480,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-17m.png"
             ]
         },
         "g4iog-20m": {
@@ -460,9 +495,10 @@
                 "ImageUrl": "https://www.qsl.net/g4iog/20mdir/hf20.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-20m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g4iog-20m.png"
             ]
         },
         "g4iog-30m": {
@@ -476,9 +512,10 @@
                 "ImageUrl": "https://www.qsl.net/g4iog/30mdir/hf3.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-30m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g4iog-30m.png"
             ]
         },
         "g4iog-40m": {
@@ -492,9 +529,10 @@
                 "ImageUrl": "https://www.qsl.net/g4iog/40mdir/hf4.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-40m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g4iog-40m.png"
             ]
         },
         "g4iog-60m": {
@@ -508,9 +546,10 @@
                 "ImageUrl": "https://www.qsl.net/g4iog/60mdir/hf60.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-60m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g4iog-60m.png"
             ]
         },
         "g4iog-80m": {
@@ -524,9 +563,10 @@
                 "ImageUrl": "https://www.qsl.net/g4iog/80mdir/hf80.png",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-80m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/g4iog-80m.png"
             ]
         },
         "g4iog-160m": {
@@ -541,8 +581,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g4iog-160m.png"
             ]
         },
         "g6avk": {
@@ -557,8 +597,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g6avk.jpg"
             ]
         },
         "gm4slv": {
@@ -573,7 +613,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "g8tti": {
             "Grabber": {
@@ -587,8 +627,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/g8tti.png"
             ]
         },
         "hb9fxx-10m": {
@@ -603,8 +643,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/hb9fxx-10m.png"
             ]
         },
         "ja1nga-20m": {
@@ -619,8 +659,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ja1nga-20m.jpg"
             ]
         },
         "k4byn-1": {
@@ -635,8 +675,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/k4byn-1.jpg"
             ]
         },
         "k4byn-2": {
@@ -651,8 +691,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/k4byn-2.jpg"
             ]
         },
         "k5mo-fast-10m": {
@@ -667,9 +707,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/k5mo-fast-10m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/k5mo-fast-10m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/k5mo-fast-10m.jpg"
             ]
         },
         "k5mo-10m-long": {
@@ -684,8 +725,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/k5mo-10m-long.jpg"
             ]
         },
         "k5mo-22m": {
@@ -700,9 +741,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/k5mo-22m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/k5mo-22m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/k5mo-22m.jpg"
             ]
         },
         "k5mo-long-22m": {
@@ -717,8 +759,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/k5mo-long-22m.jpg"
             ]
         },
         "ko4bhx-10m": {
@@ -733,8 +775,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ko4bhx-10m.jpg"
             ]
         },
         "k8gu-30m": {
@@ -748,9 +790,10 @@
                 "ImageUrl": "https://k8gu.com/qrss/30m/hf1.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/k8gu-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/k8gu-30m.jpg"
             ]
         },
         "kl7l-0": {
@@ -765,8 +808,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/kl7l-0.jpg"
             ]
         },
         "kl7l-1": {
@@ -781,8 +824,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/kl7l-1.jpg"
             ]
         },
         "kl7l-2": {
@@ -797,8 +840,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/kl7l-2.jpg"
             ]
         },
         "kl7l-3": {
@@ -813,9 +856,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/kl7l-3.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/kl7l-3.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/kl7l-3.jpg"
             ]
         },
         "kl7l-4": {
@@ -830,8 +874,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/kl7l-4.jpg"
             ]
         },
         "kl7l-5": {
@@ -846,8 +890,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/kl7l-5.jpg"
             ]
         },
         "kl7l-6": {
@@ -862,9 +906,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/kl7l-6.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/kl7l-6.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/kl7l-6.jpg"
             ]
         },
         "kl7l-7": {
@@ -879,8 +924,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/kl7l-7.jpg"
             ]
         },
         "kl7l-8": {
@@ -895,7 +940,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "kl7l-xx": {
             "Grabber": {
@@ -909,8 +954,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/kl7l-xx.jpg"
             ]
         },
         "kq4lmv-10m": {
@@ -925,7 +970,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "kq4lmv-20m": {
             "Grabber": {
@@ -939,7 +984,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "kq4lmv-40m": {
             "Grabber": {
@@ -953,7 +998,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "la5goa-30m": {
             "Grabber": {
@@ -966,9 +1011,10 @@
                 "ImageUrl": "https://qsl.net/la5goa/hf1.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/la5goa-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/la5goa-30m.jpg"
             ]
         },
         "m0bmn": {
@@ -983,7 +1029,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0hgu-30m": {
             "Grabber": {
@@ -997,9 +1043,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/m0hgu-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/m0hgu-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/m0hgu-30m.jpg"
             ]
         },
         "m0gbz": {
@@ -1014,8 +1061,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/m0gbz.jpg"
             ]
         },
         "m0pwx-x": {
@@ -1030,7 +1077,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0pwx-temp": {
             "Grabber": {
@@ -1044,8 +1091,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/m0pwx-temp.jpg"
             ]
         },
         "m0pwx-6m": {
@@ -1060,7 +1107,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0pwx-10m": {
             "Grabber": {
@@ -1074,7 +1121,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0pwx-15m": {
             "Grabber": {
@@ -1088,7 +1135,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0pwx-17m": {
             "Grabber": {
@@ -1102,7 +1149,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0pwx-fast-20m": {
             "Grabber": {
@@ -1116,7 +1163,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0pwx-22m": {
             "Grabber": {
@@ -1130,7 +1177,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0pwx-30m": {
             "Grabber": {
@@ -1143,9 +1190,10 @@
                 "ImageUrl": "https://www.qsl.net/m0pwx/grabs/30m/30mhf1.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/m0pwx-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/m0pwx-30m.jpg"
             ]
         },
         "m0pwx-40m": {
@@ -1160,7 +1208,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0pwx-60m": {
             "Grabber": {
@@ -1174,7 +1222,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0pwx-80m": {
             "Grabber": {
@@ -1188,7 +1236,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "m0ron": {
             "Grabber": {
@@ -1202,7 +1250,7 @@
                 "Enabled": false
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "n0luf-1": {
             "Grabber": {
@@ -1216,8 +1264,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/n0luf-1.jpg"
             ]
         },
         "n0luf-2": {
@@ -1232,8 +1280,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/n0luf-2.jpg"
             ]
         },
         "n0luf-3": {
@@ -1248,9 +1296,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/n0luf-3.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/n0luf-3.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/n0luf-3.jpg"
             ]
         },
         "n0luf-4": {
@@ -1265,7 +1314,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "n9jl-1": {
             "Grabber": {
@@ -1279,7 +1328,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "n8nj-1": {
             "Grabber": {
@@ -1293,8 +1342,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/n8nj-1.jpg"
             ]
         },
         "n8nj-2": {
@@ -1309,8 +1358,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/n8nj-2.jpg"
             ]
         },
         "ok1fcx-1": {
@@ -1325,8 +1374,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ok1fcx-1.jpg"
             ]
         },
         "ok1fcx-2": {
@@ -1341,8 +1390,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ok1fcx-2.jpg"
             ]
         },
         "ok1fcx-3": {
@@ -1357,9 +1406,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ok1fcx-3.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/ok1fcx-3.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/ok1fcx-3.jpg"
             ]
         },
         "ok1fcx-6m": {
@@ -1374,8 +1424,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ok1fcx-6m.jpg"
             ]
         },
         "on4cdj": {
@@ -1390,8 +1440,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/on4cdj.jpg"
             ]
         },
         "pa2ohh-10m": {
@@ -1406,9 +1456,9 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/pa2ohh-10m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/pa2ohh-10m.jpg"
             ]
         },
         "pa2ohh-12-15m": {
@@ -1423,8 +1473,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/pa2ohh-12-15m.jpg"
             ]
         },
         "pa2ohh-20m": {
@@ -1439,9 +1489,9 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/pa2ohh-20m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/pa2ohh-20m.jpg"
             ]
         },
         "pa2ohh-30m": {
@@ -1455,9 +1505,10 @@
                 "ImageUrl": "https://www.qsl.net/pa2ohh/grabber/hf1.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/pa2ohh-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/pa2ohh-30m.jpg"
             ]
         },
         "pa2ohh-40m": {
@@ -1472,8 +1523,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/pa2ohh-40m.jpg"
             ]
         },
         "pa2ohh-60m": {
@@ -1488,8 +1539,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/pa2ohh-60m.jpg"
             ]
         },
         "pa2ohh-80m": {
@@ -1504,8 +1555,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/pa2ohh-80m.jpg"
             ]
         },
         "s52as-30m": {
@@ -1520,8 +1571,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/s52as-30m.gif"
             ]
         },
         "sa6bss-10m": {
@@ -1536,9 +1587,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-10m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-10m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-10m.jpg"
             ]
         },
         "sa6bss-12m": {
@@ -1553,9 +1605,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-12m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-12m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-12m.jpg"
             ]
         },
         "sa6bss-15m": {
@@ -1570,9 +1623,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-15m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-15m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-15m.jpg"
             ]
         },
         "sa6bss-17m": {
@@ -1587,9 +1641,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-17m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-17m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-17m.jpg"
             ]
         },
         "sa6bss-20m": {
@@ -1604,9 +1659,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-20m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-20m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-20m.jpg"
             ]
         },
         "sa6bss-30m": {
@@ -1621,9 +1677,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-30m.jpg"
             ]
         },
         "sa6bss-40m": {
@@ -1638,9 +1695,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-40m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-40m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-40m.jpg"
             ]
         },
         "sa6bss-60m": {
@@ -1655,9 +1713,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-60m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-60m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-60m.jpg"
             ]
         },
         "sa6bss-80m": {
@@ -1672,9 +1731,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-80m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-80m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-80m.jpg"
             ]
         },
         "sa6bss-160m": {
@@ -1689,9 +1749,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-160m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/sa6bss-160m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/sa6bss-160m.jpg"
             ]
         },
         "sa6bss-x": {
@@ -1706,8 +1767,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sa6bss-x.jpg"
             ]
         },
         "so5cw-30m": {
@@ -1722,9 +1783,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/so5cw-30m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/so5cw-30m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/so5cw-30m.png"
             ]
         },
         "so5cw-long-30m": {
@@ -1739,9 +1801,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/so5cw-long-30m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/so5cw-long-30m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/so5cw-long-30m.png"
             ]
         },
         "sq4mik-1": {
@@ -1756,8 +1819,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/sq4mik-1.jpg"
             ]
         },
         "tf3hz-1": {
@@ -1772,8 +1835,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/tf3hz-1.jpg"
             ]
         },
         "va3vf-1": {
@@ -1788,7 +1851,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "va3rom-22m": {
             "Grabber": {
@@ -1802,9 +1865,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/va3rom-22m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/va3rom-22m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/va3rom-22m.jpg"
             ]
         },
         "va3ryv": {
@@ -1819,8 +1883,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/va3ryv.jpg"
             ]
         },
         "ve1vdm-1": {
@@ -1835,8 +1899,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ve1vdm-1.jpg"
             ]
         },
         "ve1vdm-2": {
@@ -1851,7 +1915,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "vk3edw": {
             "Grabber": {
@@ -1865,8 +1929,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk3edw.jpg"
             ]
         },
         "vk4aan-10m": {
@@ -1881,8 +1945,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk4aan-10m.jpg"
             ]
         },
         "vk4aan-24hr-10m": {
@@ -1897,8 +1961,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk4aan-24hr-10m.jpg"
             ]
         },
         "vk4aan-30m": {
@@ -1913,8 +1977,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk4aan-30m.jpg"
             ]
         },
         "vk4aan-24hr-30m": {
@@ -1929,8 +1993,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk4aan-24hr-30m.jpg"
             ]
         },
         "vk4bap-10m": {
@@ -1945,8 +2009,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk4bap-10m.png"
             ]
         },
         "vk4bap-17m": {
@@ -1961,8 +2025,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk4bap-17m.png"
             ]
         },
         "vk4bap-20m": {
@@ -1977,8 +2041,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk4bap-20m.png"
             ]
         },
         "vk4bap-30m": {
@@ -1993,8 +2057,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk4bap-30m.png"
             ]
         },
         "vk4bap-40m": {
@@ -2009,8 +2073,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/vk4bap-40m.png"
             ]
         },
         "ve7igh-30m": {
@@ -2025,8 +2089,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/ve7igh-30m.jpg"
             ]
         },
         "w1bw-wideshort": {
@@ -2041,7 +2105,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-widelong": {
             "Grabber": {
@@ -2055,7 +2119,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-10m": {
             "Grabber": {
@@ -2069,7 +2133,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-12m": {
             "Grabber": {
@@ -2083,7 +2147,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-15m": {
             "Grabber": {
@@ -2097,7 +2161,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-17m": {
             "Grabber": {
@@ -2111,7 +2175,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-20m": {
             "Grabber": {
@@ -2125,7 +2189,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-22m": {
             "Grabber": {
@@ -2139,7 +2203,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-30m": {
             "Grabber": {
@@ -2153,7 +2217,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-40m": {
             "Grabber": {
@@ -2167,7 +2231,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-60m": {
             "Grabber": {
@@ -2181,7 +2245,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-80m": {
             "Grabber": {
@@ -2195,7 +2259,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-160m": {
             "Grabber": {
@@ -2209,7 +2273,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w1bw-28-slow": {
             "Grabber": {
@@ -2223,7 +2287,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "wd4ah": {
             "Grabber": {
@@ -2237,8 +2301,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4ah.jpg"
             ]
         },
         "wd4elg-10-fast": {
@@ -2252,9 +2316,10 @@
                 "ImageUrl": "https://qsl.net/wd4elg/WD4ELG_10M_grabber_fast.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-10-fast.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wd4elg-10-fast.jpg"
             ]
         },
         "wd4elg-15-fast": {
@@ -2269,8 +2334,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-15-fast.jpg"
             ]
         },
         "wd4elg-20-fast": {
@@ -2285,8 +2350,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-20-fast.jpg"
             ]
         },
         "wd4elg-30-fast": {
@@ -2301,8 +2366,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-30-fast.jpg"
             ]
         },
         "wd4elg-40-fast": {
@@ -2317,8 +2382,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-40-fast.jpg"
             ]
         },
         "wd4elg-80-fast": {
@@ -2333,8 +2398,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-80-fast.jpg"
             ]
         },
         "wd4elg-160-fast": {
@@ -2349,7 +2414,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "wd4elg-10-slow": {
             "Grabber": {
@@ -2363,8 +2428,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-10-slow.jpg"
             ]
         },
         "wd4elg-15-slow": {
@@ -2379,8 +2444,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-15-slow.jpg"
             ]
         },
         "wd4elg-20-slow": {
@@ -2395,8 +2460,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-20-slow.jpg"
             ]
         },
         "wd4elg-30-slow": {
@@ -2411,8 +2476,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-30-slow.jpg"
             ]
         },
         "wd4elg-40-slow": {
@@ -2427,8 +2492,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-40-slow.jpg"
             ]
         },
         "wd4elg-80-slow": {
@@ -2443,8 +2508,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wd4elg-80-slow.jpg"
             ]
         },
         "wd4elg-160-slow": {
@@ -2459,7 +2524,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "wm9c-10m": {
             "Grabber": {
@@ -2473,9 +2538,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wm9c-10m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/wm9c-10m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wm9c-10m.png"
             ]
         },
         "wm9c-20m": {
@@ -2490,9 +2556,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wm9c-20m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/wm9c-20m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wm9c-20m.png"
             ]
         },
         "wm9c-30m": {
@@ -2507,9 +2574,10 @@
                 "Enabled": true
             },
             "IsActive": true,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06",
-                "2026.11.27.20.12"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wm9c-30m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.12/images/wm9c-30m.png",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wm9c-30m.png"
             ]
         },
         "wm9c-stacked": {
@@ -2524,7 +2592,7 @@
                 "Enabled": false
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "wm9c-24hr": {
             "Grabber": {
@@ -2538,7 +2606,7 @@
                 "Enabled": false
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w6rek-20m": {
             "Grabber": {
@@ -2552,7 +2620,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w6rek-30m": {
             "Grabber": {
@@ -2566,7 +2634,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w6rek-40m": {
             "Grabber": {
@@ -2580,7 +2648,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "w6rek-80j": {
             "Grabber": {
@@ -2594,7 +2662,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "wa5djj-6m": {
             "Grabber": {
@@ -2608,8 +2676,8 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-6m.jpg"
             ]
         },
         "wa5djj-10m": {
@@ -2623,9 +2691,10 @@
                 "ImageUrl": "http://qsl.net/wa5djj/hf8.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-10m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-10m.jpg"
             ]
         },
         "wa5djj-wide-10m": {
@@ -2639,9 +2708,10 @@
                 "ImageUrl": "https://qsl.net/wa5djj/uhf7.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-wide-10m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-wide-10m.jpg"
             ]
         },
         "wa5djj-12m": {
@@ -2655,9 +2725,10 @@
                 "ImageUrl": "http://qsl.net/wa5djj/hf7.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-12m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-12m.jpg"
             ]
         },
         "wa5djj-15m": {
@@ -2671,9 +2742,10 @@
                 "ImageUrl": "http://qsl.net/wa5djj/hf6.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-15m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-15m.jpg"
             ]
         },
         "wa5djj-17m": {
@@ -2687,9 +2759,10 @@
                 "ImageUrl": "http://qsl.net/wa5djj/hf5.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-17m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-17m.jpg"
             ]
         },
         "wa5djj-20m": {
@@ -2703,9 +2776,10 @@
                 "ImageUrl": "http://qsl.net/wa5djj/hf4.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-20m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-20m.jpg"
             ]
         },
         "wa5djj-22m-hifer1": {
@@ -2719,9 +2793,10 @@
                 "ImageUrl": "https://qsl.net/wa5djj/uhf4.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-22m-hifer1.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-22m-hifer1.jpg"
             ]
         },
         "wa5djj-22m-hifer2": {
@@ -2736,7 +2811,7 @@
                 "Enabled": true
             },
             "IsActive": false,
-            "ActiveFolderNames": []
+            "ActiveGrabUrls": []
         },
         "wa5djj-30m": {
             "Grabber": {
@@ -2749,9 +2824,10 @@
                 "ImageUrl": "http://qsl.net/wa5djj/hf3.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-30m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-30m.jpg"
             ]
         },
         "wa5djj-40m": {
@@ -2765,9 +2841,10 @@
                 "ImageUrl": "http://qsl.net/wa5djj/hf2.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-40m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-40m.jpg"
             ]
         },
         "wa5djj-80m": {
@@ -2781,9 +2858,10 @@
                 "ImageUrl": "http://qsl.net/wa5djj/mf3.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-80m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-80m.jpg"
             ]
         },
         "wa5djj-160m": {
@@ -2797,9 +2875,10 @@
                 "ImageUrl": "http://qsl.net/wa5djj/mf2.jpg",
                 "Enabled": true
             },
-            "IsActive": false,
-            "ActiveFolderNames": [
-                "2026.11.27.20.06"
+            "IsActive": true,
+            "ActiveGrabUrls": [
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.06/images/wa5djj-160m.jpg",
+                "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com/grabs/2026.11.27.20.22/images/wa5djj-160m.jpg"
             ]
         }
     }
