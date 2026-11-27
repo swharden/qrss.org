@@ -14,6 +14,11 @@ public sealed class MultiRunIndexGenerator(S3BucketCredentials? credentials = nu
         public int ActiveCount => GrabbersById.Values.Where(x => x.Grabber.Enabled).Count(x => x.IsActive);
         public int InactiveCount => GrabbersById.Values.Where(x => x.Grabber.Enabled).Count(x => !x.IsActive);
         public int TotalCount => GrabbersById.Values.Count(x => x.Grabber.Enabled);
+        public List<string> ActiveGrabberIDs => GrabbersById.Values
+            .Where(x => x.Grabber.Enabled)
+            .Where(x => x.IsActive)
+            .Select(x => x.Grabber.ID)
+            .ToList();
         public required Dictionary<string, MultiRunIndexGrabber> GrabbersById { get; set; }
     }
 
