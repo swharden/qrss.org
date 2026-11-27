@@ -41,7 +41,7 @@ public class GrabberCollection
     public async Task<DownloadReport> DownloadInParallel(int limit = int.MaxValue, HttpClient? httpClient = null, CancellationToken ct = default)
     {
         httpClient ??= new();
-        List<Grab> grabs = [];
+        System.Collections.Concurrent.ConcurrentBag<Grab> grabs = [];
 
         DateTime started = DateTime.UtcNow;
         await Parallel.ForEachAsync(
@@ -57,10 +57,12 @@ public class GrabberCollection
                 grabs.Add(grab);
             });
 
+        List<Grab> completedGrabs = grabs.ToList();
+
         return new DownloadReport()
         {
-            Grabs = grabs,
-            DownloadCount = grabs.Count(x => x.OriginalData is not null),
+            Grabs = completedGrabs,
+            DownloadCount = completedGrabs.Count(x => x.OriginalData is not null),
             Started = started,
             Ended = DateTime.UtcNow,
             Elapsed = DateTime.UtcNow - started,

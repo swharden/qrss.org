@@ -1,12 +1,13 @@
 using Amazon.S3;
 using Amazon.S3.Model;
+using System.Collections.Concurrent;
 using System.Text.Json;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace QrssPlusUpdater;
 
 public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
 {
+    private const string BASE_URL = "https://qrss-plus-bucket.s3.us-east-2.amazonaws.com";
     private readonly S3BucketCredentials Credentials = credentials ?? S3BucketCredentials.Default;
 
     public async Task<UploadReport> UploadInParallel(List<Grab> grabs, CancellationToken ct = default)
@@ -18,7 +19,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
 
         await DeleteExistingFolder(s3Client, folderName, ct);
 
-        Dictionary<string, string?> keysById = []; // TODO: ensure this is thread safe
+        ConcurrentDictionary<string, string> keysById = new();
 
         await Parallel.ForEachAsync(
             grabs,
@@ -30,7 +31,8 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
             async (grab, cancellationToken) =>
             {
                 string? key = await Upload(s3Client, grab, folderName, cancellationToken);
-                keysById[grab.Grabber.ID] = key;
+                if (key is not null)
+                    keysById.TryAdd(grab.Grabber.ID, key);
             });
 
         return new UploadReport()
@@ -39,7 +41,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
             Started = started,
             Ended = DateTime.UtcNow,
             Elapsed = DateTime.UtcNow - started,
-            KeysById = keysById,
+            KeysById = keysById.ToDictionary(),
         };
     }
 
@@ -48,7 +50,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         if (grab.OriginalData is null)
             return null; // do nothing if the grab has no data
 
-        string key = $"grabs/{folderName}/{grab.Grabber.ID}-{grab.OriginalFilename}";
+        string key = $"grabs/{folderName}/{grab.Grabber.ID}_{grab.OriginalFilename}";
 
         using var data = new MemoryStream(grab.OriginalData, writable: false);
         await s3Client.PutObjectAsync(new PutObjectRequest
@@ -102,7 +104,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         public required DateTime Started { get; set; }
         public required DateTime Ended { get; set; }
         public required TimeSpan Elapsed { get; set; }
-        public required Dictionary<string, string?> KeysById { get; set; }
+        public required Dictionary<string, string> KeysById { get; set; }
     }
 
     public async Task UploadLatestGrabsJson(GrabberCollection grabberCollection, QrssPlusBucket.UploadReport ulReport, CancellationToken ct = default)
@@ -110,11 +112,15 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         List<LatestRecord> records = [];
         foreach (Grabber grabber in grabberCollection.Grabbers)
         {
+            string? key = ulReport.KeysById.GetValueOrDefault(grabber.ID);
+            string? url = key is null ? null : $"{BASE_URL}/{key}";
+
             LatestRecord record = new()
             {
                 Grabber = grabber,
-                LatestImageUrl = ulReport.KeysById.GetValueOrDefault(grabber.ID),
+                LatestImageUrl = url,
             };
+
             records.Add(record);
         }
 

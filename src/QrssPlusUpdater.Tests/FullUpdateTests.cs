@@ -8,7 +8,7 @@ internal class FullUpdateTests
     {
         GrabberCollection grabberCollection = await GrabberCollection.DownloadFromGitHub();
 
-        GrabberCollection.DownloadReport dlReport = await grabberCollection.DownloadInParallel(limit: 10);
+        GrabberCollection.DownloadReport dlReport = await grabberCollection.DownloadInParallel();
         Console.WriteLine($"Downloaded {dlReport.DownloadCount} grabs in {dlReport.Elapsed.TotalSeconds} sec");
 
         QrssPlusBucket bucket = new();
