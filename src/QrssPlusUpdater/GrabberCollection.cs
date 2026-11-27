@@ -38,13 +38,14 @@ public class GrabberCollection
         return await FromUrl(url);
     }
 
-    public async Task<List<Grab>> DownloadInParallel(int limit = int.MaxValue, HttpClient? httpClient = null, CancellationToken ct = default)
+    public async Task<DownloadReport> DownloadInParallel(int limit = int.MaxValue, HttpClient? httpClient = null, CancellationToken ct = default)
     {
         httpClient ??= new();
         List<Grab> grabs = [];
 
+        DateTime started = DateTime.UtcNow;
         await Parallel.ForEachAsync(
-            Grabbers.Where(x => x.Enabled).Take(limit),
+            Grabbers.Take(limit),
             new ParallelOptions
             {
                 MaxDegreeOfParallelism = 8,
@@ -56,6 +57,23 @@ public class GrabberCollection
                 grabs.Add(grab);
             });
 
-        return grabs;
+        return new DownloadReport()
+        {
+            Grabs = grabs,
+            DownloadCount = grabs.Count(x => x.OriginalData is not null),
+            Started = started,
+            Ended = DateTime.UtcNow,
+            Elapsed = DateTime.UtcNow - started,
+        };
+    }
+
+
+    public class DownloadReport
+    {
+        public required List<Grab> Grabs { get; set; }
+        public required int DownloadCount { get; set; }
+        public required DateTime Started { get; set; }
+        public required DateTime Ended { get; set; }
+        public required TimeSpan Elapsed { get; set; }
     }
 }

@@ -7,16 +7,19 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
 {
     private readonly S3BucketCredentials Credentials = credentials ?? S3BucketCredentials.Default;
 
-    public async Task UploadInParallel(List<Grab> grabs, CancellationToken ct = default)
+    public async Task<UploadReport> UploadInParallel(List<Grab> grabs, CancellationToken ct = default)
     {
+        DateTime started = DateTime.UtcNow;
         using AmazonS3Client s3Client = Credentials.CreateClient();
 
         string folderName = DateTime.UtcNow.ToString("yyyy.MM.dd.HH.mm");
 
         await DeleteExistingFolder(s3Client, folderName, ct);
 
+        Dictionary<string, string?> keysById = []; // TODO: ensure this is thread safe
+
         await Parallel.ForEachAsync(
-            grabs.Where(x=>x.OriginalData is not null), // skip grabbers with failed downloads
+            grabs,
             new ParallelOptions
             {
                 MaxDegreeOfParallelism = 8,
@@ -24,14 +27,24 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
             },
             async (grab, cancellationToken) =>
             {
-                await Upload(s3Client, grab, folderName, cancellationToken);
+                string? key = await Upload(s3Client, grab, folderName, cancellationToken);
+                keysById[grab.Grabber.ID] = key;
             });
+
+        return new UploadReport()
+        {
+            UploadCount = keysById.Values.Count(x => x is not null),
+            Started = started,
+            Ended = DateTime.UtcNow,
+            Elapsed = DateTime.UtcNow - started,
+            KeysById = keysById,
+        };
     }
 
-    public async Task Upload(AmazonS3Client s3Client, Grab grab, string folderName, CancellationToken ct = default)
+    public async Task<string?> Upload(AmazonS3Client s3Client, Grab grab, string folderName, CancellationToken ct = default)
     {
         if (grab.OriginalData is null)
-            throw new NullReferenceException("filter-out grabs without data before uploading");
+            return null; // do nothing if the grab has no data
 
         string filename = Path.GetFileName(grab.OriginalFilename);
         if (string.IsNullOrWhiteSpace(filename))
@@ -46,6 +59,8 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
             Key = key,
             InputStream = data,
         }, ct);
+
+        return key;
     }
 
     private async Task DeleteExistingFolder(AmazonS3Client s3Client, string folderName, CancellationToken ct)
@@ -81,5 +96,14 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
             continuationToken = response.IsTruncated == true ? response.NextContinuationToken : null;
         }
         while (continuationToken is not null);
+    }
+
+    public class UploadReport
+    {
+        public required int UploadCount { get; set; }
+        public required DateTime Started { get; set; }
+        public required DateTime Ended { get; set; }
+        public required TimeSpan Elapsed { get; set; }
+        public required Dictionary<string, string?> KeysById { get; set; }
     }
 }

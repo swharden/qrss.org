@@ -1,5 +1,3 @@
-using System.Diagnostics;
-
 namespace QrssPlusUpdater.Tests;
 
 internal class QrssPlusBucketTests
@@ -10,14 +8,16 @@ internal class QrssPlusBucketTests
     {
         GrabberCollection grabberCollection = await GrabberCollection.DownloadFromGitHub();
 
-        Stopwatch sw = Stopwatch.StartNew();
-        List<Grab> grabs = await grabberCollection.DownloadInParallel(limit: 10);
-        Console.WriteLine($"Downloaded {grabs.Count} grabs in {sw.Elapsed.TotalSeconds} sec");
+        GrabberCollection.DownloadReport dlReport = await grabberCollection.DownloadInParallel(limit: 10);
+        Console.WriteLine($"Downloaded {dlReport.DownloadCount} grabs in {dlReport.Elapsed.TotalSeconds} sec");
 
         QrssPlusBucket bucket = new();
+        QrssPlusBucket.UploadReport ulReport = await bucket.UploadInParallel(dlReport.Grabs);
+        Console.WriteLine($"Uploaded {ulReport.UploadCount} grabs in {ulReport.Elapsed.TotalSeconds} sec");
 
-        sw.Restart();
-        await bucket.UploadInParallel(grabs);
-        Console.WriteLine($"Uploaded {grabs.Count} grabs in {sw.Elapsed.TotalSeconds} sec");
+        foreach (string key in ulReport.KeysById.Values.OfType<string>())
+        {
+            Console.WriteLine(key);
+        }
     }
 }

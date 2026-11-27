@@ -8,7 +8,6 @@ public class Grab
     public required int ResponseCode { get; set; }
     public required DateTime DownloadStarted { get; set; }
     public required DateTime DownloadEnded { get; set; }
-    public required TimeSpan DownloadTime { get; set; }
 
     public static async Task<Grab> Download(Grabber grabber, HttpClient httpClient)
     {
@@ -17,6 +16,9 @@ public class Grab
         HttpResponseMessage? response = null;
         try
         {
+            if (grabber.Enabled == false)
+                throw new InvalidOperationException();
+
             response = await httpClient.GetAsync(grabber.ImageUrl);
             if (response.IsSuccessStatusCode)
                 bytes = await response.Content.ReadAsByteArrayAsync();
@@ -35,7 +37,6 @@ public class Grab
             ResponseCode = response is not null ? (int)response.StatusCode : -1,
             DownloadStarted = downloadStarted,
             DownloadEnded = downloadEnded,
-            DownloadTime = downloadEnded - downloadStarted,
         };
     }
 }
