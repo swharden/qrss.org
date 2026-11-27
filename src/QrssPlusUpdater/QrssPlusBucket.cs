@@ -268,8 +268,36 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
 
     public async Task<MultiRunIndex> GenerateMultiRunIndex(GrabberCollection grabberCollection)
     {
-        // TODO: find all folders in  /grabs/ and deserialize every index.json as RunIndex
         List<RunIndex> runs = [];
+        using AmazonS3Client s3Client = Credentials.CreateClient();
+        string? continuationToken = null;
+
+        do
+        {
+            ListObjectsV2Response response = await s3Client.ListObjectsV2Async(
+                new ListObjectsV2Request
+                {
+                    BucketName = Credentials.BucketName,
+                    Prefix = "grabs/",
+                    ContinuationToken = continuationToken,
+                });
+
+            foreach (S3Object s3Object in response.S3Objects ?? [])
+            {
+                if (!s3Object.Key.EndsWith("/index.json", StringComparison.Ordinal))
+                    continue;
+
+                using GetObjectResponse indexResponse = await s3Client.GetObjectAsync(
+                    Credentials.BucketName,
+                    s3Object.Key);
+                RunIndex? run = await JsonSerializer.DeserializeAsync<RunIndex>(indexResponse.ResponseStream);
+                if (run is not null)
+                    runs.Add(run);
+            }
+
+            continuationToken = response.IsTruncated == true ? response.NextContinuationToken : null;
+        }
+        while (continuationToken is not null);
 
         Dictionary<string, List<string>> hashesById = [];
         foreach (Grabber grabber in grabberCollection.Grabbers)
@@ -281,7 +309,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
                     .Where(x => x.GrabberId == grabber.ID)
                     .Select(x => x.Image?.Hash)
                     .OfType<string>()
-                    .SingleOrDefault();
+                    .FirstOrDefault();
                 if (hash is not null)
                 {
                     hashesById[grabber.ID].Add(hash);
