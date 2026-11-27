@@ -45,7 +45,7 @@ public class GrabberCollectionTests
     {
         foreach (Grabber grabber in GrabberCollection.Grabbers)
         {
-            Assert.That(grabber.Validate(), Is.Null);
+            Assert.That(grabber.Validate(), Is.Null, grabber.ID);
         }
     }
 }

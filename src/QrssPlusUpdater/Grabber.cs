@@ -26,6 +26,19 @@ public class Grabber
         if (!IsValidUrl(ImageUrl))
             return "invalid image URL";
 
+        string imageFilename = Path.GetFileName(ImageUrl);
+        string imageExtension = Path.GetExtension(imageFilename);
+        bool isValidExtension = imageExtension.ToLowerInvariant() switch
+        {
+            ".png" => true,
+            ".jpg" => true,
+            ".gif" => true,
+            _ => false,
+        };
+
+        if (!isValidExtension)
+            return $"invalid image URL file extension ({imageExtension})";
+
         return null;
     }
 
@@ -70,6 +83,12 @@ public class Grabber
             Enabled = enabled,
         };
 
+        string? error = grabber.Validate();
+        if (error is not null)
+            throw new InvalidDataException(error);
+
         return grabber;
     }
+
+    public async Task<Grab> Download(HttpClient httpClient) => await Grab.Download(this, httpClient);
 }
