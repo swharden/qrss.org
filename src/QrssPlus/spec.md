@@ -14,5 +14,29 @@
     * The card subtitle should be formatted like "<name> (<callsign>) in <location> (website)"
     * The card subtitle link to https://www.qrz.com/lookup/<callsign> when displaying the callsign.
     * The card subtitle link to the website using the word "website".
-* The bottom of the page should display a table of all grabbers and indicate when the last time each was updated. If a grabber hasn't updated in more than 7 days, mark it as yellow. If it hasn't been active in more than 30 days, mark it as red.
-* Add a footer to include a copyright (with year and QRSS.org), "by Scott Harden (AJ4VD) and Andy (G0FTD)", and "view source on GitHub" with a link to https://github.com/swharden/qrss.org
+* The bottom of the page should display a table of all grabbers, including disabled grabbers, and indicate whether each grabber is enabled and when it was last updated.
+    * These rules take precedence from top to bottom.
+    * If a grabber is disabled, mark its row as gray.
+    * If an enabled grabber hasn't been active in more than 30 days, mark it as red.
+    * If an enabled grabber hasn't updated in more than 7 days, mark it as yellow.
+* Header:
+    * Title: QRSS Plus
+    * Subtitle: Automatically Updating Active QRSS Grabbers List
+    * Sub-Subtitle: "by Scott Harden (AJ4VD) and Andy (G0FTD)"
+    * Include links to [QRSS Frequencies](https://swharden.com/blog/2020-10-03-new-age-of-qrss/#qrss-frequency-bands)
+    * Include a link to the "Request a Modification" section lower on the page
+* Request a Modification - add a section to the bottom of the page with the following information:
+    * To submit or modify a grabber listing, E-mail Andy (G0FTD) punkbiscuit@googlemail.com or post a message to the [Knights QRSS Mailing List](https://groups.io/g/qrssknights) and provide the latest grabber information:
+        * Callsign
+        * Location
+        * URL to the grabber image
+        * URL to a personal website (optional)
+    * Dropbox users must ensure their URL returns an _image file_, not a _web page_ that displays an image. To fix this, replace `www.dropbox.com` with `dl.dropboxusercontent.com` in the URL.
+    * If the URL contains a `?`, delete it and all the characters after it.
+* Footer: 
+    * copyright (with year and QRSS.org)
+    * "by Scott Harden (AJ4VD) and Andy (G0FTD)"
+    * "view source on GitHub" with a link to https://github.com/swharden/qrss.org
+* Callsign links:
+    * "Scott Harden (AJ4VD)" in the header and footer should link to https://swharden.com
+    * "Andy (G0FTD)" in the header and footer should link to https://sites.google.com/view/andy-g0ftd
