@@ -13,7 +13,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
 
         string folderName = DateTime.UtcNow.ToString("yyyy.MM.dd.HH.mm");
 
-        // TODO: delete this folder if it already exists in S3
+        await DeleteExistingFolder(s3Client, folderName, ct);
 
         await Parallel.ForEachAsync(
             grabs,
@@ -49,5 +49,40 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
             Key = key,
             InputStream = data,
         }, ct);
+    }
+
+    private async Task DeleteExistingFolder(AmazonS3Client s3Client, string folderName, CancellationToken ct)
+    {
+        string prefix = $"grabs/{folderName}/";
+        string? continuationToken = null;
+
+        do
+        {
+            ListObjectsV2Response response = await s3Client.ListObjectsV2Async(
+                new ListObjectsV2Request
+                {
+                    BucketName = Credentials.BucketName,
+                    Prefix = prefix,
+                    ContinuationToken = continuationToken,
+                },
+                ct);
+
+            if (response.S3Objects.Count > 0)
+            {
+                await s3Client.DeleteObjectsAsync(
+                    new DeleteObjectsRequest
+                    {
+                        BucketName = Credentials.BucketName,
+                        Objects = response.S3Objects
+                            .Select(s3Object => new KeyVersion { Key = s3Object.Key })
+                            .ToList(),
+                        Quiet = true,
+                    },
+                    ct);
+            }
+
+            continuationToken = response.IsTruncated == true ? response.NextContinuationToken : null;
+        }
+        while (continuationToken is not null);
     }
 }
