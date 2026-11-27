@@ -25,10 +25,13 @@
 * Active Grabber Detail Cards
     * The grabber details area (one per grabber) should appear as a card that shows the grabber details, the full size latest grabber image, and a collection of thumbnails for historical grabs.
     * The card title should be the grabber ID.
+    * Make the card title an anchor that links to its own card.
     * The card subtitle should be formatted like "<name> (<callsign>) in <location> (website)"
     * The card subtitle link to https://www.qrz.com/lookup/<callsign> when displaying the callsign.
     * The card subtitle link to the website using the word "website".
     * Display the latest full-size image without a maximum-height constraint; limit its width to the card.
+    * Show the latest image's UTC timestamp and age in minutes as a text label above the image, not overlaid on it.
+    * Overlay an inset label on each historical thumbnail with its UTC timestamp and age in minutes, formatted like "19:52 (123 min)".
     * Clicking the latest image or a historical thumbnail opens the full-size image in an in-page fullscreen viewer, not a new window.
     * The fullscreen viewer has a close button and can also be dismissed by clicking its backdrop or pressing Escape.
 * Request a Modification - add a section to the bottom of the page with the following information:
