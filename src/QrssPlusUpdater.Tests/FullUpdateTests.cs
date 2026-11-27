@@ -19,9 +19,11 @@ internal class FullUpdateTests
         Console.WriteLine($"Created run index {runIndex.IndexJsonUrl}");
 
         List<string> deletedFolderKeys = await bucket.DeleteOldFolders();
-        Console.WriteLine($"Deleted {deletedFolderKeys} old folders");
+        Console.WriteLine($"Deleted {deletedFolderKeys.Count} old folders");
 
         QrssPlusBucket.MultiRunIndex multiRunIndex = await bucket.GenerateMultiRunIndex(grabberCollection);
         Console.WriteLine($"Created run index {multiRunIndex.IndexJsonUrl}");
+        Console.WriteLine($"Active grabbers: {multiRunIndex.UniqueImageKeysById.Values.Where(x => x.Count > 1).Count()}");
+        Console.WriteLine($"Inactive grabbers: {multiRunIndex.UniqueImageKeysById.Values.Where(x => x.Count <= 1).Count()}");
     }
 }

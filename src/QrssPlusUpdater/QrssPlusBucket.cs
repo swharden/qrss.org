@@ -176,7 +176,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
     public class MultiRunIndex
     {
         public required List<Grabber> Grabbers { get; set; }
-        public required Dictionary<string, bool> ActiveById { get; set; }
+        public required Dictionary<string, List<string>> UniqueImageKeysById { get; set; }
         public required string IndexJsonUrl { get; set; }
     }
 
@@ -266,7 +266,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         return deletedFolderKeys;
     }
 
-    public async Task<MultiRunIndex> GenerateMultiRunIndex(GrabberCollection grabberCollection)
+    public async Task<MultiRunIndex> GenerateMultiRunIndex(GrabberCollection grabberCollection, CancellationToken ct = default)
     {
         List<RunIndex> runs = [];
         using AmazonS3Client s3Client = Credentials.CreateClient();
@@ -290,47 +290,51 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
                 using GetObjectResponse indexResponse = await s3Client.GetObjectAsync(
                     Credentials.BucketName,
                     s3Object.Key);
-                RunIndex? run = await JsonSerializer.DeserializeAsync<RunIndex>(indexResponse.ResponseStream);
-                if (run is not null)
+
+                try
+                {
+                    RunIndex? run = await JsonSerializer.DeserializeAsync<RunIndex>(indexResponse.ResponseStream, cancellationToken: ct)
+                        ?? throw new NullReferenceException(s3Object.Key);
                     runs.Add(run);
+                }
+                catch (JsonException)
+                {
+                    throw new InvalidDataException(s3Object.Key);
+                }
             }
 
             continuationToken = response.IsTruncated == true ? response.NextContinuationToken : null;
         }
         while (continuationToken is not null);
 
-        Dictionary<string, List<string>> hashesById = [];
+        Dictionary<string, List<string>> uniqueImageKeysById = [];
         foreach (Grabber grabber in grabberCollection.Grabbers)
         {
-            hashesById[grabber.ID] = [];
-            foreach (RunIndex run in runs)
-            {
-                string? hash = run.Grabs
-                    .Where(x => x.GrabberId == grabber.ID)
-                    .Select(x => x.Image?.Hash)
-                    .OfType<string>()
-                    .FirstOrDefault();
-                if (hash is not null)
-                {
-                    hashesById[grabber.ID].Add(hash);
-                }
-            }
-        }
+            List<RunGrab> grabs = runs
+                .SelectMany(x => x.Grabs)
+                .Where(x => x.GrabberId == grabber.ID)
+                .ToList();
 
-        Dictionary<string, bool> activeById = [];
-        foreach (Grabber grabber in grabberCollection.Grabbers)
-        {
-            int distinctHashCount = hashesById[grabber.ID].Distinct().Count();
-            bool isActive = distinctHashCount > 1;
-            activeById[grabber.ID] = isActive;
+            List<string> distinctImageKeys = grabs
+                .Select(x => x.Image)
+                .OfType<RunGrabImage>()
+                .DistinctBy(x => x.Hash)
+                .Select(x => x.Full)
+                .Order()
+                .ToList();
+
+            uniqueImageKeysById[grabber.ID] = distinctImageKeys;
         }
 
         MultiRunIndex multiRunIndex = new()
         {
             Grabbers = grabberCollection.Grabbers,
             IndexJsonUrl = $"{BASE_URL}/index.json",
-            ActiveById = activeById,
+            UniqueImageKeysById = uniqueImageKeysById,
         };
+
+        string json = JsonSerializer.Serialize(multiRunIndex);
+        await UploadJson(json, "index.json", ct);
 
         return multiRunIndex;
     }
