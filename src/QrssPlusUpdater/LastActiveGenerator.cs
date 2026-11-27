@@ -12,7 +12,7 @@ public static class LastActiveGenerator
     public class LastActiveIndex
     {
         public required DateTime Updated { get; set; }
-        public required Dictionary<string, string?> LastActive { get; set; }
+        public required Dictionary<string, DateTime?> LastActive { get; set; }
     }
 
     public static async Task<LastActiveIndex> UpdateLastActiveDocument(MultiRunIndexGenerator.MultiRunIndex multiRunIndex, CancellationToken ct = default)
@@ -20,7 +20,7 @@ public static class LastActiveGenerator
         S3BucketCredentials credentials = S3BucketCredentials.Default;
         using AmazonS3Client s3Client = credentials.CreateClient();
 
-        Dictionary<string, string?> lastActive = [];
+        Dictionary<string, DateTime?> lastActive = [];
         try
         {
             using GetObjectResponse response = await s3Client.GetObjectAsync(
@@ -48,7 +48,7 @@ public static class LastActiveGenerator
 
         foreach (string id in multiRunIndex.ActiveGrabberIDs)
         {
-            lastActive[id] = multiRunIndex.GrabbersById[id].ActiveFolderNames.Last();
+            lastActive[id] = multiRunIndex.Updated;
         }
 
         foreach (string id in multiRunIndex.GrabbersById.Keys)
