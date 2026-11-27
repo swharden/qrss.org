@@ -12,15 +12,20 @@ public sealed record S3BucketCredentials(
 {
     public AmazonS3Client CreateClient()
     {
-        CredentialProfileStoreChain profileChain = new();
-        if (!profileChain.TryGetAWSCredentials(ProfileName, out AWSCredentials awsCredentials))
-        {
-            throw new InvalidOperationException(
-                $"AWS profile '{ProfileName}' was not found or could not provide credentials. " +
-                $"Run 'aws login --profile {ProfileName}' and ensure the profile is configured.");
-        }
+        RegionEndpoint regionEndpoint = RegionEndpoint.GetBySystemName(Region);
 
-        return new AmazonS3Client(awsCredentials, RegionEndpoint.GetBySystemName(Region));
+        // Lambda supplies temporary credentials through its execution role. Let the
+        // SDK resolve those credentials instead of looking for a local profile file.
+        if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AWS_LAMBDA_FUNCTION_NAME")))
+            return new AmazonS3Client(regionEndpoint);
+
+        CredentialProfileStoreChain profileChain = new();
+        if (profileChain.TryGetAWSCredentials(ProfileName, out AWSCredentials awsCredentials))
+            return new AmazonS3Client(awsCredentials, regionEndpoint);
+
+        // Also allow the SDK's default chain for local environment credentials and
+        // non-Lambda AWS compute roles.
+        return new AmazonS3Client(regionEndpoint);
     }
 
     public static S3BucketCredentials Default => new();
