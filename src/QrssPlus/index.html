@@ -403,6 +403,8 @@
                   <th scope="col">Title</th>
               <th scope="col">Name</th>
               <th scope="col">Location</th>
+                  <th scope="col">Image URL</th>
+                  <th scope="col">Website</th>
               <th scope="col">Enabled</th>
               <th scope="col">Last updated</th>
                   <th scope="col">Edit</th>
@@ -708,9 +710,11 @@
         for (const entry of entries) {
           const g = entry.grabber, stamp = lastActive[entry.id] ?? lastActive[g.ID];
           const updated = dateValue(stamp), days = updated ? (Date.now() - updated.getTime()) / 86400000 : Infinity;
+          const imageLink = safeUrl(g.ImageUrl);
+          const websiteLink = safeUrl(g.WebsiteUrl);
           const row = document.createElement('tr');
           row.className = !g.Enabled ? 'status-disabled' : !updated || days > 30 ? 'status-stale' : days > 7 ? 'status-old' : '';
-          row.innerHTML = `<th scope="row">${escapeHtml(entry.id)}</th><td>${escapeHtml(g.Callsign)}</td><td>${escapeHtml(g.Title)}</td><td>${escapeHtml(g.Name)}</td><td>${escapeHtml(g.Location)}</td><td>${g.Enabled ? 'Yes' : 'No'}</td><td>${escapeHtml(timeLabel(stamp))}</td><td><button type="button" class="btn btn-sm btn-primary" data-edit-grabber aria-label="Edit grabber ${escapeHtml(entry.id)}" title="Edit grabber"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793l3.707 3.707 1.647-1.647a.5.5 0 0 0 0-.707zM9.793 2.5 1 11.293V15h3.707L13.5 6.207z"/></svg></button></td>`;
+          row.innerHTML = `<th scope="row">${escapeHtml(entry.id)}</th><td>${escapeHtml(g.Callsign)}</td><td>${escapeHtml(g.Title)}</td><td>${escapeHtml(g.Name)}</td><td>${escapeHtml(g.Location)}</td><td>${imageLink ? `<a href="${escapeHtml(imageLink)}" target="_blank" rel="noopener">Image</a>` : '—'}</td><td>${websiteLink ? `<a href="${escapeHtml(websiteLink)}" target="_blank" rel="noopener">Website</a>` : '—'}</td><td>${g.Enabled ? 'Yes' : 'No'}</td><td>${escapeHtml(timeLabel(stamp))}</td><td><button type="button" class="btn btn-sm btn-primary" data-edit-grabber aria-label="Edit grabber ${escapeHtml(entry.id)}" title="Edit grabber"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793l3.707 3.707 1.647-1.647a.5.5 0 0 0 0-.707zM9.793 2.5 1 11.293V15h3.707L13.5 6.207z"/></svg></button></td>`;
           row.querySelector('[data-edit-grabber]').grabber = g;
           rows.append(row);
         }
