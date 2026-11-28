@@ -77,6 +77,7 @@
     * When a thumbnail is clicked, show the full size image in the in-page fullscreen viewer.
     * Enable mobile view by default when a mobile device is detected or the viewport is narrower than 600px, unless the user has provided a view preference.
     * Add a checkbox to toggle mobile view, rewriting the URL to reflect the selection and remembering the user's preference. `?view=mobile` explicitly enables mobile view; `?view=desktop` explicitly disables it.
+    * Stack the Mobile view and Auto-refresh switches vertically.
 * Auto-refresh:
     * Add a switch near Mobile view, enabled by default.
     * When enabled, fetch `index.json` and `last-active.json` every minute. Regenerate the page only when the fetched `index.json` object's `Updated` property differs from its value on the previous successful fetch.
