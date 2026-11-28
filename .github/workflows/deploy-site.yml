@@ -1,0 +1,32 @@
+name: Deploy QRSS.org Website
+
+on:
+    push:
+        branches:
+            - main
+        paths:
+            - "src/QrssPlus/**"
+            - ".github/workflows/deploy-site.yml"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    id-token: write
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v4
+
+            - uses: aws-actions/configure-aws-credentials@v4
+              with:
+                  role-to-assume: arn:aws:iam::664418954437:role/deploy-qrss-org
+                  aws-region: us-east-1
+
+            - name: Sync to S3
+              run: aws s3 sync ./src/QrssPlus s3://qrss-org-site --delete
+
+            - name: Invalidate CloudFront cache
+              run: aws cloudfront create-invalidation --distribution-id E1L0G7RG030VMO --paths "/*"
