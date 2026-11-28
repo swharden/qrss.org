@@ -27,10 +27,9 @@
 * Active Grabber Detail Cards
     * The grabber details area (one per grabber) should appear as a card that shows the grabber details, the full size latest grabber image, and a collection of thumbnails for historical grabs.
     * Only show detail cards for grabbers included in the active list: their `IsActive` property must be true and they must be enabled.
-    * The card title should be formatted as "<callsign> - <title>".
+    * The card heading should be formatted as "<callsign> - <title>" and link to its own card using the grabber ID as the anchor.
     * Give detail cards a subtle box shadow to visually lift them from the page.
-    * Make the grabber ID heading larger than the prior default card title, and keep it dark even when its self-link is visited.
-    * Make the card title an anchor that links to its own card.
+    * Keep the linked card heading dark even when its self-link is visited.
     * The card subtitle should be formatted like "<name> (<callsign>) in <location> (website)"
     * The card subtitle link to https://www.qrz.com/lookup/<callsign> when displaying the callsign.
     * The card subtitle link to the website using the word "website".
@@ -50,7 +49,7 @@
         * URL to a personal website (optional)
     * Dropbox users must ensure their URL returns an _image file_, not a _web page_ that displays an image. To fix this, replace `www.dropbox.com` with `dl.dropboxusercontent.com` in the URL.
     * If the URL contains a `?`, delete it and all the characters after it.
-* Near the top of the page, show buttons labeled "Geophysical Alert", "Aurora Forecast", "Global foF2 Map", "Sunlit Map", "Grabber Dashboard", and "Submit a Grabber".
+* Near the top of the desktop page, show buttons labeled "Geophysical Alert", "Aurora Forecast", "Global foF2 Map", "Sunlit Map", "Grabber Dashboard", and "Submit a Grabber".
     * Each button toggles its matching card beneath the buttons. Only one card may be visible at a time; pressing the selected button again hides its card.
     * The Geophysical Alert card fetches https://services.swpc.noaa.gov/text/wwv.txt when opened, shows a spinner while loading, and omits lines beginning with `:` or `#`.
     * The Aurora Forecast card displays the Northern and Southern Hemisphere forecast images side by side from https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg and https://services.swpc.noaa.gov/images/aurora-forecast-southern-hemisphere.jpg.
@@ -58,10 +57,13 @@
     * The Sunlit Map card displays https://www.hamqsl.com/solarmuf.php at up to 600px wide, shrinking to fit its container.
     * The Grabber Dashboard card contains the dashboard table and an "Add New Grabber" button.
     * The Submit a Grabber card contains the grabber submission instructions.
-* The Grabber Dashboard table appears above Active Grabbers and lists all grabbers, including disabled grabbers, with ID, Callsign, Title, Name, Location, Image URL, Website, Enabled, Last updated, and Edit columns.
+* The Grabber Dashboard card appears above Active Grabbers and contains a table listing all grabbers, including disabled grabbers, with ID, Callsign, Title, Name, Location, Image URL, Website, Enabled, Last updated, and Edit columns.
     * Image URL and Website cells use short link labels instead of displaying full URLs.
-    * Each row's edit button and the "Add New Grabber" button open the same grabber modal. Editing and adding are not implemented; Save and Delete remain disabled and the modal displays a warning.
-    * Match the table heading background to the card header theme and use light text; retain mouseover effects without striped row coloring.
+    * Give the table a single outline around its outside edge, without borders between columns.
+    * Each row's edit button and the "Add New Grabber" button open the same modal. It contains Callsign, Title, ID, Name, Location, Website URL, Image URL, and Enabled fields.
+    * The ID guidance says to use the callsign for one grabber or callsign-band when a callsign has multiple grabbers; IDs must be unique and contain no spaces or other special characters.
+    * Editing and adding are not implemented. Show an info-style warning, keep Save and Delete disabled, and allow the modal to be closed with Cancel.
+    * Match the table heading background to the primary button face and use light text; retain mouseover effects without striped row coloring.
     * Apply row colors in this order: disabled grabbers are gray; enabled grabbers with no update time or no activity for more than 30 days are red; other enabled grabbers that have not updated in more than 7 days are yellow.
 * Header:
     * Title: QRSS Plus
@@ -83,10 +85,9 @@
     * add an optional query parameter `?view=mobile` when enables a mobile view where it only shows a minimal header and a grid of thumbnails for active grabbers. 
     * When a thumbnail is clicked, show the full size image in the in-page fullscreen viewer.
     * Enable mobile view by default when a mobile device is detected or the viewport is narrower than 600px, unless the user has provided a view preference.
-    * Add a checkbox to toggle mobile view, rewriting the URL to reflect the selection and remembering the user's preference. `?view=mobile` explicitly enables mobile view; `?view=desktop` explicitly disables it.
+    * Add a checkbox to toggle mobile view, rewriting the URL to reflect the selection and remembering the user's preference. `?view=mobile` explicitly enables mobile view; `?view=desktop` explicitly disables it. The URL parameter takes precedence over the saved preference.
     * Stack the Mobile view and Auto-refresh switches vertically.
     * Keep the header vertically compact by reducing excess page padding, header margins, and gaps between header elements.
-    * Display the data last updated timestamp in UTC.
     * Group the data last updated, current UTC, and grabber update schedule lines in a visually distinct header callout with a transparent background and a thick, styled left accent border.
     * Use the status callout's blue accent color for buttons, with darker hover and active states, and keep the callout's vertical padding compact.
     * Place a link to https://qrss.org before the "What is QRSS?" link in the header.
