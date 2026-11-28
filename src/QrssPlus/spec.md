@@ -37,9 +37,12 @@
     * Display the latest full-size image without a maximum-height constraint; limit its width to the card.
     * Show the latest image's UTC timestamp and age in minutes as a text label above the image, not overlaid on it.
     * Overlay an inset label on each historical thumbnail with its UTC timestamp and age in minutes, formatted like "19:52 (123 min)".
+    * Wrap historical thumbnails onto additional rows as needed instead of requiring horizontal scrolling.
     * Clicking the latest image or a historical thumbnail opens the full-size image in an in-page fullscreen viewer, not a new window.
     * The fullscreen viewer has a close button and can also be dismissed by clicking its backdrop or pressing Escape.
-* Request a Modification - add a section to the bottom of the page with the following information:
+* Submit a Grabber:
+    * Add a "Submit a Grabber" button beside the Grabber Dashboard button.
+    * Keep the grabber submission instructions hidden by default near the top of the page; pressing the button makes them visible.
     * To submit or modify a grabber listing, E-mail Andy (G0FTD) punkbiscuit@googlemail.com or post a message to the [Knights QRSS Mailing List](https://groups.io/g/qrssknights) and provide the latest grabber information:
         * Callsign
         * Location
@@ -57,8 +60,8 @@
     * Title: QRSS Plus
     * Subtitle: Automatically Updating Active QRSS Grabbers List
     * Sub-Subtitle: "by Scott Harden (AJ4VD) and Andy (G0FTD)"
+    * Include a "What is QRSS?" link to https://swharden.com/blog/2020-10-03-new-age-of-qrss/
     * Include links to [QRSS Frequencies](https://swharden.com/blog/2020-10-03-new-age-of-qrss/#qrss-frequency-bands)
-    * Include a link to the "Request a Modification" section lower on the page
     * Include a "last updated" message that shows the timestamp and the age formatted similar to "x minutes ago"
     * Include a realtime clock that shows the UTC time for comparison.
     * Include a note that the grabbers are updated every 10 minutes on the 2s (:02, :12, :22, etc.)
@@ -73,4 +76,8 @@
     * add an optional query parameter `?view=mobile` when enables a mobile view where it only shows a minimal header and a grid of thumbnails for active grabbers. 
     * When a thumbnail is clicked, show the full size image in the in-page fullscreen viewer.
     * Add a checkbox to toggle mobile view (rewriting the URL to include/remove the query parameter)
-* Request a Modification should be visually isolated in a white card.
+* Auto-refresh:
+    * Add a switch near Mobile view, enabled by default.
+    * When enabled, fetch `index.json` and `last-active.json` every minute and update the page only when either file's data changes.
+    * When disabled, stop periodic refreshes; re-enabling triggers a refresh and resumes the one-minute interval.
+* Submit a Grabber instructions should be visually isolated in a white card.

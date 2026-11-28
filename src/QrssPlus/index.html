@@ -100,9 +100,9 @@
     }
 
     .history {
-      overflow-x: auto;
-      white-space: nowrap;
+      flex-wrap: wrap;
       column-gap: .75rem;
+      row-gap: .75rem;
       padding: .5rem .35rem .75rem;
     }
 
@@ -135,6 +135,10 @@
     }
 
     #all-grabbers[hidden] {
+      display: none !important;
+    }
+
+    #request-modification[hidden] {
       display: none !important;
     }
 
@@ -235,12 +239,16 @@
           <p class="text-muted desktop-only">by <a href="https://swharden.com">Scott Harden (AJ4VD)</a> and <a
               href="https://sites.google.com/view/andy-g0ftd">Andy (G0FTD)</a></p>
         </div>
-        <label class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox"
-            id="mobile-toggle"><span class="form-check-label">Mobile view</span></label>
+        <div class="d-flex flex-wrap gap-3 mt-2">
+          <label class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox"
+              id="mobile-toggle"><span class="form-check-label">Mobile view</span></label>
+          <label class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox"
+              id="auto-refresh-toggle" checked><span class="form-check-label">Auto-refresh</span></label>
+        </div>
       </div>
       <div class="desktop-only">
-        <p><a href="https://swharden.com/blog/2020-10-03-new-age-of-qrss/#qrss-frequency-bands">QRSS Frequencies</a> ·
-          <a href="#request-modification">Request a Modification</a>
+        <p><a href="https://swharden.com/blog/2020-10-03-new-age-of-qrss/">What is QRSS?</a> ·
+          <a href="https://swharden.com/blog/2020-10-03-new-age-of-qrss/#qrss-frequency-bands">QRSS Frequencies</a>
         </p>
         <p class="small text-muted mb-0">Data last updated: <time id="data-updated">Loading…</time> <span
             id="updated-age"></span></p>
@@ -256,8 +264,28 @@
         <button type="button" class="btn btn-outline-secondary">Aurora Forecast</button>
         <button type="button" class="btn btn-outline-secondary">Sunlit Map</button>
         <button type="button" class="btn btn-primary" id="grabber-dashboard-toggle" aria-controls="all-grabbers" aria-expanded="false">Grabber Dashboard</button>
+        <button type="button" class="btn btn-primary" id="submit-grabber-toggle" aria-controls="request-modification" aria-expanded="false">Submit a Grabber</button>
       </div>
     </nav>
+
+    <section class="desktop-only card mb-5" id="request-modification" hidden>
+      <div class="card-body">
+        <h2 class="h3 card-title">Submit a Grabber</h2>
+        <p>To submit or modify a grabber listing, e-mail Andy (G0FTD) at <a
+            href="mailto:punkbiscuit@googlemail.com">punkbiscuit@googlemail.com</a> or post a message to the <a
+            href="https://groups.io/g/qrssknights">Knights QRSS Mailing List</a>. Please provide the latest grabber
+          information:</p>
+        <ul>
+          <li>Callsign</li>
+          <li>Location</li>
+          <li>URL to the grabber image</li>
+          <li>URL to a personal website (optional)</li>
+        </ul>
+        <p>Dropbox users must ensure their URL returns an <em>image file</em>, not a web page that displays an image.
+          Replace <code>www.dropbox.com</code> with <code>dl.dropboxusercontent.com</code> in the URL. If the URL contains
+          a <code>?</code>, delete it and all the characters after it.</p>
+      </div>
+    </section>
 
     <section class="desktop-only mb-5" id="all-grabbers" hidden>
       <div class="table-responsive">
@@ -286,25 +314,6 @@
     <section class="desktop-only mb-5" id="grabber-details">
       <h2 class="h3 mb-3">Grabber Details</h2>
       <div id="grabber-cards" class="d-grid gap-3"></div>
-    </section>
-
-    <section class="desktop-only card mb-5" id="request-modification">
-      <div class="card-body">
-      <h2 class="h3 card-title">Request a Modification</h2>
-      <p>To submit or modify a grabber listing, e-mail Andy (G0FTD) at <a
-          href="mailto:punkbiscuit@googlemail.com">punkbiscuit@googlemail.com</a> or post a message to the <a
-          href="https://groups.io/g/qrssknights">Knights QRSS Mailing List</a>. Please provide the latest grabber
-        information:</p>
-      <ul>
-        <li>Callsign</li>
-        <li>Location</li>
-        <li>URL to the grabber image</li>
-        <li>URL to a personal website (optional)</li>
-      </ul>
-      <p>Dropbox users must ensure their URL returns an <em>image file</em>, not a web page that displays an image.
-        Replace <code>www.dropbox.com</code> with <code>dl.dropboxusercontent.com</code> in the URL. If the URL contains
-        a <code>?</code>, delete it and all the characters after it.</p>
-      </div>
     </section>
 
     <footer class="desktop-only border-top pt-3 pb-4 text-muted small">
@@ -342,6 +351,12 @@
       dashboardToggle.addEventListener('click', () => {
         grabberConfiguration.hidden = !grabberConfiguration.hidden;
         dashboardToggle.setAttribute('aria-expanded', String(!grabberConfiguration.hidden));
+      });
+      const submitGrabberToggle = document.getElementById('submit-grabber-toggle');
+      const submitGrabberInstructions = document.getElementById('request-modification');
+      submitGrabberToggle.addEventListener('click', () => {
+        submitGrabberInstructions.hidden = false;
+        submitGrabberToggle.setAttribute('aria-expanded', 'true');
       });
       function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -480,9 +495,48 @@
         document.getElementById('updated-age').textContent = window.qrssUpdatedAt ? `(${ageText(window.qrssUpdatedAt)})` : document.getElementById('updated-age').textContent;
       }
       setInterval(tick, 1000); tick();
-      Promise.all([fetch(`${bucket}/index.json`).then(r => { if (!r.ok) throw new Error(`index.json: ${r.status}`); return r.json(); }), fetch(`${bucket}/last-active.json`).then(r => { if (!r.ok) throw new Error(`last-active.json: ${r.status}`); return r.json(); })])
-        .then(([data, last]) => { window.qrssUpdatedAt = dateValue(data.Updated); render(data, last); tick(); })
-        .catch(error => { const el = document.getElementById('load-error'); el.textContent = `Unable to load grabber data: ${error.message}`; el.classList.remove('d-none'); });
+      let previousData = '';
+      let refreshInProgress = false;
+      async function refreshData() {
+        if (refreshInProgress) return;
+        refreshInProgress = true;
+        try {
+          const [dataResponse, lastResponse] = await Promise.all([
+            fetch(`${bucket}/index.json`, { cache: 'no-store' }),
+            fetch(`${bucket}/last-active.json`, { cache: 'no-store' })
+          ]);
+          if (!dataResponse.ok) throw new Error(`index.json: ${dataResponse.status}`);
+          if (!lastResponse.ok) throw new Error(`last-active.json: ${lastResponse.status}`);
+          const [data, last] = await Promise.all([dataResponse.json(), lastResponse.json()]);
+          const snapshot = JSON.stringify([data, last]);
+          if (snapshot !== previousData) {
+            document.getElementById('active-thumbnails').replaceChildren();
+            document.getElementById('grabber-cards').replaceChildren();
+            document.getElementById('grabber-table').replaceChildren();
+            render(data, last);
+            previousData = snapshot;
+          }
+          window.qrssUpdatedAt = dateValue(data.Updated);
+          const error = document.getElementById('load-error');
+          error.classList.add('d-none');
+          error.textContent = '';
+          tick();
+        } catch (error) {
+          const el = document.getElementById('load-error');
+          el.textContent = `Unable to load grabber data: ${error.message}`;
+          el.classList.remove('d-none');
+        } finally {
+          refreshInProgress = false;
+        }
+      }
+      const autoRefreshToggle = document.getElementById('auto-refresh-toggle');
+      autoRefreshToggle.addEventListener('change', () => {
+        if (autoRefreshToggle.checked) refreshData();
+      });
+      refreshData();
+      setInterval(() => {
+        if (autoRefreshToggle.checked) refreshData();
+      }, 60000);
     })();
   </script>
 </body>
