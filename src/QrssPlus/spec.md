@@ -79,6 +79,7 @@
     * copyright (with year and QRSS.org)
     * "by Scott Harden (AJ4VD) and Andy (G0FTD)"
     * "view source on GitHub" with a link to https://github.com/swharden/qrss.org
+    * Show the build date and the deployed commit's short git hash beside the GitHub link. The deployment workflow fills these values into the generated HTML at build time; the source HTML contains placeholders only.
 * Callsign links:
     * "Scott Harden (AJ4VD)" in the header and footer should link to https://swharden.com
     * "Andy (G0FTD)" in the header and footer should link to https://sites.google.com/view/andy-g0ftd

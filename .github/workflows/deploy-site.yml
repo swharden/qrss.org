@@ -20,6 +20,24 @@ jobs:
             - name: Check out repository
               uses: actions/checkout@v4
 
+            - name: Stamp build metadata
+              env:
+                  BUILD_DATE: ${{ github.event.head_commit.timestamp }}
+                  GIT_HASH: ${{ github.sha }}
+              run: |
+                  python - <<'PY'
+                  import os
+                  from datetime import datetime, timezone
+                  from pathlib import Path
+
+                  page = Path("src/QrssPlus/index.html")
+                  html = page.read_text()
+                  build_date = os.environ["BUILD_DATE"] or datetime.now(timezone.utc).isoformat()
+                  html = html.replace("__BUILD_DATE__", build_date[:10])
+                  html = html.replace("__GIT_HASH__", os.environ["GIT_HASH"][:7])
+                  page.write_text(html)
+                  PY
+
             - uses: aws-actions/configure-aws-credentials@v4
               with:
                   role-to-assume: arn:aws:iam::664418954437:role/deploy-qrss-org
