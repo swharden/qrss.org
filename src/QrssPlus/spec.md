@@ -80,6 +80,7 @@
     * "by Scott Harden (AJ4VD) and Andy (G0FTD)"
     * "view source on GitHub" with a link to https://github.com/swharden/qrss.org
     * Show the build date and the deployed commit's short git hash beside the GitHub link. The deployment workflow fills these values into the generated HTML at build time; the source HTML contains placeholders only.
+    * Keep the GitHub link, build date, and deployed commit hash visible in mobile view.
 * Callsign links:
     * "Scott Harden (AJ4VD)" in the header and footer should link to https://swharden.com
     * "Andy (G0FTD)" in the header and footer should link to https://sites.google.com/view/andy-g0ftd
@@ -93,6 +94,7 @@
     * Group the data last updated, current UTC, and grabber update schedule lines in a visually distinct header callout with a transparent background and a thick, styled left accent border.
     * Use the status callout's blue accent color for buttons, with darker hover and active states, and keep the callout's vertical padding compact.
     * Place a link to https://qrss.org before the "What is QRSS?" link in the header.
+    * Hide the thumbnail history range selector in mobile view.
 * Auto-refresh:
     * Add a switch near Mobile view, disabled by default for new visitors and remember its selected state across page reloads.
     * When enabled, fetch `index.json` and `last-active.json` every minute. Regenerate the page only when the fetched `index.json` object's `Updated` property differs from its value on the previous successful fetch.
