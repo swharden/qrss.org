@@ -319,7 +319,12 @@
           <label class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox"
               id="mobile-toggle"><span class="form-check-label">Mobile view</span></label>
           <label class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox"
-              id="auto-refresh-toggle" checked><span class="form-check-label">Auto-refresh</span></label>
+              id="auto-refresh-toggle"><span class="form-check-label">Auto-refresh</span></label>
+          <select class="form-select form-select-sm" id="history-range" aria-label="Thumbnail history range">
+            <option value="0">no history</option>
+            <option value="2">2hr history</option>
+            <option value="8" selected>8hr history</option>
+          </select>
         </div>
       </div>
       <div class="desktop-only">
@@ -626,6 +631,12 @@
           return 'Time unknown';
         }
       }
+      function grabDate(url) {
+        try {
+          const match = new URL(url).pathname.match(/(\d{4}\.\d{2}\.\d{2}\.\d{2}\.\d{2})(?:\/|$)/);
+          return match ? dateValue(match[1]) : null;
+        } catch { return null; }
+      }
       function ageText(date) {
         if (!date) return 'Unknown';
         const mins = Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
@@ -669,6 +680,10 @@
         document.body.style.overflow = 'hidden';
         document.getElementById('image-viewer-close').focus();
       });
+      const historyRange = document.getElementById('history-range');
+      const savedHistoryHours = localStorage.getItem('qrss-plus-history-hours');
+      let historyHours = ['0', '2', '8'].includes(savedHistoryHours) ? Number(savedHistoryHours) : 8;
+      historyRange.value = String(historyHours);
       function render(data, lastData) {
         const entries = entriesFrom(data);
         const lastActive = lastData.LastActive || {};
@@ -704,7 +719,11 @@
           const qrz = `https://www.qrz.com/lookup/${encodeURIComponent(g.Callsign || '')}`;
           const website = safeUrl(g.WebsiteUrl);
           const subtitle = `${escapeHtml(g.Name)} (<a href="${qrz}" target="_blank" rel="noopener">${call}</a>) in ${escapeHtml(g.Location)}${website ? ` (<a href="${website}" target="_blank" rel="noopener">website</a>)` : ''}`;
-          const history = entry.urls.slice(0, -1).reverse();
+          const cutoff = Date.now() - historyHours * 60 * 60 * 1000;
+          const history = historyHours === 0 ? [] : entry.urls.slice(0, -1).filter(url => {
+            const date = grabDate(url);
+            return date && date.getTime() >= cutoff;
+          }).reverse();
           const historyHtml = history.map((url, i) => {
             const fullUrl = imageUrl(url), thumbUrl = thumbnailUrl(url);
             const title = `${entry.id} historical grab ${history.length - i}`;
@@ -727,6 +746,19 @@
           rows.append(row);
         }
       }
+      let currentData, currentLast;
+      function renderCurrentData() {
+        if (!currentData || !currentLast) return;
+        document.getElementById('active-thumbnails').replaceChildren();
+        document.getElementById('grabber-cards').replaceChildren();
+        document.getElementById('grabber-table').replaceChildren();
+        render(currentData, currentLast);
+      }
+      historyRange.addEventListener('change', event => {
+        historyHours = Number(event.target.value);
+        localStorage.setItem('qrss-plus-history-hours', String(historyHours));
+        renderCurrentData();
+      });
       function tick() {
         const now = new Date();
         document.getElementById('utc-clock').textContent = now.toISOString().slice(11, 19) + ' UTC';
@@ -747,10 +779,9 @@
           if (!lastResponse.ok) throw new Error(`last-active.json: ${lastResponse.status}`);
           const [data, last] = await Promise.all([dataResponse.json(), lastResponse.json()]);
           if (data.Updated !== previousUpdated) {
-            document.getElementById('active-thumbnails').replaceChildren();
-            document.getElementById('grabber-cards').replaceChildren();
-            document.getElementById('grabber-table').replaceChildren();
-            render(data, last);
+            currentData = data;
+            currentLast = last;
+            renderCurrentData();
             previousUpdated = data.Updated;
           }
           window.qrssUpdatedAt = dateValue(data.Updated);
@@ -767,7 +798,9 @@
         }
       }
       const autoRefreshToggle = document.getElementById('auto-refresh-toggle');
+      autoRefreshToggle.checked = localStorage.getItem('qrss-plus-auto-refresh') === 'true';
       autoRefreshToggle.addEventListener('change', () => {
+        localStorage.setItem('qrss-plus-auto-refresh', String(autoRefreshToggle.checked));
         if (autoRefreshToggle.checked) refreshData();
       });
       refreshData();

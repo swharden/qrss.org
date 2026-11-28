@@ -5,7 +5,7 @@ QRSS.org hosts resources for ultra-narrowband amateur radio. The main projects l
 ## Projects
 
 - `src/Qrss.org/`: Static QRSS.org landing page (`index.html`).
-- `src/QrssPlus/`: Static QRSS Plus frontend (`index.html`). It fetches `index.json` and `last-active.json` from the public S3 bucket and renders active grabbers, recent images, and the dashboard. `spec.md` describes the intended UI and data behavior; keep the frontend pointed at the remote JSON in local development too.
+- `src/QrssPlus/`: Static QRSS Plus frontend (`index.html`). It fetches `index.json` and `last-active.json` from the public S3 bucket and renders active grabbers, recent images, and the dashboard. `spec.md` describes the intended UI and data behavior; keep the frontend pointed at the remote JSON in local development too. When making frontend changes, update both `index.html` and `spec.md` to keep the implementation and specification in sync.
 - `src/QrssPlusUpdater/`: .NET 10 class library that downloads grabber definitions and images, creates thumbnails, uploads each run to S3, and generates run indexes and activity metadata. `FullRun.Execute()` is the orchestration entry point.
 - `src/QrssPlusUpdater.Lambda/`: AWS Lambda adapter that invokes `FullRun.Execute()`. `.github/workflows/deploy-updater.yml` deploys it to AWS on relevant pushes to `main` or manual dispatch.
 - `src/QrssPlusUpdater.Tests/`: NUnit tests for updater behavior; sample grabber data is under `sample-data/`.

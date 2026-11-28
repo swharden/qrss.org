@@ -37,6 +37,7 @@
     * Show the latest image's UTC timestamp and age in minutes as a text label above the image, not overlaid on it.
     * Overlay an inset label on each historical thumbnail with its UTC timestamp and age in minutes, formatted like "19:52 (123 min)".
     * Wrap historical thumbnails onto additional rows as needed instead of requiring horizontal scrolling.
+    * Provide a selector near the header switches with "no history", "2hr history", and "8hr history" options; default to 8hr history and update the visible history immediately when the selection changes. The no history option hides the historical grabs section entirely. Remember the selected history range across page reloads.
     * Clicking the latest image or a historical thumbnail opens the full-size image in an in-page fullscreen viewer, not a new window.
     * The fullscreen viewer has a close button and can also be dismissed by clicking its backdrop or pressing Escape.
 * Submit a Grabber:
@@ -92,7 +93,7 @@
     * Use the status callout's blue accent color for buttons, with darker hover and active states, and keep the callout's vertical padding compact.
     * Place a link to https://qrss.org before the "What is QRSS?" link in the header.
 * Auto-refresh:
-    * Add a switch near Mobile view, enabled by default.
+    * Add a switch near Mobile view, disabled by default for new visitors and remember its selected state across page reloads.
     * When enabled, fetch `index.json` and `last-active.json` every minute. Regenerate the page only when the fetched `index.json` object's `Updated` property differs from its value on the previous successful fetch.
     * When disabled, stop periodic refreshes; re-enabling triggers a refresh and resumes the one-minute interval.
 * Submit a Grabber instructions should be visually isolated in a white card.
