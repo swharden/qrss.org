@@ -76,6 +76,41 @@
       border: 1px solid var(--bs-border-color);
     }
 
+    .grabber-edit-modal {
+      width: min(600px, calc(100% - 2rem));
+      max-height: calc(100% - 2rem);
+      padding: 0;
+      overflow-x: hidden;
+      border: 0;
+      border-radius: .5rem;
+      box-shadow: 0 1rem 3rem rgba(0, 0, 0, .25);
+    }
+
+    .grabber-edit-modal::backdrop {
+      background: rgba(0, 0, 0, .5);
+    }
+
+    .grabber-edit-modal .modal-header {
+      padding: 1rem 1.5rem .25rem;
+    }
+
+    .grabber-edit-modal .modal-body {
+      padding: .5rem 1.5rem 1.5rem;
+      overflow-x: hidden;
+    }
+
+    .grabber-edit-modal .modal-footer {
+      padding: 1rem 1.5rem;
+      gap: .5rem;
+    }
+
+    .grabber-edit-warning {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      border-left: .35rem solid var(--bs-info-border-subtle);
+    }
+
     a {
       text-decoration: none;
     }
@@ -350,7 +385,15 @@
 
     <section class="desktop-only card mb-3" id="all-grabbers" hidden>
       <div class="card-body">
-        <h2 class="h4 card-title">Grabber Dashboard</h2>
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+          <h2 class="h4 card-title mb-0">Grabber Dashboard</h2>
+          <button type="button" class="btn btn-primary" id="add-grabber-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="me-1">
+              <path d="M8 1a.5.5 0 0 1 .5.5v6h6a.5.5 0 0 1 0 1h-6v6a.5.5 0 0 1-1 0v-6h-6a.5.5 0 0 1 0-1h6v-6A.5.5 0 0 1 8 1" />
+            </svg>
+            Add New Grabber
+          </button>
+        </div>
         <div class="table-responsive">
         <table class="table table-sm table-hover align-middle mb-0">
           <thead id="grabber-table-heading">
@@ -361,6 +404,7 @@
               <th scope="col">Location</th>
               <th scope="col">Enabled</th>
               <th scope="col">Last updated</th>
+                  <th scope="col">Edit</th>
             </tr>
           </thead>
           <tbody id="grabber-table"></tbody>
@@ -399,6 +443,37 @@
       </p>
     </footer>
   </main>
+  <dialog id="grabber-edit-modal" class="grabber-edit-modal" aria-labelledby="grabber-edit-title">
+    <form id="grabber-edit-form">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="grabber-edit-title">Edit Grabber</h2>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info grabber-edit-warning" role="status">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="flex-shrink-0">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+            <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.546 0 .954-.252 1.243-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2" />
+          </svg>
+          <span>Editing grabbers from this web page is not yet implemented. Changes cannot be saved.</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="edit-grabber-id">ID</label><input class="form-control" id="edit-grabber-id" name="ID"></div>
+          <div class="col-md-6"><label class="form-label" for="edit-grabber-callsign">Callsign</label><input class="form-control" id="edit-grabber-callsign" name="Callsign"></div>
+          <div class="col-12"><label class="form-label" for="edit-grabber-title-field">Title</label><input class="form-control" id="edit-grabber-title-field" name="Title"></div>
+          <div class="col-md-6"><label class="form-label" for="edit-grabber-name">Name</label><input class="form-control" id="edit-grabber-name" name="Name"></div>
+          <div class="col-md-6"><label class="form-label" for="edit-grabber-location">Location</label><input class="form-control" id="edit-grabber-location" name="Location"></div>
+          <div class="col-12"><label class="form-label" for="edit-grabber-website">Website URL</label><input class="form-control" id="edit-grabber-website" name="WebsiteUrl" type="url"></div>
+          <div class="col-12"><label class="form-label" for="edit-grabber-image">Image URL</label><input class="form-control" id="edit-grabber-image" name="ImageUrl" type="url"></div>
+          <div class="col-12"><label class="form-check-label" for="edit-grabber-enabled">Enabled</label> <input class="form-check-input" id="edit-grabber-enabled" name="Enabled" type="checkbox"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" disabled>Save</button>
+        <button type="button" class="btn btn-danger" disabled>Delete</button>
+        <button type="button" class="btn btn-secondary" id="grabber-edit-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
   <div id="image-viewer" class="image-viewer" role="dialog" aria-modal="true" aria-label="Full size grabber image viewer" hidden>
     <div class="image-viewer-toolbar">
       <h2 id="image-viewer-title" class="h5 mb-0"></h2>
@@ -468,6 +543,31 @@
           }
         });
       });
+
+      const grabberEditModal = document.getElementById('grabber-edit-modal');
+      const grabberEditForm = document.getElementById('grabber-edit-form');
+      grabberEditForm.addEventListener('submit', event => event.preventDefault());
+      function openGrabberEditModal(grabber) {
+        grabberEditForm.reset();
+        document.getElementById('grabber-edit-title').textContent = grabber ? 'Edit Grabber' : 'Add New Grabber';
+        if (grabber) {
+          for (const field of grabberEditForm.elements) {
+            if (!field.name) continue;
+            if (field.name === 'Enabled') field.checked = !!grabber[field.name];
+            else field.value = grabber[field.name] ?? '';
+          }
+        } else {
+          document.getElementById('edit-grabber-enabled').checked = true;
+        }
+        grabberEditModal.showModal();
+      }
+      document.getElementById('add-grabber-button').addEventListener('click', () => openGrabberEditModal(null));
+      document.getElementById('grabber-table').addEventListener('click', event => {
+        const editButton = event.target.closest('[data-edit-grabber]');
+        if (!editButton) return;
+        openGrabberEditModal(editButton.grabber);
+      });
+      document.getElementById('grabber-edit-cancel').addEventListener('click', () => grabberEditModal.close());
 
       function setMobile(enabled) {
         localStorage.setItem('qrss-plus-mobile-view', String(enabled));
@@ -605,7 +705,8 @@
           const updated = dateValue(stamp), days = updated ? (Date.now() - updated.getTime()) / 86400000 : Infinity;
           const row = document.createElement('tr');
           row.className = !g.Enabled ? 'status-disabled' : !updated || days > 30 ? 'status-stale' : days > 7 ? 'status-old' : '';
-          row.innerHTML = `<th scope="row">${escapeHtml(entry.id)}</th><td>${escapeHtml(g.Callsign)}</td><td>${escapeHtml(g.Name)}</td><td>${escapeHtml(g.Location)}</td><td>${g.Enabled ? 'Yes' : 'No'}</td><td>${escapeHtml(timeLabel(stamp))}</td>`;
+          row.innerHTML = `<th scope="row">${escapeHtml(entry.id)}</th><td>${escapeHtml(g.Callsign)}</td><td>${escapeHtml(g.Name)}</td><td>${escapeHtml(g.Location)}</td><td>${g.Enabled ? 'Yes' : 'No'}</td><td>${escapeHtml(timeLabel(stamp))}</td><td><button type="button" class="btn btn-sm btn-primary" data-edit-grabber aria-label="Edit grabber ${escapeHtml(entry.id)}" title="Edit grabber"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793l3.707 3.707 1.647-1.647a.5.5 0 0 0 0-.707zM9.793 2.5 1 11.293V15h3.707L13.5 6.207z"/></svg></button></td>`;
+          row.querySelector('[data-edit-grabber]').grabber = g;
           rows.append(row);
         }
       }
