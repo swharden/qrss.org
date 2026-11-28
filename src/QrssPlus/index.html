@@ -21,6 +21,35 @@
       margin-bottom: .25rem;
     }
 
+    .status-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-panel {
+      border-left: 4px solid #426b8e;
+      border-radius: 0 .35rem .35rem 0;
+      padding: .15rem .75rem;
+      background: transparent;
+    }
+
+    .btn-primary {
+      --bs-btn-bg: #426b8e;
+      --bs-btn-border-color: #426b8e;
+      --bs-btn-hover-bg: #355772;
+      --bs-btn-hover-border-color: #355772;
+      --bs-btn-active-bg: #2d4b64;
+      --bs-btn-active-border-color: #2d4b64;
+    }
+
+    .btn-outline-secondary {
+      --bs-btn-color: #426b8e;
+      --bs-btn-border-color: #426b8e;
+      --bs-btn-hover-bg: #426b8e;
+      --bs-btn-hover-border-color: #426b8e;
+      --bs-btn-active-bg: #355772;
+      --bs-btn-active-border-color: #355772;
+    }
+
     .card {
       --bs-card-bg: #fff;
     }
@@ -255,13 +284,16 @@
         </div>
       </div>
       <div class="desktop-only">
-        <p><a href="https://swharden.com/blog/2020-10-03-new-age-of-qrss/">What is QRSS?</a> ·
+        <p><a href="https://qrss.org">QRSS.org</a> ·
+          <a href="https://swharden.com/blog/2020-10-03-new-age-of-qrss/">What is QRSS?</a> ·
           <a href="https://swharden.com/blog/2020-10-03-new-age-of-qrss/#qrss-frequency-bands">QRSS Frequencies</a>
         </p>
-        <p class="small text-muted mb-0">Data last updated: <time id="data-updated">Loading…</time> <span
-            id="updated-age"></span></p>
-        <p class="small text-muted mb-0">Current UTC: <time id="utc-clock"></time></p>
-        <p class="small text-muted">Grabbers update every 10 minutes on the 2s (:02, :12, :22, etc.).</p>
+        <div class="status-panel d-inline-block mt-1">
+          <p class="small text-muted mb-0">Data last updated: <time id="data-updated">Loading…</time> <span
+              id="updated-age"></span></p>
+          <p class="small text-muted mb-0">Current UTC: <time id="utc-clock"></time></p>
+          <p class="small text-muted">Grabbers update every 10 minutes on the 2s (:02, :12, :22, etc.).</p>
+        </div>
         <div id="load-error" class="alert alert-warning d-none" role="alert"></div>
       </div>
     </header>

@@ -80,6 +80,9 @@
     * Stack the Mobile view and Auto-refresh switches vertically.
     * Keep the header vertically compact by reducing excess page padding, header margins, and gaps between header elements.
     * Display the data last updated timestamp in UTC.
+    * Group the data last updated, current UTC, and grabber update schedule lines in a visually distinct header callout with a transparent background and a thick, styled left accent border.
+    * Use the status callout's blue accent color for buttons, with darker hover and active states, and keep the callout's vertical padding compact.
+    * Place a link to https://qrss.org before the "What is QRSS?" link in the header.
 * Auto-refresh:
     * Add a switch near Mobile view, enabled by default.
     * When enabled, fetch `index.json` and `last-active.json` every minute. Regenerate the page only when the fetched `index.json` object's `Updated` property differs from its value on the previous successful fetch.
