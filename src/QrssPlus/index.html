@@ -335,14 +335,21 @@
       'use strict';
       const bucket = 'https://qrss-plus-bucket.s3.us-east-2.amazonaws.com';
       const params = new URLSearchParams(location.search);
-      let mobile = params.get('view') === 'mobile';
+      const mobileDevice = navigator.userAgentData?.mobile
+        ?? /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      const mobileDefault = mobileDevice || window.innerWidth < 600;
+      const savedMobilePreference = localStorage.getItem('qrss-plus-mobile-view');
+      let mobile = params.get('view') === 'mobile'
+        || (params.get('view') !== 'desktop'
+          && (savedMobilePreference === null ? mobileDefault : savedMobilePreference === 'true'));
       document.body.classList.toggle('mobile-view', mobile);
       document.getElementById('mobile-toggle').checked = mobile;
       document.getElementById('copyright-year').textContent = new Date().getFullYear();
 
       function setMobile(enabled) {
+        localStorage.setItem('qrss-plus-mobile-view', String(enabled));
         const url = new URL(location.href);
-        if (enabled) url.searchParams.set('view', 'mobile'); else url.searchParams.delete('view');
+        if (enabled) url.searchParams.set('view', 'mobile'); else url.searchParams.set('view', 'desktop');
         location.href = url.pathname + url.search + url.hash;
       }
       document.getElementById('mobile-toggle').addEventListener('change', e => setMobile(e.target.checked));
@@ -495,7 +502,7 @@
         document.getElementById('updated-age').textContent = window.qrssUpdatedAt ? `(${ageText(window.qrssUpdatedAt)})` : document.getElementById('updated-age').textContent;
       }
       setInterval(tick, 1000); tick();
-      let previousData = '';
+      let previousUpdated;
       let refreshInProgress = false;
       async function refreshData() {
         if (refreshInProgress) return;
@@ -508,13 +515,12 @@
           if (!dataResponse.ok) throw new Error(`index.json: ${dataResponse.status}`);
           if (!lastResponse.ok) throw new Error(`last-active.json: ${lastResponse.status}`);
           const [data, last] = await Promise.all([dataResponse.json(), lastResponse.json()]);
-          const snapshot = JSON.stringify([data, last]);
-          if (snapshot !== previousData) {
+          if (data.Updated !== previousUpdated) {
             document.getElementById('active-thumbnails').replaceChildren();
             document.getElementById('grabber-cards').replaceChildren();
             document.getElementById('grabber-table').replaceChildren();
             render(data, last);
-            previousData = snapshot;
+            previousUpdated = data.Updated;
           }
           window.qrssUpdatedAt = dateValue(data.Updated);
           const error = document.getElementById('load-error');

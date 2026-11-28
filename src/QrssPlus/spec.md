@@ -75,9 +75,14 @@
 * Mobile view: 
     * add an optional query parameter `?view=mobile` when enables a mobile view where it only shows a minimal header and a grid of thumbnails for active grabbers. 
     * When a thumbnail is clicked, show the full size image in the in-page fullscreen viewer.
-    * Add a checkbox to toggle mobile view (rewriting the URL to include/remove the query parameter)
+    * Enable mobile view by default when a mobile device is detected or the viewport is narrower than 600px, unless the user has provided a view preference.
+    * Add a checkbox to toggle mobile view, rewriting the URL to reflect the selection and remembering the user's preference. `?view=mobile` explicitly enables mobile view; `?view=desktop` explicitly disables it.
 * Auto-refresh:
     * Add a switch near Mobile view, enabled by default.
-    * When enabled, fetch `index.json` and `last-active.json` every minute and update the page only when either file's data changes.
+    * When enabled, fetch `index.json` and `last-active.json` every minute. Regenerate the page only when the fetched `index.json` object's `Updated` property differs from its value on the previous successful fetch.
     * When disabled, stop periodic refreshes; re-enabling triggers a refresh and resumes the one-minute interval.
 * Submit a Grabber instructions should be visually isolated in a white card.
+
+## Ongoing change tracking
+
+Update this specification whenever a requested QRSS Plus behavior or UI change is implemented, so it remains the reference for current and future requested behavior.
