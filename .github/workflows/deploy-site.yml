@@ -23,7 +23,7 @@ jobs:
             - uses: aws-actions/configure-aws-credentials@v4
               with:
                   role-to-assume: arn:aws:iam::664418954437:role/deploy-qrss-org
-                  aws-region: us-east-1
+                  aws-region: us-east-2
 
             - name: Sync to S3
               run: aws s3 sync ./src/QrssPlus s3://qrss-org-site --delete
