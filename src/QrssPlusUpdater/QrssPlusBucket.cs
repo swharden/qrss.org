@@ -63,7 +63,10 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         if (grab.OriginalData is null)
             throw new NullReferenceException();
 
-        if (grab.ThumbnailData is null)
+        if (grab.ThumbnailBytes is null)
+            throw new NullReferenceException();
+
+        if (grab.SkinnyBytes is null)
             throw new NullReferenceException();
 
         if (grab.OriginalDataHash is null)
@@ -73,12 +76,16 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         await UploadBinary(s3Client, imageKey, grab.OriginalData, ct);
 
         string thumbnailKey = $"grabs/{folderName}/thumbnails/{grab.Grabber.ID}.jpg";
-        await UploadBinary(s3Client, thumbnailKey, grab.ThumbnailData, ct);
+        await UploadBinary(s3Client, thumbnailKey, grab.ThumbnailBytes, ct);
+
+        string skinnyKey = $"grabs/{folderName}/skinny/{grab.Grabber.ID}.jpg";
+        await UploadBinary(s3Client, skinnyKey, grab.SkinnyBytes, ct);
 
         RunGrabImage runGrabImage = new()
         {
             Full = imageKey,
             Thumb = thumbnailKey,
+            Skinny = skinnyKey,
             Hash = grab.OriginalDataHash,
         };
 
@@ -152,11 +159,13 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         public required RunGrabImage? Image { get; set; }
         public required string? Error { get; set; }
     }
+
     public class RunGrabImage
     {
         public required string Full { get; set; }
         public required string Hash { get; set; }
         public required string Thumb { get; set; }
+        public required string Skinny { get; set; }
     }
 
     public async Task<List<string>> DeleteOldFolders(double maxAgeHours = 8)

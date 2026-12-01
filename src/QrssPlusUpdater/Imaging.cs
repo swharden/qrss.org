@@ -4,7 +4,17 @@ namespace QrssPlusUpdater;
 
 public class Imaging
 {
-    public static byte[] CreateJpegThumbnail(byte[] imageBytes, int width = 150, int height = 100, int quality = 85)
+    public static byte[] CreateJpegThumbnail(byte[] imageBytes)
+    {
+        return Resize(imageBytes, 150, 100, 85);
+    }
+
+    public static byte[] CreateJpegSkinny(byte[] imageBytes)
+    {
+        return Resize(imageBytes, 25, 500, 85);
+    }
+
+    private static byte[] Resize(byte[] imageBytes, int width, int height, int quality)
     {
         using SKBitmap original = SKBitmap.Decode(imageBytes)
             ?? throw new InvalidDataException("Could not decode image data.");

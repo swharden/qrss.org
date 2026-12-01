@@ -9,18 +9,20 @@ public class Grab
     public required string OriginalFilename { get; set; }
     public required byte[]? OriginalData { get; set; }
     public required string? OriginalDataHash { get; set; }
-    public required byte[]? ThumbnailData { get; set; }
+    public required byte[]? ThumbnailBytes { get; set; }
+    public required byte[]? SkinnyBytes { get; set; }
     public required string? Error { get; set; }
 
     private Grab() { }
 
-    private static Grab Success(Grabber grabber, byte[] image, byte[] thumb, string hash) => new()
+    private static Grab Success(Grabber grabber, byte[] image, byte[] thumb, byte[] skinny, string hash) => new()
     {
         Grabber = grabber,
         OriginalFilename = Path.GetFileName(grabber.ImageUrl),
         OriginalData = image,
         OriginalDataHash = hash,
-        ThumbnailData = thumb,
+        ThumbnailBytes = thumb,
+        SkinnyBytes = skinny,
         Error = null,
     };
 
@@ -30,7 +32,8 @@ public class Grab
         OriginalFilename = Path.GetFileName(grabber.ImageUrl),
         OriginalData = null,
         OriginalDataHash = null,
-        ThumbnailData = null,
+        ThumbnailBytes = null,
+        SkinnyBytes = null,
         Error = error,
     };
 
@@ -48,8 +51,9 @@ public class Grab
             byte[] imageBytes = await response.Content.ReadAsByteArrayAsync();
             string hash = Convert.ToHexString(MD5.HashData(imageBytes)).ToLower();
             byte[] thumbnailBytes = Imaging.CreateJpegThumbnail(imageBytes);
+            byte[] skinnyBytes = Imaging.CreateJpegSkinny(imageBytes);
 
-            return Success(grabber, imageBytes, thumbnailBytes, hash);
+            return Success(grabber, imageBytes, thumbnailBytes, skinnyBytes, hash);
         }
         catch (Exception ex)
         {
