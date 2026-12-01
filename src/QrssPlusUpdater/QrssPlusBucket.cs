@@ -84,8 +84,6 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
         RunGrabImage runGrabImage = new()
         {
             Full = imageKey,
-            Thumb = thumbnailKey,
-            Skinny = skinnyKey,
             Hash = grab.OriginalDataHash,
         };
 
@@ -164,8 +162,6 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
     {
         public required string Full { get; set; }
         public required string Hash { get; set; }
-        public required string Thumb { get; set; }
-        public required string Skinny { get; set; }
     }
 
     public async Task<List<string>> DeleteOldFolders(double maxAgeHours = 8)
