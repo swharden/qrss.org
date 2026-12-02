@@ -16,6 +16,8 @@ python -m http.server 8000 --directory src/QrssPlus
 
 Then open <http://localhost:8000>. The page fetches `index.json` and `last-active.json` from the public S3 bucket in local development, so local testing uses the current public data.
 
+The grabber database is retrieved from the [QRSSplus grabbers.csv file](https://github.com/swharden/QRSSplus/blob/master/grabbers.csv).
+
 ## Local Backend Testing
 
 The S3 upload integration test uses temporary credentials from AWS CLI v2's `aws login` command:
