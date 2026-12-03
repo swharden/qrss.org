@@ -26,7 +26,10 @@ public class Imaging
         // source aspect ratio instead of cropping or letterboxing it.
         SKRect dest = new(0, 0, width, height);
         using SKPaint paint = new() { IsAntialias = true };
-        SKSamplingOptions sampling = new(SKFilterMode.Linear, SKMipmapMode.Linear);
+        // Match ImageJ's direct bilinear resize. Mipmaps prefilter both axes
+        // together, which over-blurs details when the horizontal and vertical
+        // scale factors differ substantially (as they do for skinny images).
+        SKSamplingOptions sampling = new(SKFilterMode.Linear, SKMipmapMode.None);
 
         using SKImage image = SKImage.FromBitmap(original);
         canvas.DrawImage(image, dest, sampling, paint);
