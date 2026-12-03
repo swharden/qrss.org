@@ -89,5 +89,5 @@ public class Grabber
         return grabber;
     }
 
-    public async Task<Grab> Download(HttpClient httpClient) => await Grab.Download(this, httpClient);
+    public async Task<Grab> Download(HttpClient httpClient, CancellationToken ct) => await Grab.Download(this, httpClient, ct);
 }
