@@ -19,8 +19,8 @@ public class Imaging
         using SKBitmap original = SKBitmap.Decode(imageBytes)
             ?? throw new InvalidDataException("Could not decode image data.");
 
-        // Scale so the image fully covers the target, then center-crop the excess.
-        float scale = Math.Max((float)width / original.Width, (float)height / original.Height);
+        // Scale the entire image to fit within the target while preserving its aspect ratio.
+        float scale = Math.Min((float)width / original.Width, (float)height / original.Height);
         float scaledW = original.Width * scale;
         float scaledH = original.Height * scale;
         float offsetX = (width - scaledW) / 2f;
