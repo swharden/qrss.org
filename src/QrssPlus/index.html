@@ -173,6 +173,8 @@
       max-width: 100%;
       object-fit: contain;
       background: #f1f3f5;
+      border: 2px solid #343a40;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, .5);
     }
 
     .history {
@@ -208,6 +210,33 @@
       border: 2px solid #343a40 !important;
       border-radius: 0;
       box-shadow: none;
+    }
+
+    .long-grab {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0;
+      overflow-x: auto;
+      padding: .5rem .35rem .75rem;
+      width: max-content;
+      max-width: 100%;
+      margin-inline: auto;
+      border: 2px solid #343a40;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, .5);
+    }
+
+    .long-grab a,
+    .long-grab img {
+      display: block;
+      width: 25px;
+      height: 500px;
+      min-width: 25px;
+      flex: 0 0 25px;
+    }
+
+    .long-grab img {
+      object-fit: fill;
+      background: #e9ecef;
     }
 
     #all-grabbers[hidden] {
@@ -324,6 +353,8 @@
               id="mobile-toggle"><span class="form-check-label">Mobile view</span></label>
           <label class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox"
               id="auto-refresh-toggle"><span class="form-check-label">Auto-refresh</span></label>
+          <label class="form-check form-switch mb-0 desktop-only"><input class="form-check-input" type="checkbox"
+              id="long-view-toggle"><span class="form-check-label">Long grab</span></label>
           <select class="form-select form-select-sm" id="history-range" aria-label="Thumbnail history range">
             <option value="0">no history</option>
             <option value="2">2hr history</option>
@@ -687,6 +718,9 @@
         document.getElementById('image-viewer-close').focus();
       });
       const historyRange = document.getElementById('history-range');
+      const longViewToggle = document.getElementById('long-view-toggle');
+      const savedLongView = localStorage.getItem('qrss-plus-long-view');
+      longViewToggle.checked = savedLongView === null ? true : savedLongView === 'true';
       const savedHistoryHours = localStorage.getItem('qrss-plus-history-hours');
       let historyHours = ['0', '2', '8'].includes(savedHistoryHours) ? Number(savedHistoryHours) : 8;
       historyRange.value = String(historyHours);
@@ -736,8 +770,14 @@
             const timestamp = grabTimeLabel(url);
             return fullUrl ? `<a href="${fullUrl}" data-image-viewer data-image-title="${escapeHtml(title)}" title="${escapeHtml(title)}"><img loading="lazy" src="${thumbUrl || fullUrl}" alt="Historical grab for ${escapeHtml(entry.id)}"><span class="thumb-label history-label">${escapeHtml(timestamp)}</span></a>` : '';
           }).join('');
+          const longGrabHtml = longViewToggle.checked ? history.map((url, i) => {
+            const fullUrl = imageUrl(url);
+            const skinnyUrl = thumbnailUrl(url).replace('/thumbnails/', '/skinny/');
+            const title = `${entry.id} long grab ${history.length - i}`;
+            return fullUrl && skinnyUrl ? `<a href="${fullUrl}" data-image-viewer data-image-title="${escapeHtml(title)}" title="${escapeHtml(title)}"><img loading="lazy" src="${escapeHtml(skinnyUrl)}" alt="Long grab segment for ${escapeHtml(entry.id)}"></a>` : '';
+          }).join('') : '';
           const card = document.createElement('article'); card.className = 'card grabber-card'; card.id = `grabber-${entry.id}`;
-          card.innerHTML = `<div class="card-body"><h3 class="card-title grabber-card-title"><a href="#grabber-${encodeURIComponent(entry.id)}">${escapeHtml(g.Callsign)} - ${escapeHtml(g.Title || entry.id)}</a></h3><p class="card-subtitle text-muted mb-3">${subtitle}</p><p class="text-muted small text-center mb-2">${escapeHtml(grabTimeLabel(latest))}</p><a href="${full}" data-image-viewer data-image-title="${escapeHtml(entry.id)}"><img class="latest-image d-block mx-auto mb-3" src="${full}" alt="Latest spectrogram for ${escapeHtml(entry.id)}"></a>${historyHtml ? `<h4 class="h6">Historical grabs</h4><div class="history d-flex pb-2">${historyHtml}</div>` : ''}</div>`;
+          card.innerHTML = `<div class="card-body"><h3 class="card-title grabber-card-title"><a href="#grabber-${encodeURIComponent(entry.id)}">${escapeHtml(g.Callsign)} - ${escapeHtml(g.Title || entry.id)}</a></h3><p class="card-subtitle text-muted mb-3">${subtitle}</p><p class="text-muted small text-center mb-2">${escapeHtml(grabTimeLabel(latest))}</p><a href="${full}" data-image-viewer data-image-title="${escapeHtml(entry.id)}"><img class="latest-image d-block mx-auto mb-3" src="${full}" alt="Latest spectrogram for ${escapeHtml(entry.id)}"></a>${historyHtml ? `<h4 class="h6">Historical grabs</h4><div class="history d-flex pb-2">${historyHtml}</div>` : ''}${longGrabHtml ? `<h4 class="h6 text-center mt-4">Long Grab</h4><div class="long-grab" aria-label="Long grab for ${escapeHtml(entry.id)}">${longGrabHtml}</div>` : ''}</div>`;
           cards.append(card);
         }
         for (const entry of entries) {
@@ -763,6 +803,10 @@
       historyRange.addEventListener('change', event => {
         historyHours = Number(event.target.value);
         localStorage.setItem('qrss-plus-history-hours', String(historyHours));
+        renderCurrentData();
+      });
+      longViewToggle.addEventListener('change', () => {
+        localStorage.setItem('qrss-plus-long-view', String(longViewToggle.checked));
         renderCurrentData();
       });
       function tick() {

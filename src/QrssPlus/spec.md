@@ -33,11 +33,13 @@
     * The card subtitle should be formatted like "<name> (<callsign>) in <location> (website)"
     * The card subtitle link to https://www.qrz.com/lookup/<callsign> when displaying the callsign.
     * The card subtitle link to the website using the word "website".
-    * Display the latest full-size image without a maximum-height constraint; limit its width to the card.
+    * Display the latest full-size image without a maximum-height constraint; limit its width to the card. Give it a dark outline and a `0 3px 5px rgba(0, 0, 0, .5)` shadow.
     * Show the latest image's UTC timestamp and age in minutes as a text label above the image, not overlaid on it.
     * Overlay an inset label on each historical thumbnail with its UTC timestamp and age in minutes, formatted like "19:52 (123 min)".
     * Wrap historical thumbnails onto additional rows as needed instead of requiring horizontal scrolling.
+    * Below historical grabs, show a centered "Long Grab" strip when long view is enabled and history is available, with extra space above its heading. Use the same time-filtered historical grabs, in the same order and count, and show each as a 25×500 image in one horizontal row. Derive each skinny image URL by deriving its thumbnail URL and replacing `/thumbnails/` with `/skinny/`; these skinny images form one continuous long grab when placed side by side. Give the strip a dark outline and a `0 3px 5px rgba(0, 0, 0, .5)` shadow.
     * Provide a selector near the header switches with "no history", "2hr history", and "8hr history" options; default to 8hr history and update the visible history immediately when the selection changes. The no history option hides the historical grabs section entirely. Remember the selected history range across page reloads.
+    * Add a "Long grab" switch beneath Auto-refresh. It is hidden in mobile view, enabled by default on desktop, and its setting persists across reloads and data refreshes. Turning it off hides the Long Grab strip. Changing the history range updates both historical thumbnails and the Long Grab strip to the same filtered set; no history hides both sections.
     * Clicking the latest image or a historical thumbnail opens the full-size image in an in-page fullscreen viewer, not a new window.
     * The fullscreen viewer has a close button and can also be dismissed by clicking its backdrop or pressing Escape.
 * Submit a Grabber:
