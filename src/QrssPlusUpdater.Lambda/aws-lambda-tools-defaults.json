@@ -10,7 +10,7 @@
   "configuration": "Release",
   "function-architecture": "x86_64",
   "function-runtime": "dotnet10",
-  "function-memory-size": 512,
-  "function-timeout": 60,
+  "function-memory-size": 1024,
+  "function-timeout": 120,
   "function-handler": "QrssPlusUpdater.Lambda::QrssPlusUpdater.Lambda.Function::FunctionHandler"
 }

@@ -25,7 +25,7 @@ public sealed class QrssPlusBucket(S3BucketCredentials? credentials = null)
             grabs,
             new ParallelOptions
             {
-                MaxDegreeOfParallelism = 8,
+                MaxDegreeOfParallelism = 32,
                 CancellationToken = ct,
             },
             async (grab, cancellationToken) =>

@@ -5,6 +5,7 @@ namespace QrssPlusUpdater;
 
 public class Grab
 {
+    private static readonly TimeSpan DownloadTimeout = TimeSpan.FromSeconds(10);
     public required Grabber Grabber { get; set; }
     public required string OriginalFilename { get; set; }
     public required byte[]? OriginalData { get; set; }
@@ -37,23 +38,33 @@ public class Grab
         Error = error,
     };
 
-    public static async Task<Grab> Download(Grabber grabber, HttpClient httpClient)
+    public static async Task<Grab> Download(Grabber grabber, HttpClient httpClient, CancellationToken ct = default)
     {
         if (grabber.Enabled == false)
             return Fail(grabber, "grabber disabled");
 
         try
         {
-            HttpResponseMessage? response = await httpClient.GetAsync(grabber.ImageUrl);
+            using CancellationTokenSource timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(DownloadTimeout);
+
+            using HttpResponseMessage response = await httpClient.GetAsync(
+                grabber.ImageUrl,
+                HttpCompletionOption.ResponseHeadersRead,
+                timeoutCts.Token);
             if (!response.IsSuccessStatusCode)
                 return Fail(grabber, $"{(int)response.StatusCode} {response.StatusCode}");
 
-            byte[] imageBytes = await response.Content.ReadAsByteArrayAsync();
+            byte[] imageBytes = await response.Content.ReadAsByteArrayAsync(timeoutCts.Token);
             string hash = Convert.ToHexString(MD5.HashData(imageBytes)).ToLower();
             byte[] thumbnailBytes = Imaging.CreateJpegThumbnail(imageBytes);
             byte[] skinnyBytes = Imaging.CreateJpegSkinny(imageBytes);
 
             return Success(grabber, imageBytes, thumbnailBytes, skinnyBytes, hash);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
         }
         catch (Exception ex)
         {

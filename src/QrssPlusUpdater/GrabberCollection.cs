@@ -48,12 +48,12 @@ public class GrabberCollection
             Grabbers.Take(limit),
             new ParallelOptions
             {
-                MaxDegreeOfParallelism = 8,
+                MaxDegreeOfParallelism = 32,
                 CancellationToken = ct,
             },
             async (grabber, ct) =>
             {
-                Grab grab = await grabber.Download(httpClient);
+                Grab grab = await grabber.Download(httpClient, ct);
                 grabs.Add(grab);
             });
 
