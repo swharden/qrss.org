@@ -760,7 +760,7 @@
           const website = safeUrl(g.WebsiteUrl);
           const subtitle = `${escapeHtml(g.Name)} (<a href="${qrz}" target="_blank" rel="noopener">${call}</a>) in ${escapeHtml(g.Location)}${website ? ` (<a href="${website}" target="_blank" rel="noopener">website</a>)` : ''}`;
           const cutoff = Date.now() - historyHours * 60 * 60 * 1000;
-          const history = historyHours === 0 ? [] : entry.urls.slice(0, -1).filter(url => {
+          const history = historyHours === 0 ? [] : entry.urls.filter(url => {
             const date = grabDate(url);
             return date && date.getTime() >= cutoff;
           }).reverse();

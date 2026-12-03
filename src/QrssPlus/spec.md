@@ -25,7 +25,7 @@
     * Keep .75rem of space between thumbnails.
     * Use a heading label similar to "Active Grabbers (63 of 172)"
 * Active Grabber Detail Cards
-    * The grabber details area (one per grabber) should appear as a card that shows the grabber details, the full size latest grabber image, and a collection of thumbnails for historical grabs.
+    * The grabber details area (one per grabber) should appear as a card that shows the grabber details, the full size latest grabber image, and a collection of thumbnails for historical grabs, including the latest grab.
     * Only show detail cards for grabbers included in the active list: their `IsActive` property must be true and they must be enabled.
     * The card heading should be formatted as "<callsign> - <title>" and link to its own card using the grabber ID as the anchor.
     * Give detail cards a subtle box shadow to visually lift them from the page.
@@ -37,7 +37,7 @@
     * Show the latest image's UTC timestamp and age in minutes as a text label above the image, not overlaid on it.
     * Overlay an inset label on each historical thumbnail with its UTC timestamp and age in minutes, formatted like "19:52 (123 min)".
     * Wrap historical thumbnails onto additional rows as needed instead of requiring horizontal scrolling.
-    * Below historical grabs, show a centered "Long Grab" strip when long view is enabled and history is available, with extra space above its heading. Use the same time-filtered historical grabs, in the same order and count, and show each as a 25×500 image in one horizontal row. Derive each skinny image URL by deriving its thumbnail URL and replacing `/thumbnails/` with `/skinny/`; these skinny images form one continuous long grab when placed side by side. Give the strip a dark outline and a `0 3px 5px rgba(0, 0, 0, .5)` shadow.
+    * Below historical grabs, show a centered "Long Grab" strip when long view is enabled and history is available, with extra space above its heading. Use the same time-filtered historical grabs, including the latest grab, in the same order and count, and show each as a 25×500 image in one horizontal row. Derive each skinny image URL by deriving its thumbnail URL and replacing `/thumbnails/` with `/skinny/`; these skinny images form one continuous long grab when placed side by side. Give the strip a dark outline and a `0 3px 5px rgba(0, 0, 0, .5)` shadow.
     * Provide a selector near the header switches with "no history", "2hr history", and "8hr history" options; default to 8hr history and update the visible history immediately when the selection changes. The no history option hides the historical grabs section entirely. Remember the selected history range across page reloads.
     * Add a "Long grab" switch beneath Auto-refresh. It is hidden in mobile view, enabled by default on desktop, and its setting persists across reloads and data refreshes. Turning it off hides the Long Grab strip. Changing the history range updates both historical thumbnails and the Long Grab strip to the same filtered set; no history hides both sections.
     * Clicking the latest image or a historical thumbnail opens the full-size image in an in-page fullscreen viewer, not a new window.
