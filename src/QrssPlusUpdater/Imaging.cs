@@ -19,17 +19,12 @@ public class Imaging
         using SKBitmap original = SKBitmap.Decode(imageBytes)
             ?? throw new InvalidDataException("Could not decode image data.");
 
-        // Scale the entire image to fit within the target while preserving its aspect ratio.
-        float scale = Math.Min((float)width / original.Width, (float)height / original.Height);
-        float scaledW = original.Width * scale;
-        float scaledH = original.Height * scale;
-        float offsetX = (width - scaledW) / 2f;
-        float offsetY = (height - scaledH) / 2f;
-
         using SKSurface surface = SKSurface.Create(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Opaque));
         SKCanvas canvas = surface.Canvas;
 
-        SKRect dest = new(offsetX, offsetY, offsetX + scaledW, offsetY + scaledH);
+        // Fill the target dimensions directly. This intentionally distorts the
+        // source aspect ratio instead of cropping or letterboxing it.
+        SKRect dest = new(0, 0, width, height);
         using SKPaint paint = new() { IsAntialias = true };
         SKSamplingOptions sampling = new(SKFilterMode.Linear, SKMipmapMode.Linear);
 
