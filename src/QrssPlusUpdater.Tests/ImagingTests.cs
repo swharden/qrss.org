@@ -64,6 +64,31 @@ internal class ImagingTests
     }
 
     [Test]
+    public void Test_Stack_AveragesManyImagesWithOddWidth()
+    {
+        // 37 px wide rows are not a multiple of any SIMD width, so the scalar tail is exercised too.
+        byte[][] images = Enumerable.Range(0, 10)
+            .Select(i => SolidPng(37, 5, new SKColor((byte)(i * 25), 255, 0)))
+            .ToArray();
+
+        Imaging.StackResult? stack = Imaging.CreateJpegStack(images);
+
+        Assert.That(stack, Is.Not.Null);
+        Assert.That(stack!.ImageCount, Is.EqualTo(10));
+        using SKBitmap bitmap = SKBitmap.Decode(stack.JpegBytes);
+        using (Assert.EnterMultipleScope())
+        {
+            foreach (int x in new[] { 0, 18, 36 })
+            {
+                SKColor pixel = bitmap.GetPixel(x, 2);
+                Assert.That(pixel.Red, Is.InRange(107, 118)); // mean of 0..225 step 25 = 112.5
+                Assert.That(pixel.Green, Is.InRange(245, 255));
+                Assert.That(pixel.Blue, Is.InRange(0, 10));
+            }
+        }
+    }
+
+    [Test]
     public void Test_Stack_SkipsUndecodableImages()
     {
         byte[][] images =

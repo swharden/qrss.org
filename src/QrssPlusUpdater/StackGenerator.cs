@@ -36,12 +36,19 @@ public sealed class StackGenerator(S3BucketCredentials? credentials = null)
         IEnumerable<MultiRunIndexGenerator.MultiRunIndexGrabber> activeGrabbers = multiRunIndex.GrabbersById.Values
             .Where(x => x.Grabber.Enabled && x.IsActive);
 
+        // Downloads and uploads are I/O-bound, but decoding and averaging are CPU-bound and
+        // hold full-resolution buffers. Lambda gets roughly one vCPU per 1.8 GB of memory, so
+        // stacking more images than there are cores adds memory pressure without adding speed.
+        // Twice as many grabbers as cores are in flight so I/O overlaps with stacking, while the
+        // semaphore limits how many stacks are being computed at once.
+        int stackConcurrency = Math.Max(1, Environment.ProcessorCount);
+        using SemaphoreSlim stackSlots = new(stackConcurrency, stackConcurrency);
+
         await Parallel.ForEachAsync(
             activeGrabbers,
             new ParallelOptions
             {
-                // Each grabber decodes full-resolution images, so keep this modest for Lambda memory.
-                MaxDegreeOfParallelism = 8,
+                MaxDegreeOfParallelism = stackConcurrency * 2,
                 CancellationToken = ct,
             },
             async (grabber, cancellationToken) =>
@@ -57,7 +64,16 @@ public sealed class StackGenerator(S3BucketCredentials? credentials = null)
 
                     byte[][] images = await Task.WhenAll(keys.Select(key => DownloadBinary(s3Client, key, cancellationToken)));
 
-                    Imaging.StackResult? stack = Imaging.CreateJpegStack(images);
+                    Imaging.StackResult? stack;
+                    await stackSlots.WaitAsync(cancellationToken);
+                    try
+                    {
+                        stack = Imaging.CreateJpegStack(images);
+                    }
+                    finally
+                    {
+                        stackSlots.Release();
+                    }
                     if (stack is null)
                     {
                         errorsById[id] = "no decodable images";
@@ -102,6 +118,15 @@ public sealed class StackGenerator(S3BucketCredentials? credentials = null)
     private async Task<byte[]> DownloadBinary(AmazonS3Client s3Client, string key, CancellationToken ct)
     {
         using GetObjectResponse response = await s3Client.GetObjectAsync(Credentials.BucketName, key, ct);
+
+        // Read straight into an exactly-sized array to avoid MemoryStream growth and copying.
+        if (response.ContentLength is > 0 and <= int.MaxValue)
+        {
+            byte[] bytes = new byte[response.ContentLength];
+            await response.ResponseStream.ReadExactlyAsync(bytes, ct);
+            return bytes;
+        }
+
         using MemoryStream ms = new();
         await response.ResponseStream.CopyToAsync(ms, ct);
         return ms.ToArray();
