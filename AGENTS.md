@@ -13,7 +13,7 @@ QRSS.org hosts resources for ultra-narrowband amateur radio. The main projects l
 
 ## Data flow and commands
 
-The updater reads the current grabber list, fetches grabber images in parallel, uploads originals and 150×100 thumbnails under a timestamped `grabs/` folder, then writes run indexes and `last-active.json`. Old image folders are removed after eight hours. The frontend consumes the generated JSON and image URLs from the bucket.
+The updater reads the current grabber list, fetches grabber images in parallel, uploads originals and 150×100 thumbnails under a timestamped `grabs/` folder, then writes run indexes and `last-active.json`. Old image folders are removed after eight hours. For every active grabber it also writes `stack10/{id}.jpg`, a full-resolution average of that grabber's 10 most recent unique images (fewer if fewer exist; only images matching the newest image's dimensions are used), overwritten on each run. The frontend consumes the generated JSON and image URLs from the bucket.
 
 From the repository root:
 
