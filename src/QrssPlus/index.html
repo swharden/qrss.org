@@ -355,6 +355,8 @@
               id="auto-refresh-toggle"><span class="form-check-label">Auto-refresh</span></label>
           <label class="form-check form-switch mb-0 desktop-only"><input class="form-check-input" type="checkbox"
               id="long-view-toggle"><span class="form-check-label">Long grab</span></label>
+          <label class="form-check form-switch mb-0 desktop-only"><input class="form-check-input" type="checkbox"
+              id="stack-toggle"><span class="form-check-label">Stack</span></label>
           <select class="form-select form-select-sm" id="history-range" aria-label="Thumbnail history range">
             <option value="0">no history</option>
             <option value="2">2hr history</option>
@@ -668,6 +670,13 @@
           return 'Time unknown';
         }
       }
+      function latestGrabSubtitle(url) {
+        const date = grabDate(url);
+        if (!date) return 'The most recent unique grab';
+        const clock = date.toISOString().slice(11, 16);
+        const minutes = Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
+        return `The most recent unique grab, updated at ${clock} UTC (${minutes} min ago)`;
+      }
       function grabDate(url) {
         try {
           const match = new URL(url).pathname.match(/(\d{4}\.\d{2}\.\d{2}\.\d{2}\.\d{2})(?:\/|$)/);
@@ -721,6 +730,14 @@
       const longViewToggle = document.getElementById('long-view-toggle');
       const savedLongView = localStorage.getItem('qrss-plus-long-view');
       longViewToggle.checked = savedLongView === null ? true : savedLongView === 'true';
+      const stackToggle = document.getElementById('stack-toggle');
+      const savedStack = localStorage.getItem('qrss-plus-stack-view');
+      stackToggle.checked = savedStack === null ? true : savedStack === 'true';
+      stackToggle.disabled = mobile;
+      const stackSize = 10;
+      function stackUrl(id, version) {
+        return `${bucket}/stack${stackSize}/${encodeURIComponent(id)}.jpg?v=${encodeURIComponent(version ?? '')}`;
+      }
       const savedHistoryHours = localStorage.getItem('qrss-plus-history-hours');
       let historyHours = ['0', '2', '8'].includes(savedHistoryHours) ? Number(savedHistoryHours) : 8;
       historyRange.value = String(historyHours);
@@ -776,8 +793,16 @@
             const title = `${entry.id} long grab ${history.length - i}`;
             return fullUrl && skinnyUrl ? `<a href="${fullUrl}" data-image-viewer data-image-title="${escapeHtml(title)}" title="${escapeHtml(title)}"><img loading="lazy" src="${escapeHtml(skinnyUrl)}" alt="Long grab segment for ${escapeHtml(entry.id)}"></a>` : '';
           }).join('') : '';
+          const stackCount = Math.min(stackSize, entry.urls.length);
+          const stackSrc = stackUrl(entry.id, data.Updated);
+          const stackTitle = `${entry.id} stack of ${stackCount} grabs`;
+          const stackHtml = !mobile && stackToggle.checked && stackCount > 0
+            ? `<div class="stack-section"><h4 class="h6 text-center mt-4 mb-1">Stack</h4><p class="text-muted small text-center mb-2">Average of the last ${stackCount} unique grab${stackCount === 1 ? '' : 's'}</p><a href="${escapeHtml(stackSrc)}" data-image-viewer data-image-title="${escapeHtml(stackTitle)}"><img class="latest-image d-block mx-auto mb-3" loading="lazy" src="${escapeHtml(stackSrc)}" alt="Stacked spectrogram for ${escapeHtml(entry.id)}"></a></div>`
+            : '';
           const card = document.createElement('article'); card.className = 'card grabber-card'; card.id = `grabber-${entry.id}`;
-          card.innerHTML = `<div class="card-body"><h3 class="card-title grabber-card-title"><a href="#grabber-${encodeURIComponent(entry.id)}">${escapeHtml(g.Callsign)} - ${escapeHtml(g.Title || entry.id)}</a></h3><p class="card-subtitle text-muted mb-3">${subtitle}</p><p class="text-muted small text-center mb-2">${escapeHtml(grabTimeLabel(latest))}</p><a href="${full}" data-image-viewer data-image-title="${escapeHtml(entry.id)}"><img class="latest-image d-block mx-auto mb-3" src="${full}" alt="Latest spectrogram for ${escapeHtml(entry.id)}"></a>${historyHtml ? `<h4 class="h6">Historical grabs</h4><div class="history d-flex pb-2">${historyHtml}</div>` : ''}${longGrabHtml ? `<h4 class="h6 text-center mt-4">Long Grab</h4><div class="long-grab" aria-label="Long grab for ${escapeHtml(entry.id)}">${longGrabHtml}</div>` : ''}</div>`;
+          card.innerHTML = `<div class="card-body"><h3 class="card-title grabber-card-title"><a href="#grabber-${encodeURIComponent(entry.id)}">${escapeHtml(g.Callsign)} - ${escapeHtml(g.Title || entry.id)}</a></h3><p class="card-subtitle text-muted mb-3">${subtitle}</p><h4 class="h6 text-center mb-1">Latest grab</h4><p class="text-muted small text-center mb-2">${escapeHtml(latestGrabSubtitle(latest))}</p><a href="${full}" data-image-viewer data-image-title="${escapeHtml(entry.id)}"><img class="latest-image d-block mx-auto mb-3" src="${full}" alt="Latest spectrogram for ${escapeHtml(entry.id)}"></a>${historyHtml ? `<h4 class="h6">Historical grabs</h4><div class="history d-flex pb-2">${historyHtml}</div>` : ''}${longGrabHtml ? `<h4 class="h6 text-center mt-4 mb-1">Long Grab</h4><p class="text-muted small text-center mb-2">The last ${history.length} grab${history.length === 1 ? '' : 's'} stitched together</p><div class="long-grab" aria-label="Long grab for ${escapeHtml(entry.id)}">${longGrabHtml}</div>` : ''}${stackHtml}</div>`;
+          const stackImg = card.querySelector('.stack-section img');
+          if (stackImg) stackImg.onerror = () => stackImg.closest('.stack-section').remove();
           cards.append(card);
         }
         for (const entry of entries) {
@@ -807,6 +832,10 @@
       });
       longViewToggle.addEventListener('change', () => {
         localStorage.setItem('qrss-plus-long-view', String(longViewToggle.checked));
+        renderCurrentData();
+      });
+      stackToggle.addEventListener('change', () => {
+        localStorage.setItem('qrss-plus-stack-view', String(stackToggle.checked));
         renderCurrentData();
       });
       function tick() {
