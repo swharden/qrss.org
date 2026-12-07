@@ -1,4 +1,5 @@
-﻿using SkiaSharp;
+﻿using System.Numerics;
+using SkiaSharp;
 
 namespace QrssPlusUpdater;
 
@@ -22,9 +23,13 @@ public class Imaging
     /// </summary>
     public static StackResult? CreateJpegStack(IReadOnlyList<byte[]> imagesOldestFirst, int quality = 85)
     {
+        // Sums are 16-bit to halve memory: 257 * 255 is the most a ushort can hold.
+        if (imagesOldestFirst.Count > ushort.MaxValue / byte.MaxValue)
+            throw new ArgumentException($"At most {ushort.MaxValue / byte.MaxValue} images can be stacked", nameof(imagesOldestFirst));
+
         int width = 0;
         int height = 0;
-        int[]? sums = null;
+        ushort[]? sums = null; // RGBA, 4 values per pixel, so rows can be accumulated with SIMD
         int count = 0;
 
         for (int i = imagesOldestFirst.Count - 1; i >= 0; i--)
@@ -37,7 +42,7 @@ public class Imaging
             {
                 width = bitmap.Width;
                 height = bitmap.Height;
-                sums = new int[width * height * 3];
+                sums = new ushort[width * height * 4];
             }
             else if (bitmap.Width != width || bitmap.Height != height)
             {
@@ -46,17 +51,9 @@ public class Imaging
 
             ReadOnlySpan<byte> pixels = bitmap.GetPixelSpan();
             int rowBytes = bitmap.RowBytes;
+            int rowLength = width * 4;
             for (int y = 0; y < height; y++)
-            {
-                ReadOnlySpan<byte> row = pixels.Slice(y * rowBytes, width * 4);
-                int sumOffset = y * width * 3;
-                for (int x = 0; x < width; x++)
-                {
-                    sums[sumOffset + x * 3 + 0] += row[x * 4 + 0];
-                    sums[sumOffset + x * 3 + 1] += row[x * 4 + 1];
-                    sums[sumOffset + x * 3 + 2] += row[x * 4 + 2];
-                }
-            }
+                AccumulateRow(pixels.Slice(y * rowBytes, rowLength), sums.AsSpan(y * rowLength, rowLength));
 
             count++;
         }
@@ -67,22 +64,39 @@ public class Imaging
         using SKBitmap output = new(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Opaque));
         Span<byte> outPixels = output.GetPixelSpan();
         int outRowBytes = output.RowBytes;
+        int outRowLength = width * 4;
         int half = count / 2;
         for (int y = 0; y < height; y++)
         {
-            Span<byte> row = outPixels.Slice(y * outRowBytes, width * 4);
-            int sumOffset = y * width * 3;
-            for (int x = 0; x < width; x++)
-            {
-                row[x * 4 + 0] = (byte)((sums[sumOffset + x * 3 + 0] + half) / count);
-                row[x * 4 + 1] = (byte)((sums[sumOffset + x * 3 + 1] + half) / count);
-                row[x * 4 + 2] = (byte)((sums[sumOffset + x * 3 + 2] + half) / count);
-                row[x * 4 + 3] = 255;
-            }
+            Span<byte> row = outPixels.Slice(y * outRowBytes, outRowLength);
+            ReadOnlySpan<ushort> sumRow = sums.AsSpan(y * outRowLength, outRowLength);
+            for (int x = 0; x < row.Length; x++)
+                row[x] = (byte)((sumRow[x] + half) / count);
         }
 
         using SKData data = output.Encode(SKEncodedImageFormat.Jpeg, quality);
         return new StackResult(data.ToArray(), count);
+    }
+
+    private static void AccumulateRow(ReadOnlySpan<byte> source, Span<ushort> sums)
+    {
+        int i = 0;
+        if (Vector.IsHardwareAccelerated)
+        {
+            int byteCount = Vector<byte>.Count;
+            int ushortCount = Vector<ushort>.Count;
+            for (; i <= source.Length - byteCount; i += byteCount)
+            {
+                Vector.Widen(new Vector<byte>(source.Slice(i, byteCount)), out Vector<ushort> low, out Vector<ushort> high);
+                Span<ushort> lowSums = sums.Slice(i, ushortCount);
+                Span<ushort> highSums = sums.Slice(i + ushortCount, ushortCount);
+                (new Vector<ushort>(lowSums) + low).CopyTo(lowSums);
+                (new Vector<ushort>(highSums) + high).CopyTo(highSums);
+            }
+        }
+
+        for (; i < source.Length; i++)
+            sums[i] += source[i];
     }
 
     public record StackResult(byte[] JpegBytes, int ImageCount);
