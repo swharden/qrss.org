@@ -24,6 +24,11 @@ public static class FullRun
         Console.WriteLine($"  Active: {multiRunIndex.ActiveCount}");
         Console.WriteLine($"  Inactive: {multiRunIndex.InactiveCount}");
 
+        StackGenerator.StackReport stackReport = await new StackGenerator().GenerateStacks(multiRunIndex, stackSize: 10);
+        Console.WriteLine($"Created {stackReport.ImageCountById.Count} {stackReport.Folder} images in {stackReport.Elapsed.TotalSeconds} sec");
+        foreach ((string id, string error) in stackReport.ErrorsById)
+            Console.WriteLine($"  {stackReport.Folder} failed for {id}: {error}");
+
         LastActiveGenerator.LastActiveIndex lastActiveIndex = await LastActiveGenerator.UpdateLastActiveDocument(multiRunIndex);
         Console.WriteLine($"Created last active document with {lastActiveIndex.LastActive.Count} records");
     }
