@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Cropper</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 1.5rem;
+    background: Canvas;
+    color: CanvasText;
+  }
+  h1 { font-size: 1.25rem; margin: 0 0 1rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: .75rem; }
+  #drop {
+    flex: 1 1 30rem;
+    padding: .8rem;
+    border: 2px dashed #8888;
+    border-radius: 6px;
+    text-align: center;
+    opacity: .8;
+  }
+  #drop.over { border-color: yellow; opacity: 1; }
+  input[type=number] { width: 5.5rem; padding: .3rem .4rem; font: inherit; }
+  button { font: inherit; padding: .35rem .8rem; cursor: pointer; }
+  label { display: inline-flex; align-items: center; gap: .3rem; }
+  fieldset { border: 1px solid #8884; border-radius: 6px; padding: .4rem .8rem; margin: 0; display: flex; gap: .9rem; flex-wrap: wrap; }
+  legend { font-size: .85rem; opacity: .75; padding: 0 .3rem; }
+  #output { width: 14rem; font-family: ui-monospace, Consolas, monospace; padding: .35rem .5rem; }
+  #info { font-size: .9rem; opacity: .75; }
+  #error { color: #d33; }
+
+  /* Stage: always sized to the original image, so layout never shifts. */
+  #stage {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    line-height: 0;
+    /* checkerboard so the empty area in "cropped" view is visible */
+    background-color: #ddd;
+    background-image:
+      linear-gradient(45deg, #bbb 25%, transparent 25%),
+      linear-gradient(-45deg, #bbb 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #bbb 75%),
+      linear-gradient(-45deg, transparent 75%, #bbb 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+  #stage[hidden] { display: none; }
+  #img { display: block; max-width: 100%; height: auto; }
+  .shade {
+    position: absolute;
+    background: rgba(0, 0, 0, .65);
+    pointer-events: none;
+  }
+  #stage:not(.shaded) .shade { display: none; }
+  /* Draggable crop lines spanning the full image. Each handle is a wide invisible
+     hit area centered on the crop edge; the visible 2px yellow line sits just
+     outside the crop area so it never covers kept pixels. */
+  .handle { position: absolute; touch-action: none; z-index: 1; }
+  .handle::after { content: ""; position: absolute; background: yellow; pointer-events: none; }
+  .handle.horiz { left: 0; right: 0; height: 12px; margin-top: -6px; cursor: ns-resize; }
+  .handle.vert  { top: 0; bottom: 0; width: 12px; margin-left: -6px; cursor: ew-resize; }
+  .handle.horiz::after { left: 0; right: 0; height: 2px; }
+  .handle.vert::after  { top: 0; bottom: 0; width: 2px; }
+  #hN::after { top: 4px; }   /* above the top edge */
+  #hS::after { top: 6px; }   /* below the bottom edge */
+  #hW::after { left: 4px; }  /* left of the left edge */
+  #hE::after { left: 6px; }  /* right of the right edge */
+  #stage.original .handle { display: none; }
+  #stage.dragging, #stage.dragging * { user-select: none; }
+</style>
+</head>
+<body>
+<h1>Image Cropper</h1>
+
+<div class="row">
+  <div id="drop">Paste an image (Ctrl+V) or drop an image file here</div>
+</div>
+
+<div class="row">
+  <fieldset>
+    <legend>Crop (pixels)</legend>
+    <label>North <input id="n" type="number" min="0" step="1" value="0"></label>
+    <label>East  <input id="e" type="number" min="0" step="1" value="0"></label>
+    <label>South <input id="s" type="number" min="0" step="1" value="0"></label>
+    <label>West  <input id="w" type="number" min="0" step="1" value="0"></label>
+    <button id="reset" type="button">Reset</button>
+    <button id="auto" type="button">Auto crop</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>View</legend>
+    <label><input type="radio" name="view" value="original"> Original</label>
+    <label><input type="radio" name="view" value="shaded" checked> Shaded</label>
+    <label><input type="radio" name="view" value="cropped"> Cropped</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Output (N, E, S, W)</legend>
+    <input id="output" type="text" value="0, 0, 0, 0" title="Edit or paste values here to apply them">
+    <button id="copy" type="button">Copy</button>
+  </fieldset>
+</div>
+
+<div class="row">
+  <span id="info"></span>
+  <span id="error"></span>
+</div>
+
+<div id="stage" hidden>
+  <img id="img" alt="" draggable="false">
+  <div class="shade" id="shadeN"></div>
+  <div class="shade" id="shadeS"></div>
+  <div class="shade" id="shadeE"></div>
+  <div class="shade" id="shadeW"></div>
+  <div class="handle horiz" id="hN" data-edge="n" title="Drag to crop north edge"></div>
+  <div class="handle horiz" id="hS" data-edge="s" title="Drag to crop south edge"></div>
+  <div class="handle vert"  id="hW" data-edge="w" title="Drag to crop west edge"></div>
+  <div class="handle vert"  id="hE" data-edge="e" title="Drag to crop east edge"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const img = $('img'), stage = $('stage'), drop = $('drop');
+const inputs = { n: $('n'), e: $('e'), s: $('s'), w: $('w') };
+const output = $('output'), info = $('info'), error = $('error');
+
+function getCrop() {
+  const W = img.naturalWidth || Infinity, H = img.naturalHeight || Infinity;
+  const v = k => Math.max(0, Math.floor(Number(inputs[k].value) || 0));
+  let { n, e, s, w } = { n: v('n'), e: v('e'), s: v('s'), w: v('w') };
+  // Keep at least 1px of image in each dimension.
+  if (isFinite(H)) { n = Math.min(n, H - 1); s = Math.min(s, H - 1 - n); }
+  if (isFinite(W)) { w = Math.min(w, W - 1); e = Math.min(e, W - 1 - w); }
+  return { n, e, s, w };
+}
+
+function getView() {
+  return document.querySelector('input[name=view]:checked').value;
+}
+
+function render() {
+  const c = getCrop();
+  // Reflect clamped values back into inputs (only if they differ).
+  for (const k in inputs) if (String(c[k]) !== inputs[k].value) inputs[k].value = c[k];
+  output.value = `${c.n}, ${c.e}, ${c.s}, ${c.w}`;
+
+  const W = img.naturalWidth, H = img.naturalHeight;
+  if (!W || !H) return;
+
+  const pct = (px, total) => (px / total * 100) + '%';
+  const N = pct(c.n, H), S = pct(c.s, H), E = pct(c.e, W), Wp = pct(c.w, W);
+
+  // Shading overlays (percent-based so they scale with the displayed image).
+  Object.assign($('shadeN').style, { top: 0, left: 0, right: 0, height: N });
+  Object.assign($('shadeS').style, { bottom: 0, left: 0, right: 0, height: S });
+  Object.assign($('shadeW').style, { top: N, bottom: S, left: 0, width: Wp });
+  Object.assign($('shadeE').style, { top: N, bottom: S, right: 0, width: E });
+
+  $('hN').style.top = N;
+  $('hS').style.top = pct(H - c.s, H);
+  $('hW').style.left = Wp;
+  $('hE').style.left = pct(W - c.e, W);
+
+  const view = getView();
+  stage.classList.toggle('shaded', view === 'shaded');
+  stage.classList.toggle('original', view === 'original');
+  // Cropped view: clip the image in place; the stage keeps the original size.
+  img.style.clipPath = view === 'cropped' ? `inset(${N} ${E} ${S} ${Wp})` : '';
+
+  info.textContent = `Original ${W} × ${H} px → cropped ${W - c.w - c.e} × ${H - c.n - c.s} px`;
+}
+
+// Images come only from the clipboard or a dropped file, as local blob URLs,
+// so their pixels can always be read for auto crop (no CORS restrictions).
+let blobURL = null;
+
+function loadImageFile(file) {
+  if (!file || !file.type.startsWith('image/')) {
+    error.textContent = 'That is not an image.';
+    return;
+  }
+  error.textContent = '';
+  info.textContent = 'Loading…';
+  if (blobURL) URL.revokeObjectURL(blobURL);
+  blobURL = URL.createObjectURL(file);
+  img.src = blobURL;
+}
+
+img.addEventListener('load', () => {
+  error.textContent = '';
+  stage.hidden = false;
+  render();
+  autoCrop();
+});
+img.addEventListener('error', () => {
+  stage.hidden = true;
+  info.textContent = '';
+  error.textContent = 'Could not read that image.';
+});
+
+document.addEventListener('paste', e => {
+  const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/'));
+  if (!item) {
+    // Let normal text pastes into the number/output fields work as usual.
+    if (e.target.tagName !== 'INPUT')
+      error.textContent = 'The clipboard has no image. Copy the image itself (e.g. right-click → Copy image), not its URL.';
+    return;
+  }
+  e.preventDefault();
+  loadImageFile(item.getAsFile());
+});
+
+document.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) drop.classList.remove('over'); });
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  drop.classList.remove('over');
+  loadImageFile(e.dataTransfer.files[0]);
+});
+
+for (const k in inputs) inputs[k].addEventListener('input', render);
+document.querySelectorAll('input[name=view]').forEach(r => r.addEventListener('change', render));
+
+$('reset').addEventListener('click', () => {
+  for (const k in inputs) inputs[k].value = 0;
+  render();
+});
+
+// ---- Auto crop -------------------------------------------------------------
+// Finds the largest rectangle of "noisy" pixels: places where nearly every pixel
+// differs from its neighbor. Solid fills have zero difference, and text only
+// differs along glyph edges, so both score low.
+const DIFF_THRESHOLD = 2;   // channel difference counted as "different"
+const BUSY_FRACTION  = 0.5; // fraction of differing pixels to call a block noisy
+const EDGE_RATIO     = 0.85; // an edge row/column must be this noisy relative to the interior
+
+function autoCrop() {
+  error.textContent = '';
+  const W = img.naturalWidth, H = img.naturalHeight;
+  if (!W || !H) { error.textContent = 'Load an image first.'; return; }
+
+  let d;
+  try {
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    d = ctx.getImageData(0, 0, W, H).data;
+  } catch {
+    error.textContent = 'Auto crop could not read the image pixels.';
+    return;
+  }
+
+  // h: pixel differs from its right neighbor; v: differs from the one below.
+  const h = new Uint8Array(W * H), v = new Uint8Array(W * H);
+  const differs = (i, j) =>
+    Math.abs(d[i] - d[j]) > DIFF_THRESHOLD ||
+    Math.abs(d[i + 1] - d[j + 1]) > DIFF_THRESHOLD ||
+    Math.abs(d[i + 2] - d[j + 2]) > DIFF_THRESHOLD;
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const p = y * W + x, i = p * 4;
+      if (x < W - 1 && differs(i, i + 4)) h[p] = 1;
+      if (y < H - 1 && differs(i, i + W * 4)) v[p] = 1;
+    }
+  }
+
+  // Coarse pass: mark blocks as noisy, then find the largest all-noisy rectangle.
+  const B = Math.max(4, Math.min(32, Math.round(Math.min(W, H) / 50)));
+  const R = Math.ceil(H / B), C = Math.ceil(W / B);
+  const busy = new Uint8Array(R * C);
+  for (let br = 0; br < R; br++) {
+    for (let bc = 0; bc < C; bc++) {
+      let n = 0, tot = 0;
+      for (let y = br * B; y < Math.min(H, (br + 1) * B); y++)
+        for (let x = bc * B; x < Math.min(W, (bc + 1) * B); x++, tot++)
+          n += h[y * W + x] | v[y * W + x];
+      busy[br * C + bc] = n / tot >= BUSY_FRACTION ? 1 : 0;
+    }
+  }
+  const rect = largestRectangle(busy, R, C);
+  if (!rect) { error.textContent = 'No noisy region found.'; return; }
+
+  const y0 = rect.r0 * B, y1 = Math.min(H, (rect.r1 + 1) * B);
+  const x0 = rect.c0 * B, x1 = Math.min(W, (rect.c1 + 1) * B);
+  // Inset one block so the edge profiles sample only the noisy interior.
+  const ix0 = x1 - x0 > 3 * B ? x0 + B : x0, ix1 = x1 - x0 > 3 * B ? x1 - B : x1;
+  const iy0 = y1 - y0 > 3 * B ? y0 + B : y0, iy1 = y1 - y0 > 3 * B ? y1 - B : y1;
+
+  // Fine pass: from inside the rectangle, walk each edge outward pixel by pixel
+  // while the row/column is still noisy. Rows use horizontal differences and
+  // columns use vertical ones, so a neighboring row never affects the result.
+  const rowFrac = y => {
+    let n = 0;
+    for (let x = ix0; x < ix1 - 1; x++) n += h[y * W + x];
+    return n / Math.max(1, ix1 - 1 - ix0);
+  };
+  const colFrac = x => {
+    let n = 0;
+    for (let y = iy0; y < iy1 - 1; y++) n += v[y * W + x];
+    return n / Math.max(1, iy1 - 1 - iy0);
+  };
+  // Thresholds are relative to the interior's typical (median) noisiness, so the
+  // faint JPEG fringe around text and tick marks next to the region is rejected.
+  const median = arr => { const s = arr.slice().sort((a, b) => a - b); return s[s.length >> 1]; };
+  const rows = [], cols = [];
+  for (let y = iy0; y < iy1; y++) rows.push(rowFrac(y));
+  for (let x = ix0; x < ix1; x++) cols.push(colFrac(x));
+  const rowThr = Math.max(BUSY_FRACTION, EDGE_RATIO * median(rows));
+  const colThr = Math.max(BUSY_FRACTION, EDGE_RATIO * median(cols));
+
+  let top = iy0, bottom = iy1 - 1, left = ix0, right = ix1 - 1;
+  while (top > 0 && rowFrac(top - 1) >= rowThr) top--;
+  while (bottom < H - 1 && rowFrac(bottom + 1) >= rowThr) bottom++;
+  while (left > 0 && colFrac(left - 1) >= colThr) left--;
+  while (right < W - 1 && colFrac(right + 1) >= colThr) right++;
+
+  inputs.n.value = top;
+  inputs.s.value = H - 1 - bottom;
+  inputs.w.value = left;
+  inputs.e.value = W - 1 - right;
+  render();
+}
+
+// Largest-area rectangle of 1s in a binary grid (histogram + stack method).
+function largestRectangle(grid, R, C) {
+  const heights = new Array(C).fill(0);
+  let best = null, bestArea = 0;
+  for (let r = 0; r < R; r++) {
+    for (let c = 0; c < C; c++) heights[c] = grid[r * C + c] ? heights[c] + 1 : 0;
+    const stack = [];
+    for (let c = 0; c <= C; c++) {
+      const hc = c < C ? heights[c] : 0;
+      while (stack.length && heights[stack[stack.length - 1]] >= hc) {
+        const top = stack.pop();
+        const hgt = heights[top];
+        const left = stack.length ? stack[stack.length - 1] + 1 : 0;
+        const area = hgt * (c - left);
+        if (hgt && area > bestArea) {
+          bestArea = area;
+          best = { r0: r - hgt + 1, r1: r, c0: left, c1: c - 1 };
+        }
+      }
+      stack.push(c);
+    }
+  }
+  return best;
+}
+
+$('auto').addEventListener('click', autoCrop);
+
+// ---- Draggable crop lines ----------------------------------------------------
+document.querySelectorAll('.handle').forEach(handle => {
+  const edge = handle.dataset.edge;
+  handle.addEventListener('pointerdown', e => {
+    if (!img.naturalWidth) return;
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    stage.classList.add('dragging');
+  });
+  handle.addEventListener('pointermove', e => {
+    if (!handle.hasPointerCapture(e.pointerId)) return;
+    const W = img.naturalWidth, H = img.naturalHeight;
+    const r = img.getBoundingClientRect();
+    // Mouse position in original-image pixels (the image may be displayed scaled).
+    const x = Math.round((e.clientX - r.left) * W / r.width);
+    const y = Math.round((e.clientY - r.top) * H / r.height);
+    const c = getCrop();
+    // Clamp so the dragged edge stays within the image and leaves >= 1px kept.
+    const clamp = (v, max) => Math.max(0, Math.min(max, v));
+    if (edge === 'n') inputs.n.value = clamp(y, H - 1 - c.s);
+    if (edge === 's') inputs.s.value = clamp(H - y, H - 1 - c.n);
+    if (edge === 'w') inputs.w.value = clamp(x, W - 1 - c.e);
+    if (edge === 'e') inputs.e.value = clamp(W - x, W - 1 - c.w);
+    render();
+  });
+  const end = e => {
+    if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
+    stage.classList.remove('dragging');
+  };
+  handle.addEventListener('pointerup', end);
+  handle.addEventListener('pointercancel', end);
+});
+
+// Editing/pasting into the output field applies those values.
+output.addEventListener('change', () => {
+  const parts = output.value.split(/[\s,]+/).filter(Boolean).map(Number);
+  if (parts.length === 4 && parts.every(Number.isFinite)) {
+    ['n', 'e', 's', 'w'].forEach((k, i) => inputs[k].value = parts[i]);
+  }
+  render();
+});
+
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(output.value);
+  } catch {
+    output.select();
+    document.execCommand('copy');
+  }
+  const btn = $('copy');
+  btn.textContent = 'Copied';
+  setTimeout(() => btn.textContent = 'Copy', 1000);
+});
+
+render();
+</script>
+</body>
+</html>
